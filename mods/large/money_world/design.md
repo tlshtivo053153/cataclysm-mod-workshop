@@ -33,10 +33,13 @@
 | EOC | `EOC_MW_REFRESH_RANK` | ランク更新 |
 | EOC | `EOC_MW_OPEN_MOBILE` / `EOC_MW_OPEN_BRANCH` | 入口（携帯/支店） |
 | EOC | `EOC_MW_MENU` / `EOC_MW_SHOP` / 系 | メニュー・ショップ・カテゴリ |
-| EOC | `EOC_MW_SELL_SCRAP` / `EOC_MW_SELL_AMMO` / `EOC_MW_SELL_DO` | 換金4系統のうちSCRAP/AMMO＋共通支払い（SCRAPは木材・プラ・ガラス板・繊維系22種を追加で35種体制） |
+| EOC | `EOC_MW_SELL_SCRAP` / `EOC_MW_SELL_AMMO` / `EOC_MW_SELL_DO` | 換金4系統のうちSCRAP/AMMO＋共通支払い（SCRAPは35種T1＋16種T2パッチの51件和集合・単一wrapper。T2はflag分岐で1c。地面Phase1は `u_map_run_item_eocs` 追加のみで同一DO流用） |
 | EOC | `EOC_MW_SELL_CHEAP` / `EOC_MW_SELL_DO_CHEAP` | 砂・紙の換金wrapper＋DO（50 charges = 1c、不足時は保持） |
-| EOC | `EOC_MW_SELL_VALUABLES` | 貴重品の親セレクタ（Platinum / Diamond / Gems / Back、単一effectのみ） |
-| EOC | `EOC_MW_SELL_PLATINUM` / `EOC_MW_SELL_DO_PLATINUM` | プラチナ換金wrapper＋DO（20c/charge） |
+| EOC | `EOC_MW_SELL_VALUABLES` | 貴重品の親セレクタ（Platinum / Diamond / Gems / Gold / Back、単一effectのみ） |
+| EOC | `EOC_MW_SELL_PLATINUM` / `EOC_MW_SELL_DO_PLATINUM` | プラチナ換金wrapper＋DO（1000c/charge） |
+| EOC | `EOC_MW_SELL_GOLD` / `EOC_MW_SELL_DO_GOLD` | 金換金wrapper＋DO（100c/charge。`gold_small` のみ） |
+| item | `sell_tiers.json` 16件（`cotton_patchwork` 他パッチ類） | T2単価用 `copy-from` 上書き（`MW_SELL_T2` flag付与のみ。新規はflag側のみ・既存35種はid列挙のまま凍結） |
+| json_flag | `MW_SELL_T2` | T2単価1cの目印（DO内で `npc_has_flag` 分岐） |
 | EOC | `EOC_MW_SELL_GEM_DIAMOND` / `EOC_MW_SELL_DO_GEM_DIAMOND` | ダイヤ換金wrapper＋DO（5000c/個） |
 | EOC | `EOC_MW_SELL_GEMS_OTHER` / `EOC_MW_SELL_DO_GEMS_OTHER` | その他宝石9種の換金wrapper＋DO（1500c/個一律） |
 | EOC | `EOC_MW_SHOP_CONS` / `_TOOLS` / `_ARMOR` / `_LEASE` | カテゴリ4種 |
@@ -60,9 +63,9 @@
 - [x] `external/cdda/data/json/recipes/recipe_others.json` — `activity_level` 記法確認
 - [x] `external/cdda/doc/JSON/EFFECT_ON_CONDITION.md` — `u_spawn_item` flags / `u_cast_spell` true/false / `run_eoc_selector` variables / `recurrence` 秒 / `reveal_map` location変数 / `u_query` 条件 / `npc_die` アイテム削除を確認
 - [x] `external/cdda/doc/JSON/NPCs.md` — `u_spawn_item` の `flags` 配列、`u_remove_item_with` の全削除を確認
-- 換金ホワイトリストから `pipe` を除外（バニラ `pipe` 製作→分解で `scrap`×12の自己増殖ループになるため。現行はScrap 35＋Ammo 6の41 ID体制）
+- 換金ホワイトリストから `pipe` を除外（バニラ `pipe` 製作→分解で `scrap`×12の自己増殖ループになるため。現行はScrap 51（T1 35＋T2 16）＋Ammo 6の57 ID体制）
 - 売却5リスト（AMMOを除く。SCRAP改修1＋CHEAP1＋貴重品3）の `excluded_flags` は意図的に `[MISSION_ITEM, NO_UNWIELD]` のみ（AMMOは `TRADER_AVOID` 維持。購入品は `EOC_MW_BUY` の `TRADER_AVOID` 刻印＋AMMO側除外で再売不可。解除側5リストはショップ品とID重なりなし）
-- 新規4DOは複製（高額3DOは単価式のみ相違、CHEAPは `floor(_count/50)` のゼロガード分岐付きで別形のため共通化不可。高額3DOも `variables` 伝播がtalker境界で未検証のため暫定複製。携帯半額の `max(1,...)` は0c消去の防止ガードとして維持）
+- 新規5DOは複製（高額4DOは単価式のみ相違、CHEAPは `floor(_count/50)` のゼロガード分岐付きで別形のため共通化不可。高額4DOも `variables` 伝播がtalker境界で未検証のため暫定複製。携帯半額の `max(1,...)` は0c消去の防止ガードとして維持）
 - 呪文 `flags: [NO_LEGS, NO_HANDS, SILENT]` の `SILENT` は詠唱メッセージ抑制（自販機演出）のため意図的に追加
 - `u_cast_spell` の `true/false_eocs` はID文字列参照のみ（インライン記述はエンジン不安定のため不可。Level2で実証済み）
 - `run_eoc_selector` 配列内のインラインEOCは `id` 必須（無名化するとバニラ連鎖エラー＋クラッシュ。Level2で実証済み）。未参照に見えても削除不可
@@ -71,7 +74,8 @@
 
 - modinfo.json
 - spec.md / design.md / README.md
-- data/items/card.json / data/items/debug.json / data/items/leases.json
+- data/items/card.json / data/items/debug.json / data/items/leases.json / data/items/sell_tiers.json
+- data/flags.json
 - data/eoc/account.json / menu.json / sell.json / shop.json / service_eocs.json / debug.json
 - data/spells/leases.json
 - data/itemgroups/meridian.json
@@ -109,4 +113,4 @@
 
 - [x] Level1: JSON構文OK
 - [x] Level2: 起動OK（エラーなし）
-- [x] Level3: 意図通り動作（全手順確認済み。Level定義の正本は `rules/verification.md`）
+- [x] Level3: 意図通り動作（全手順確認済み。Level定義の正本は `rules/verification.md`。T2/金/プラチナ1000c/地面Phase1の再確認は本拡張のLevel3で実施すること）
