@@ -5,7 +5,7 @@
     "effect": [
       {
         "u_run_inv_eocs": "manual_mult",
-        "title": "Sell scrap (2c/charge)",
+        "title": "Sell scrap/bulk (2c/charge)",
         "search_data": [
           {
             "id": [
@@ -21,9 +21,31 @@
               "copper_rod",
               "wire",
               "chunk_cast_iron",
-              "lump_cast_iron"
+              "lump_cast_iron",
+              "plank_short",
+              "plank_long",
+              "2x4",
+              "plastic_chunk",
+              "plastic_sheet",
+              "plastic_sheet_small",
+              "lc_steel_chunk",
+              "lc_steel_lump",
+              "glass_sheet",
+              "scrap_cotton",
+              "scrap_leather",
+              "scrap_kevlar",
+              "scrap_nomex",
+              "scrap_denim",
+              "scrap_canvas",
+              "leather",
+              "fur",
+              "felt_patch",
+              "nomex",
+              "kevlar_patch",
+              "sheet_cotton",
+              "sheet_kevlar"
             ],
-            "excluded_flags": [ "MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID" ]
+            "excluded_flags": [ "MISSION_ITEM", "NO_UNWIELD" ]
           }
         ],
         "true_eocs": [ "EOC_MW_SELL_DO" ]
