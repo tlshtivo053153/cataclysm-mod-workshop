@@ -88,5 +88,174 @@
       { "math": [ "u_mw_total_sold = u_mw_total_sold + _value" ] },
       { "run_eocs": "EOC_MW_REFRESH_RANK" }
     ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SELL_CHEAP",
+    "effect": [
+      {
+        "u_run_inv_eocs": "manual_mult",
+        "title": "Sell bulk (50 charges = 1c)",
+        "search_data": [
+          {
+            "id": [ "material_sand", "paper" ],
+            "excluded_flags": [ "MISSION_ITEM", "NO_UNWIELD" ]
+          }
+        ],
+        "true_eocs": [ "EOC_MW_SELL_DO_CHEAP" ]
+      },
+      { "run_eocs": "EOC_MW_MENU" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SELL_DO_CHEAP",
+    "effect": [
+      { "math": [ "_count = max( 1, n_val( 'count' ) )" ] },
+      { "math": [ "_value = floor( _count / 50 )" ] },
+      {
+        "if": { "math": [ "u_mw_branch == 0" ] },
+        "then": [ { "math": [ "_value = floor( _value * 0.5 )" ] } ]
+      },
+      {
+        "if": { "math": [ "_value <= 0" ] },
+        "then": [ { "u_message": "Not enough for 1c (kept).", "type": "bad" } ],
+        "else": [
+          { "math": [ "_display = floor( _value / 100 )" ] },
+          { "u_message": "Sold <context_val:count>x <npc_name> for <context_val:value>c ($<context_val:display>).", "type": "good" },
+          { "npc_die": { "remove_corpse": true, "supress_message": true } },
+          { "math": [ "u_mw_cents = u_mw_cents + _value" ] },
+          { "math": [ "u_mw_total_sold = u_mw_total_sold + _value" ] },
+          { "run_eocs": "EOC_MW_REFRESH_RANK" }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SELL_VALUABLES",
+    "effect": [
+      {
+        "run_eoc_selector": [ "EOC_MW_SELL_PLATINUM", "EOC_MW_SELL_GEM_DIAMOND", "EOC_MW_SELL_GEMS_OTHER", "EOC_MW_MENU" ],
+        "names": [ "Platinum", "Diamond", "Gems", "Back" ],
+        "keys": [ "t", "d", "g", "x" ],
+        "descriptions": [
+          "Sell platinum at 20 cents per charge.",
+          "Sell diamond at 5000 cents each.",
+          "Sell other gems at 1500 cents each.",
+          "Back to main menu."
+        ],
+        "title": "Sell valuables",
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SELL_PLATINUM",
+    "effect": [
+      {
+        "u_run_inv_eocs": "manual_mult",
+        "title": "Sell platinum (20c/charge)",
+        "search_data": [
+          {
+            "id": [ "platinum_small" ],
+            "excluded_flags": [ "MISSION_ITEM", "NO_UNWIELD" ]
+          }
+        ],
+        "true_eocs": [ "EOC_MW_SELL_DO_PLATINUM" ]
+      },
+      { "run_eocs": "EOC_MW_SELL_VALUABLES" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SELL_DO_PLATINUM",
+    "effect": [
+      { "math": [ "_count = max( 1, n_val( 'count' ) )" ] },
+      { "math": [ "_value = _count * 20" ] },
+      {
+        "if": { "math": [ "u_mw_branch == 0" ] },
+        "then": [ { "math": [ "_value = max( 1, floor( _value * 0.5 ) )" ] } ]
+      },
+      { "math": [ "_display = floor( _value / 100 )" ] },
+      { "u_message": "Sold <context_val:count>x <npc_name> for <context_val:value>c ($<context_val:display>).", "type": "good" },
+      { "npc_die": { "remove_corpse": true, "supress_message": true } },
+      { "math": [ "u_mw_cents = u_mw_cents + _value" ] },
+      { "math": [ "u_mw_total_sold = u_mw_total_sold + _value" ] },
+      { "run_eocs": "EOC_MW_REFRESH_RANK" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SELL_GEM_DIAMOND",
+    "effect": [
+      {
+        "u_run_inv_eocs": "manual_mult",
+        "title": "Sell diamond (5000c each)",
+        "search_data": [
+          {
+            "id": [ "diamond" ],
+            "excluded_flags": [ "MISSION_ITEM", "NO_UNWIELD" ]
+          }
+        ],
+        "true_eocs": [ "EOC_MW_SELL_DO_GEM_DIAMOND" ]
+      },
+      { "run_eocs": "EOC_MW_SELL_VALUABLES" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SELL_DO_GEM_DIAMOND",
+    "effect": [
+      { "math": [ "_count = max( 1, n_val( 'count' ) )" ] },
+      { "math": [ "_value = _count * 5000" ] },
+      {
+        "if": { "math": [ "u_mw_branch == 0" ] },
+        "then": [ { "math": [ "_value = max( 1, floor( _value * 0.5 ) )" ] } ]
+      },
+      { "math": [ "_display = floor( _value / 100 )" ] },
+      { "u_message": "Sold <context_val:count>x <npc_name> for <context_val:value>c ($<context_val:display>).", "type": "good" },
+      { "npc_die": { "remove_corpse": true, "supress_message": true } },
+      { "math": [ "u_mw_cents = u_mw_cents + _value" ] },
+      { "math": [ "u_mw_total_sold = u_mw_total_sold + _value" ] },
+      { "run_eocs": "EOC_MW_REFRESH_RANK" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SELL_GEMS_OTHER",
+    "effect": [
+      {
+        "u_run_inv_eocs": "manual_mult",
+        "title": "Sell gems (1500c each)",
+        "search_data": [
+          {
+            "id": [ "garnet", "amethyst", "aquamarine", "emerald", "ruby", "sapphire", "opal", "peridot", "pearl" ],
+            "excluded_flags": [ "MISSION_ITEM", "NO_UNWIELD" ]
+          }
+        ],
+        "true_eocs": [ "EOC_MW_SELL_DO_GEMS_OTHER" ]
+      },
+      { "run_eocs": "EOC_MW_SELL_VALUABLES" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SELL_DO_GEMS_OTHER",
+    "effect": [
+      { "math": [ "_count = max( 1, n_val( 'count' ) )" ] },
+      { "math": [ "_value = _count * 1500" ] },
+      {
+        "if": { "math": [ "u_mw_branch == 0" ] },
+        "then": [ { "math": [ "_value = max( 1, floor( _value * 0.5 ) )" ] } ]
+      },
+      { "math": [ "_display = floor( _value / 100 )" ] },
+      { "u_message": "Sold <context_val:count>x <npc_name> for <context_val:value>c ($<context_val:display>).", "type": "good" },
+      { "npc_die": { "remove_corpse": true, "supress_message": true } },
+      { "math": [ "u_mw_cents = u_mw_cents + _value" ] },
+      { "math": [ "u_mw_total_sold = u_mw_total_sold + _value" ] },
+      { "run_eocs": "EOC_MW_REFRESH_RANK" }
+    ]
   }
 ]
