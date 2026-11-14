@@ -1,0 +1,18 @@
+[
+  { "type": "ITEM", "id": "cotton_patchwork", "copy-from": "cotton_patchwork", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "denim_patch", "copy-from": "denim_patch", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "canvas_patch", "copy-from": "canvas_patch", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "lycra_patch", "copy-from": "lycra_patch", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "sheet_leather_patchwork", "copy-from": "sheet_leather_patchwork", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "sheet_fur_patchwork", "copy-from": "sheet_fur_patchwork", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "sheet_cotton_patchwork", "copy-from": "sheet_cotton_patchwork", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "sheet_faux_fur_patchwork", "copy-from": "sheet_faux_fur_patchwork", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "sheet_felt_patchwork", "copy-from": "sheet_felt_patchwork", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "sheet_kevlar_patchwork", "copy-from": "sheet_kevlar_patchwork", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "sheet_lycra_patchwork", "copy-from": "sheet_lycra_patchwork", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "sheet_neoprene_patchwork", "copy-from": "sheet_neoprene_patchwork", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "sheet_nomex_patchwork", "copy-from": "sheet_nomex_patchwork", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "sheet_nylon_patchwork", "copy-from": "sheet_nylon_patchwork", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "sheet_denim_patchwork", "copy-from": "sheet_denim_patchwork", "extend": { "flags": [ "MW_SELL_T2" ] } },
+  { "type": "ITEM", "id": "sheet_canvas_patchwork", "copy-from": "sheet_canvas_patchwork", "extend": { "flags": [ "MW_SELL_T2" ] } }
+]
