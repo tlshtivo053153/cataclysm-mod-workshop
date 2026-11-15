@@ -42,8 +42,8 @@
 | json_flag | `MW_SELL_BULK` / `MW_SELL_ALLOY` / `MW_SELL_EXOTIC` | 重量単価の係数目印（BULK 0.04 / ALLOY 0.12 / EXOTIC 4.0 c/g。DO内で `npc_has_flag` 分岐） |
 | EOC | `EOC_MW_SELL_GEM_DIAMOND` / `EOC_MW_SELL_DO_GEM_DIAMOND` | ダイヤ換金wrapper＋DO（5000c/個） |
 | EOC | `EOC_MW_SELL_GEMS_OTHER` / `EOC_MW_SELL_DO_GEMS_OTHER` | その他宝石9種の換金wrapper＋DO（1500c/個一律） |
-| EOC | `EOC_MW_SHOP_CONS` / `_TOOLS` / `_ARMOR` / `_LEASE` | カテゴリ4種 |
-| EOC | `EOC_MW_BUY_<item>` ×14（inline） | 商品別購入ラッパー（selector内、ID必須） |
+| EOC | `EOC_MW_SHOP_CONS` / `_TOOLS` / `_ARMOR` / `_LEASE` / `EOC_MW_SHOP_HIGH` | カテゴリ4種＋Rank2高額品タブ（`autoclave`/`solar_panel_v2`/`purifier`＋Backの4枠。CONS方式のinline 3品で `ret:high` 付与） |
+| EOC | `EOC_MW_BUY_<item>` ×17（inline） | 商品別購入ラッパー（selector内、ID必須。HIGH品3は `ret:high` で購入元タブへ帰還） |
 | EOC | `EOC_MW_BUY_BLADE_OK` / `_FAIL` / `EOC_MW_BUY_PLATE_OK` / `_FAIL` | リース成否分岐 |
 | EOC | `EOC_MW_CLOSE` | メニュー終了 |
 | EOC | `EOC_MW_BUY` | 通常購入（汎用＋variables） |
