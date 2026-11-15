@@ -9,6 +9,7 @@
           "EOC_MW_SHOP_TOOLS",
           "EOC_MW_SHOP_ARMOR",
           "EOC_MW_SHOP_LEASE",
+          "EOC_MW_SHOP_HIGH",
           "EOC_MW_MENU"
         ],
         "names": [
@@ -16,6 +17,7 @@
           "Tools",
           "Armor",
           "Leases",
+          "High-End",
           "Back"
         ],
         "keys": [
@@ -23,6 +25,7 @@
           "t",
           "a",
           "l",
+          "h",
           "b"
         ],
         "descriptions": [
@@ -30,6 +33,7 @@
           "Hand tools and devices.",
           "Leather, helmet, boots.",
           "Time-limited Meridian hardware.",
+          "Rank 2 - endgame sinks.",
           "Back to main menu."
         ],
         "title": "Meridian catalog",
@@ -48,12 +52,12 @@
               "run_eocs": "EOC_MW_BUY",
               "variables": {
                 "item_id": "bandages",
-                "price": "200",
+                "price": "400",
                 "rank": "0",
                 "count": "5"
               }
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 200" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 400" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
             "id": "EOC_MW_BUY_bandages"
           },
           {
@@ -61,12 +65,12 @@
               "run_eocs": "EOC_MW_BUY",
               "variables": {
                 "item_id": "disinfectant",
-                "price": "400",
+                "price": "800",
                 "rank": "0",
                 "count": "1"
               }
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 400" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 800" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
             "id": "EOC_MW_BUY_disinfectant"
           },
           {
@@ -74,12 +78,12 @@
               "run_eocs": "EOC_MW_BUY",
               "variables": {
                 "item_id": "antibiotics",
-                "price": "800",
+                "price": "1600",
                 "rank": "0",
                 "count": "5"
               }
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 800" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 1600" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
             "id": "EOC_MW_BUY_antibiotics"
           },
           {
@@ -87,12 +91,12 @@
               "run_eocs": "EOC_MW_BUY",
               "variables": {
                 "item_id": "aspirin",
-                "price": "300",
+                "price": "600",
                 "rank": "0",
                 "count": "10"
               }
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 300" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 600" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
             "id": "EOC_MW_BUY_aspirin"
           },
           {
@@ -100,12 +104,12 @@
               "run_eocs": "EOC_MW_BUY",
               "variables": {
                 "item_id": "9mm",
-                "price": "1200",
+                "price": "3000",
                 "rank": "0",
                 "count": "50"
               }
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 1200" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 3000" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
             "id": "EOC_MW_BUY_9mm"
           },
           {
@@ -113,23 +117,23 @@
               "run_eocs": "EOC_MW_BUY",
               "variables": {
                 "item_id": "223",
-                "price": "1500",
+                "price": "3600",
                 "rank": "0",
                 "count": "30"
               }
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 1500" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 3600" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
             "id": "EOC_MW_BUY_223"
           },
           "EOC_MW_SHOP"
         ],
         "names": [
-          "bandages x5 \u2014 $2",
-          "disinfectant \u2014 $4",
-          "antibiotics x5 \u2014 $8",
-          "aspirin x10 \u2014 $3",
-          "9mm x50 \u2014 $12",
-          ".223 x30 \u2014 $15",
+          "bandages x5 \u2014 $4",
+          "disinfectant \u2014 $8",
+          "antibiotics x5 \u2014 $16",
+          "aspirin x10 \u2014 $6",
+          "9mm x50 \u2014 $30",
+          ".223 x30 \u2014 $36",
           "Back"
         ],
         "keys": [
@@ -166,12 +170,12 @@
               "run_eocs": "EOC_MW_BUY",
               "variables": {
                 "item_id": "crowbar",
-                "price": "800",
+                "price": "1600",
                 "rank": "0",
                 "count": "1"
               }
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 800" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 1600" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
             "id": "EOC_MW_BUY_crowbar"
           },
           {
@@ -179,12 +183,12 @@
               "run_eocs": "EOC_MW_BUY",
               "variables": {
                 "item_id": "flashlight",
-                "price": "500",
+                "price": "1000",
                 "rank": "0",
                 "count": "1"
               }
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 500" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 1000" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
             "id": "EOC_MW_BUY_flashlight"
           },
           {
@@ -192,12 +196,12 @@
               "run_eocs": "EOC_MW_BUY",
               "variables": {
                 "item_id": "mask_gas",
-                "price": "1000",
+                "price": "2500",
                 "rank": "0",
                 "count": "1"
               }
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 1000" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 2500" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
             "id": "EOC_MW_BUY_mask_gas"
           },
           {
@@ -205,12 +209,12 @@
               "run_eocs": "EOC_MW_BUY",
               "variables": {
                 "item_id": "portable_generator",
-                "price": "6000",
+                "price": "15000",
                 "rank": "0",
                 "count": "1"
               }
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 6000" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 15000" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
             "id": "EOC_MW_BUY_portable_generator"
           },
           {
@@ -218,22 +222,22 @@
               "run_eocs": "EOC_MW_BUY",
               "variables": {
                 "item_id": "goggles_nv",
-                "price": "18000",
+                "price": "45000",
                 "rank": "1",
                 "count": "1"
               }
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 18000" ] }, { "math": [ "u_mw_rank >= 1" ] } ] },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 45000" ] }, { "math": [ "u_mw_rank >= 1" ] } ] },
             "id": "EOC_MW_BUY_goggles_nv"
           },
           "EOC_MW_SHOP"
         ],
         "names": [
-          "crowbar \u2014 $8",
-          "flashlight \u2014 $5",
-          "gas mask \u2014 $10",
-          "portable generator \u2014 $60",
-          "light amp goggles \u2014 $180",
+          "crowbar \u2014 $16",
+          "flashlight \u2014 $10",
+          "gas mask \u2014 $25",
+          "portable generator \u2014 $150",
+          "light amp goggles \u2014 $450",
           "Back"
         ],
         "keys": [
@@ -268,12 +272,12 @@
               "run_eocs": "EOC_MW_BUY",
               "variables": {
                 "item_id": "jacket_leather",
-                "price": "4000",
+                "price": "10000",
                 "rank": "1",
                 "count": "1"
               }
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 4000" ] }, { "math": [ "u_mw_rank >= 1" ] } ] },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 10000" ] }, { "math": [ "u_mw_rank >= 1" ] } ] },
             "id": "EOC_MW_BUY_jacket_leather"
           },
           {
@@ -281,12 +285,12 @@
               "run_eocs": "EOC_MW_BUY",
               "variables": {
                 "item_id": "helmet_army",
-                "price": "4000",
+                "price": "10000",
                 "rank": "1",
                 "count": "1"
               }
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 4000" ] }, { "math": [ "u_mw_rank >= 1" ] } ] },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 10000" ] }, { "math": [ "u_mw_rank >= 1" ] } ] },
             "id": "EOC_MW_BUY_helmet_army"
           },
           {
@@ -294,20 +298,20 @@
               "run_eocs": "EOC_MW_BUY",
               "variables": {
                 "item_id": "boots_combat",
-                "price": "3500",
+                "price": "9000",
                 "rank": "1",
                 "count": "1"
               }
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 3500" ] }, { "math": [ "u_mw_rank >= 1" ] } ] },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 9000" ] }, { "math": [ "u_mw_rank >= 1" ] } ] },
             "id": "EOC_MW_BUY_boots_combat"
           },
           "EOC_MW_SHOP"
         ],
         "names": [
-          "leather jacket \u2014 $40",
-          "army helmet \u2014 $40",
-          "combat boots \u2014 $35",
+          "leather jacket \u2014 $100",
+          "army helmet \u2014 $100",
+          "combat boots \u2014 $90",
           "Back"
         ],
         "keys": [
@@ -338,8 +342,8 @@
           "EOC_MW_SHOP"
         ],
         "names": [
-          "monomolecular blade \u2014 $150 / 6h",
-          "hardlight plate \u2014 $200 / 12h",
+          "monomolecular blade \u2014 $300 / 6h",
+          "hardlight plate \u2014 $400 / 12h",
           "Back"
         ],
         "keys": [
@@ -353,6 +357,79 @@
           "Back to catalog."
         ],
         "title": "Leases (time-limited, one of each)",
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SHOP_HIGH",
+    "effect": [
+      {
+        "run_eoc_selector": [
+          {
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {
+                "item_id": "autoclave",
+                "price": "32000",
+                "rank": "2",
+                "count": "1",
+                "ret": "high"
+              }
+            },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 32000" ] }, { "math": [ "u_mw_rank >= 2" ] } ] },
+            "id": "EOC_MW_BUY_autoclave"
+          },
+          {
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {
+                "item_id": "solar_panel_v2",
+                "price": "38000",
+                "rank": "2",
+                "count": "1",
+                "ret": "high"
+              }
+            },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 38000" ] }, { "math": [ "u_mw_rank >= 2" ] } ] },
+            "id": "EOC_MW_BUY_solar_panel_v2"
+          },
+          {
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {
+                "item_id": "purifier",
+                "price": "45000",
+                "rank": "2",
+                "count": "1",
+                "ret": "high"
+              }
+            },
+            "condition": { "and": [ { "math": [ "u_mw_cents >= 45000" ] }, { "math": [ "u_mw_rank >= 2" ] } ] },
+            "id": "EOC_MW_BUY_purifier"
+          },
+          "EOC_MW_SHOP"
+        ],
+        "names": [
+          "autoclave \u2014 $320",
+          "solar panel v2 \u2014 $380",
+          "purifier \u2014 $450",
+          "Back"
+        ],
+        "keys": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "descriptions": [
+          "Rank 2 - endgame sink",
+          "Rank 2 - endgame sink",
+          "Rank 2 - endgame sink",
+          "Back to catalog."
+        ],
+        "title": "High-End",
         "allow_cancel": true
       }
     ]
@@ -405,7 +482,9 @@
         "type": "good"
       },
       {
-        "run_eocs": "EOC_MW_SHOP"
+        "if": { "compare_string": [ "high", { "context_val": "ret" } ] },
+        "then": [ { "run_eocs": "EOC_MW_SHOP_HIGH" } ],
+        "else": [ { "run_eocs": "EOC_MW_SHOP" } ]
       }
     ],
     "false_effect": [
@@ -414,7 +493,9 @@
         "type": "bad"
       },
       {
-        "run_eocs": "EOC_MW_SHOP"
+        "if": { "compare_string": [ "high", { "context_val": "ret" } ] },
+        "then": [ { "run_eocs": "EOC_MW_SHOP_HIGH" } ],
+        "else": [ { "run_eocs": "EOC_MW_SHOP" } ]
       }
     ]
   },
@@ -425,7 +506,7 @@
       "and": [
         {
           "math": [
-            "u_mw_cents >= 15000"
+            "u_mw_cents >= 30000"
           ]
         },
         {
@@ -443,7 +524,7 @@
     "effect": [
       {
         "math": [
-          "u_mw_cents = u_mw_cents - 15000"
+          "u_mw_cents = u_mw_cents - 30000"
         ]
       },
       {
@@ -487,7 +568,7 @@
     "effect": [
       {
         "math": [
-          "u_mw_cents = u_mw_cents + 15000"
+          "u_mw_cents = u_mw_cents + 30000"
         ]
       },
       {
@@ -506,7 +587,7 @@
       "and": [
         {
           "math": [
-            "u_mw_cents >= 20000"
+            "u_mw_cents >= 40000"
           ]
         },
         {
@@ -529,7 +610,7 @@
     "effect": [
       {
         "math": [
-          "u_mw_cents = u_mw_cents - 20000"
+          "u_mw_cents = u_mw_cents - 40000"
         ]
       },
       {
@@ -573,7 +654,7 @@
     "effect": [
       {
         "math": [
-          "u_mw_cents = u_mw_cents + 20000"
+          "u_mw_cents = u_mw_cents + 40000"
         ]
       },
       {
