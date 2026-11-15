@@ -33,16 +33,16 @@
 | EOC | `EOC_MW_REFRESH_RANK` | ランク更新 |
 | EOC | `EOC_MW_OPEN_MOBILE` / `EOC_MW_OPEN_BRANCH` | 入口（携帯/支店） |
 | EOC | `EOC_MW_MENU` / `EOC_MW_SHOP` / 系 | メニュー・ショップ・カテゴリ |
-| EOC | `EOC_MW_SELL_MATS` / `EOC_MW_SELL_AMMO` / `EOC_MW_SELL_DO_WEIGHT` / `EOC_MW_SELL_DO` | 換金4系統のうちMATS/AMMO＋単価DO（MATSは素材46品をrate flag 3種で分割選択・所持＋地面の2ブロック計6エントリ。単価DOは重量式 `_value = max(1, floor(n_weight()/1000 × K))`、KはEXOTIC 4.0 / ALLOY 0.12 / 既定BULK 0.04。旧 `EOC_MW_SELL_DO` はAMMO専用として `_value=_count*2` 固定で存続。地面Phaseは `u_map_run_item_eocs` で同一DO流用） |
+| EOC | `EOC_MW_SELL_MATS` / `EOC_MW_SELL_AMMO` / `EOC_MW_SELL_DO_WEIGHT` / `EOC_MW_SELL_DO` | 換金4系統のうちMATS/AMMO＋単価DO（MATSは素材45品をrate flag 3種で分割選択・所持＋地面の2ブロック計6エントリ。単価DOは重量式 `_value = max(1, floor(n_weight()/1000 × K))`、KはEXOTIC 4.0 / ALLOY 0.12 / 既定BULK 0.04。旧 `EOC_MW_SELL_DO` はAMMO専用として `_value=_count*2` 固定で存続。地面Phaseは `u_map_run_item_eocs` で同一DO流用） |
 | EOC | `EOC_MW_SELL_CHEAP` / `EOC_MW_SELL_DO_CHEAP` | 砂・紙の換金wrapper＋DO（50 charges = 1c、不足時は保持） |
 | EOC | `EOC_MW_SELL_VALUABLES` | 貴重品の親セレクタ（Platinum / Diamond / Gems / Gold / Back、単一effectのみ） |
 | EOC | `EOC_MW_SELL_PLATINUM` / `EOC_MW_SELL_DO_PLATINUM` | プラチナ換金wrapper＋DO（1000c/charge） |
 | EOC | `EOC_MW_SELL_GOLD` / `EOC_MW_SELL_DO_GOLD` | 金換金wrapper＋DO（100c/charge。`gold_small` のみ） |
-| item | `sell_tiers.json` 46件 | 重量単価用 `copy-from` 上書き（`MW_SELL_BULK` 33＋`MW_SELL_ALLOY` 4＋`MW_SELL_EXOTIC` 9のflag付与のみ・全品明示。`extend.flags` 追記のみで上書き禁止） |
+| item | `sell_tiers.json` 45件 | 重量単価用 `copy-from` 上書き（`MW_SELL_BULK` 32＋`MW_SELL_ALLOY` 4＋`MW_SELL_EXOTIC` 9のflag付与のみ・全品明示。`extend.flags` 追記のみで上書き禁止） |
 | json_flag | `MW_SELL_BULK` / `MW_SELL_ALLOY` / `MW_SELL_EXOTIC` | 重量単価の係数目印（BULK 0.04 / ALLOY 0.12 / EXOTIC 4.0 c/g。DO内で `npc_has_flag` 分岐） |
 | EOC | `EOC_MW_SELL_GEM_DIAMOND` / `EOC_MW_SELL_DO_GEM_DIAMOND` | ダイヤ換金wrapper＋DO（5000c/個） |
 | EOC | `EOC_MW_SELL_GEMS_OTHER` / `EOC_MW_SELL_DO_GEMS_OTHER` | その他宝石9種の換金wrapper＋DO（1500c/個一律） |
-| EOC | `EOC_MW_SHOP_CONS` / `_TOOLS` / `_ARMOR` / `_LEASE` / `EOC_MW_SHOP_HIGH` | カテゴリ4種＋Rank2高額品タブ（`autoclave`/`solar_panel_v2`/`purifier`＋Backの4枠。CONS方式のinline 3品で `ret:high` 付与） |
+| EOC | `EOC_MW_SHOP_CONS` / `_TOOLS` / `_ARMOR` / `_LEASE` / `EOC_MW_SHOP_HIGH` | カテゴリ5種（既存4＋Rank2高額品1）（`autoclave`/`solar_panel_v2`/`purifier`＋Backの4枠。CONS方式のinline 3品で `ret:high` 付与） |
 | EOC | `EOC_MW_BUY_<item>` ×17（inline） | 商品別購入ラッパー（selector内、ID必須。HIGH品3は `ret:high` で購入元タブへ帰還） |
 | EOC | `EOC_MW_BUY_BLADE_OK` / `_FAIL` / `EOC_MW_BUY_PLATE_OK` / `_FAIL` | リース成否分岐 |
 | EOC | `EOC_MW_CLOSE` | メニュー終了 |
@@ -63,7 +63,7 @@
 - [x] `external/cdda/data/json/recipes/recipe_others.json` — `activity_level` 記法確認
 - [x] `external/cdda/doc/JSON/EFFECT_ON_CONDITION.md` — `u_spawn_item` flags / `u_cast_spell` true/false / `run_eoc_selector` variables / `recurrence` 秒 / `reveal_map` location変数 / `u_query` 条件 / `npc_die` アイテム削除を確認
 - [x] `external/cdda/doc/JSON/NPCs.md` — `u_spawn_item` の `flags` 配列、`u_remove_item_with` の全削除を確認
-- 換金ホワイトリストから `pipe` を除外（バニラ `pipe` 製作→分解で `scrap`×12の自己増殖ループになるため。現行は素材46＋Ammo 6体制。削除7品: `plastic_sheet`・`wire`・`lump_cast_iron`・`denim_patch`＋`sheet_denim_patchwork`・`scrap_cotton`・`scrap_leather`。追加1品: `bottle_glass`＝容器のため中身消滅リスクあり・Level3で要検証）
+- 換金ホワイトリストから `pipe` を除外（バニラ `pipe` 製作→分解で `scrap`×12の自己増殖ループになるため。現行は素材45＋Ammo 6体制。削除7品: `plastic_sheet`・`wire`・`lump_cast_iron`・`denim_patch`＋`sheet_denim_patchwork`・`scrap_cotton`・`scrap_leather`。`bottle_glass` は容器の中身消滅・重量水増しリスクのため対象外（空判定EOCなし））
 - 売却5リスト（AMMOを除く。MATS改修1＋CHEAP1＋貴重品3）の `excluded_flags` は意図的に `[MISSION_ITEM, NO_UNWIELD]` のみ（`TRADER_AVOID` 追加禁止＝`splinter` が売れなくなる。AMMOは `TRADER_AVOID` 維持。購入品は `EOC_MW_BUY` の `TRADER_AVOID` 刻印＋AMMO側除外で再売不可。解除側5リストはショップ品とID重なりなし）
 - 新規5DOは複製（高額4DOは単価式のみ相違、CHEAPは `floor(_count/50)` のゼロガード分岐付きで別形のため共通化不可。高額4DOも `variables` 伝播がtalker境界で未検証のため暫定複製。携帯半額の `max(1,...)` は0c消去の防止ガードとして維持）
 - 呪文 `flags: [NO_LEGS, NO_HANDS, SILENT]` の `SILENT` は詠唱メッセージ抑制（自販機演出）のため意図的に追加
