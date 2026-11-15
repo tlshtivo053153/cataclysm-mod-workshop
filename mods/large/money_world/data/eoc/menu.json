@@ -31,11 +31,11 @@
       { "math": [ "_display = floor( u_mw_cents / 100 )" ] },
       { "u_message": "Meridian balance: $<context_val:display> (<u_val:mw_cents>c) Tier <u_val:mw_rank>." },
       {
-        "run_eoc_selector": [ "EOC_MW_SELL_SCRAP", "EOC_MW_SELL_AMMO", "EOC_MW_SELL_CHEAP", "EOC_MW_SELL_VALUABLES", "EOC_MW_SHOP", "EOC_MW_SERVICE", "EOC_MW_CLOSE" ],
-        "names": [ "Sell scrap", "Sell ammo", "Sell bulk", "Sell valuables", "Buy", "Services", "Close" ],
+        "run_eoc_selector": [ "EOC_MW_SELL_MATS", "EOC_MW_SELL_AMMO", "EOC_MW_SELL_CHEAP", "EOC_MW_SELL_VALUABLES", "EOC_MW_SHOP", "EOC_MW_SERVICE", "EOC_MW_CLOSE" ],
+        "names": [ "Sell materials", "Sell ammo", "Sell bulk", "Sell valuables", "Buy", "Services", "Close" ],
         "keys": [ "s", "a", "e", "p", "b", "v", "c" ],
         "descriptions": [
-          "Recycler buys T1 scrap at 2c and patches at 1c per charge (branch).",
+          "Recycler buys materials by weight and rate flag (branch).",
           "Recycler buys whitelisted ammo at 2 cents per round.",
           "Recycler buys bulk sand and paper at 50 charges per cent.  Remainder lost.",
           "Sell platinum, gold and gems.",

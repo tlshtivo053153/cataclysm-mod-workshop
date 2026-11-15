@@ -1,135 +1,47 @@
 [
   {
     "type": "effect_on_condition",
-    "id": "EOC_MW_SELL_SCRAP",
+    "id": "EOC_MW_SELL_MATS",
     "effect": [
       {
         "u_run_inv_eocs": "manual_mult",
-        "title": "Sell scrap/bulk (T1 2c / patch 1c, branch)",
+        "title": "Sell materials (weight x rate, branch)",
         "search_data": [
           {
-            "id": [
-              "scrap",
-              "spike",
-              "cu_pipe",
-              "scrap_brass",
-              "sheet_metal_small",
-              "steel_chunk",
-              "steel_lump",
-              "hinge",
-              "scrap_copper",
-              "copper_rod",
-              "wire",
-              "chunk_cast_iron",
-              "lump_cast_iron",
-              "plank_short",
-              "plank_long",
-              "2x4",
-              "plastic_chunk",
-              "plastic_sheet",
-              "plastic_sheet_small",
-              "lc_steel_chunk",
-              "lc_steel_lump",
-              "glass_sheet",
-              "scrap_cotton",
-              "scrap_leather",
-              "scrap_kevlar",
-              "scrap_nomex",
-              "scrap_denim",
-              "scrap_canvas",
-              "leather",
-              "fur",
-              "felt_patch",
-              "nomex",
-              "kevlar_patch",
-              "sheet_cotton",
-              "sheet_kevlar",
-              "cotton_patchwork",
-              "denim_patch",
-              "canvas_patch",
-              "lycra_patch",
-              "sheet_leather_patchwork",
-              "sheet_fur_patchwork",
-              "sheet_cotton_patchwork",
-              "sheet_faux_fur_patchwork",
-              "sheet_felt_patchwork",
-              "sheet_kevlar_patchwork",
-              "sheet_lycra_patchwork",
-              "sheet_neoprene_patchwork",
-              "sheet_nomex_patchwork",
-              "sheet_nylon_patchwork",
-              "sheet_denim_patchwork",
-              "sheet_canvas_patchwork"
-            ],
+            "flags": [ "MW_SELL_BULK" ],
+            "excluded_flags": [ "MISSION_ITEM", "NO_UNWIELD" ]
+          },
+          {
+            "flags": [ "MW_SELL_ALLOY" ],
+            "excluded_flags": [ "MISSION_ITEM", "NO_UNWIELD" ]
+          },
+          {
+            "flags": [ "MW_SELL_EXOTIC" ],
             "excluded_flags": [ "MISSION_ITEM", "NO_UNWIELD" ]
           }
         ],
-        "true_eocs": [ "EOC_MW_SELL_DO" ]
+        "true_eocs": [ "EOC_MW_SELL_DO_WEIGHT" ]
       },
       {
         "u_map_run_item_eocs": "manual_mult",
         "min_radius": 0,
         "max_radius": 1,
-        "title": "Sell scrap/bulk (ground, T1 2c / patch 1c, branch)",
+        "title": "Sell materials (ground, weight x rate, branch)",
         "search_data": [
           {
-            "id": [
-              "scrap",
-              "spike",
-              "cu_pipe",
-              "scrap_brass",
-              "sheet_metal_small",
-              "steel_chunk",
-              "steel_lump",
-              "hinge",
-              "scrap_copper",
-              "copper_rod",
-              "wire",
-              "chunk_cast_iron",
-              "lump_cast_iron",
-              "plank_short",
-              "plank_long",
-              "2x4",
-              "plastic_chunk",
-              "plastic_sheet",
-              "plastic_sheet_small",
-              "lc_steel_chunk",
-              "lc_steel_lump",
-              "glass_sheet",
-              "scrap_cotton",
-              "scrap_leather",
-              "scrap_kevlar",
-              "scrap_nomex",
-              "scrap_denim",
-              "scrap_canvas",
-              "leather",
-              "fur",
-              "felt_patch",
-              "nomex",
-              "kevlar_patch",
-              "sheet_cotton",
-              "sheet_kevlar",
-              "cotton_patchwork",
-              "denim_patch",
-              "canvas_patch",
-              "lycra_patch",
-              "sheet_leather_patchwork",
-              "sheet_fur_patchwork",
-              "sheet_cotton_patchwork",
-              "sheet_faux_fur_patchwork",
-              "sheet_felt_patchwork",
-              "sheet_kevlar_patchwork",
-              "sheet_lycra_patchwork",
-              "sheet_neoprene_patchwork",
-              "sheet_nomex_patchwork",
-              "sheet_nylon_patchwork",
-              "sheet_denim_patchwork",
-              "sheet_canvas_patchwork"
-            ],
+            "flags": [ "MW_SELL_BULK" ],
+            "excluded_flags": [ "MISSION_ITEM", "NO_UNWIELD" ]
+          },
+          {
+            "flags": [ "MW_SELL_ALLOY" ],
+            "excluded_flags": [ "MISSION_ITEM", "NO_UNWIELD" ]
+          },
+          {
+            "flags": [ "MW_SELL_EXOTIC" ],
             "excluded_flags": [ "MISSION_ITEM", "NO_UNWIELD" ]
           }
         ],
-        "true_eocs": [ "EOC_MW_SELL_DO" ]
+        "true_eocs": [ "EOC_MW_SELL_DO_WEIGHT" ]
       },
       { "run_eocs": "EOC_MW_MENU" }
     ]
@@ -157,11 +69,37 @@
     "id": "EOC_MW_SELL_DO",
     "effect": [
       { "math": [ "_count = max( 1, n_val( 'count' ) )" ] },
+      { "math": [ "_value = _count * 2" ] },
       {
-        "if": { "npc_has_flag": "MW_SELL_T2" },
-        "then": [ { "math": [ "_value = _count * 1" ] } ],
-        "else": [ { "math": [ "_value = _count * 2" ] } ]
+        "if": { "math": [ "u_mw_branch == 0" ] },
+        "then": [ { "math": [ "_value = max( 1, floor( _value * 0.5 ) )" ] } ]
       },
+      { "math": [ "_display = floor( _value / 100 )" ] },
+      { "u_message": "Sold <context_val:count>x <npc_name> for <context_val:value>c ($<context_val:display>).", "type": "good" },
+      { "npc_die": { "remove_corpse": true, "supress_message": true } },
+      { "math": [ "u_mw_cents = u_mw_cents + _value" ] },
+      { "math": [ "u_mw_total_sold = u_mw_total_sold + _value" ] },
+      { "run_eocs": "EOC_MW_REFRESH_RANK" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SELL_DO_WEIGHT",
+    "effect": [
+      { "math": [ "_count = max( 1, n_val( 'count' ) )" ] },
+      { "math": [ "_w_g = n_weight() / 1000" ] },
+      {
+        "if": { "npc_has_flag": "MW_SELL_EXOTIC" },
+        "then": [ { "math": [ "_value = floor( _w_g * 4.0 )" ] } ],
+        "else": [
+          {
+            "if": { "npc_has_flag": "MW_SELL_ALLOY" },
+            "then": [ { "math": [ "_value = floor( _w_g * 0.12 )" ] } ],
+            "else": [ { "math": [ "_value = floor( _w_g * 0.04 )" ] } ]
+          }
+        ]
+      },
+      { "math": [ "_value = max( 1, _value )" ] },
       {
         "if": { "math": [ "u_mw_branch == 0" ] },
         "then": [ { "math": [ "_value = max( 1, floor( _value * 0.5 ) )" ] } ]
