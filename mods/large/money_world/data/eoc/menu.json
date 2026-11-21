@@ -27,26 +27,7 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_MENU",
-    "effect": [
-      { "math": [ "_display = floor( u_mw_cents / 100 )" ] },
-      { "u_message": "Meridian balance: $<context_val:display> (<u_val:mw_cents>c) Tier <u_val:mw_rank>." },
-      {
-        "run_eoc_selector": [ "EOC_MW_SELL_MATS", "EOC_MW_SELL_AMMO", "EOC_MW_SELL_CHEAP", "EOC_MW_SELL_VALUABLES", "EOC_MW_SHOP", "EOC_MW_SERVICE", "EOC_MW_CLOSE" ],
-        "names": [ "Sell materials", "Sell ammo", "Sell bulk", "Sell valuables", "Buy", "Services", "Close" ],
-        "keys": [ "s", "a", "e", "p", "b", "v", "c" ],
-        "descriptions": [
-          "Recycler buys materials by weight and rate flag (branch).",
-          "Recycler buys whitelisted ammo at 2 cents per round.",
-          "Recycler buys bulk sand and paper at 50 charges per cent.  Remainder lost.",
-          "Sell platinum, gold and gems.",
-          "Spend account balance on goods and leases.",
-          "Clinic and map survey.",
-          "Walk away.  The bank remains."
-        ],
-        "title": "Meridian",
-        "allow_cancel": true
-      }
-    ]
+    "effect": [{ "open_dialogue": { "topic": "TALK_MW_MENU" } }]
   },
   {
     "type": "effect_on_condition",

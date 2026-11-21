@@ -1,0 +1,16 @@
+[
+  {
+    "type": "talk_topic",
+    "id": "TALK_MW_MENU",
+    "dynamic_line": "Meridian terminal.  Balance <u_val:mw_cents>c Tier <u_val:mw_rank>.",
+    "responses": [
+      { "text": "Sell materials", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_MW_SELL_MATS" } },
+      { "text": "Sell ammo", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_MW_SELL_AMMO" } },
+      { "text": "Sell bulk", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_MW_SELL_CHEAP" } },
+      { "text": "Sell valuables", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_MW_SELL_VALUABLES" } },
+      { "text": "Buy", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_MW_SHOP" } },
+      { "text": "Services", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_MW_SERVICE" } },
+      { "text": "Close", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_MW_CLOSE" } }
+    ]
+  }
+]
