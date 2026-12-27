@@ -3,9 +3,10 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_SELL_MATS",
     "effect": [
+      { "math": [ "_sold_before = u_mw_total_sold" ] },
       {
         "u_run_inv_eocs": "manual_mult",
-        "title": "Sell materials (weight x rate, branch)",
+        "title": "Sell materials (weight x rate)",
         "search_data": [
           {
             "flags": [ "MW_SELL_BULK" ],
@@ -26,7 +27,7 @@
         "u_map_run_item_eocs": "manual_mult",
         "min_radius": 0,
         "max_radius": 1,
-        "title": "Sell materials (ground, weight x rate, branch)",
+        "title": "Sell materials (ground, weight x rate)",
         "search_data": [
           {
             "flags": [ "MW_SELL_BULK" ],
@@ -42,6 +43,11 @@
           }
         ],
         "true_eocs": [ "EOC_MW_SELL_DO_WEIGHT" ]
+      },
+      { "math": [ "_proceeds = u_mw_total_sold - _sold_before" ] },
+      {
+        "if": { "math": [ "_proceeds > 0" ] },
+        "then": [ { "u_message": "Materials sold for <context_val:proceeds>c in total.", "type": "good" } ]
       },
       { "run_eocs": "EOC_MW_MENU" }
     ]
@@ -86,7 +92,6 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_SELL_DO_WEIGHT",
     "effect": [
-      { "math": [ "_count = max( 1, n_val( 'count' ) )" ] },
       { "math": [ "_w_g = n_weight() / 1000" ] },
       {
         "if": { "npc_has_flag": "MW_SELL_EXOTIC" },
@@ -104,8 +109,6 @@
         "if": { "math": [ "u_mw_branch == 0" ] },
         "then": [ { "math": [ "_value = max( 1, floor( _value * 0.5 ) )" ] } ]
       },
-      { "math": [ "_display = floor( _value / 100 )" ] },
-      { "u_message": "Sold <context_val:count>x <npc_name> for <context_val:value>c ($<context_val:display>).", "type": "good" },
       { "npc_die": { "remove_corpse": true, "supress_message": true } },
       { "math": [ "u_mw_cents = u_mw_cents + _value" ] },
       { "math": [ "u_mw_total_sold = u_mw_total_sold + _value" ] },

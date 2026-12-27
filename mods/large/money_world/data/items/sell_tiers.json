@@ -427,6 +427,20 @@
   },
   {
     "type": "ITEM",
+    "id": "e_scrap",
+    "copy-from": "e_scrap",
+    "name": { "str": "electronic scrap" },
+    "extend": { "flags": [ "MW_SELL_ALLOY" ] }
+  },
+  {
+    "type": "ITEM",
+    "id": "scrap_aluminum",
+    "copy-from": "scrap_aluminum",
+    "name": { "str_sp": "scrap aluminum" },
+    "extend": { "flags": [ "MW_SELL_ALLOY" ] }
+  },
+  {
+    "type": "ITEM",
     "id": "cu_pipe",
     "copy-from": "cu_pipe",
     "extend": {
