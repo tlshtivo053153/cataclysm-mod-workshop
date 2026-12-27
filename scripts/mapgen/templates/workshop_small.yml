@@ -1,0 +1,10 @@
+rooms:
+  - { id: yard, w: 24, h: 24, wall: " ", floor: " " }
+  - { id: workshop, inside: yard, gap: 3, w: 18, h: 15, wall: "#", floor: "." }
+doors:
+  - { from: yard, to: workshop, side: north, char: "+" }
+  - { from: yard, to: workshop, side: south, char: "+" }
+slots:
+  benches: [[6, 7], [6, 10], [6, 13], [17, 7], [17, 10], [17, 13]]
+  parts: [[4, 6], [4, 7], [4, 8], [4, 12], [4, 13], [4, 14],
+          [19, 6], [19, 7], [19, 8], [19, 12], [19, 13], [19, 14]]

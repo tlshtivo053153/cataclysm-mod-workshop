@@ -7,7 +7,7 @@ CDDA の mapgen JSON を YAML DSL で記述し、コンパイルするツール�
 
 ## テンプレート
 
-倉庫・小屋・店舗は、座標や文字を指定せずに生成できる。次の例を `shop.yml` に保存する。
+次の 10 種類の建物は、座標や文字を指定せずに生成できる。次の例を `shop.yml` に保存する。
 `om_terrain` は対象の既存 ID または Mod が別途定義する ID に置き換える。新規の overmap 地形は自動作成されない。
 
 ```yaml
@@ -19,13 +19,42 @@ entries:
       backroom: medical_supplies
 ```
 
-| template | 指定できるスロット |
+| template | `slots` の指定例 |
 |---|---|
-| `warehouse_small`（事務室付き倉庫） | `storage` |
-| `single_room`（小屋） | `storage` |
-| `shop_small`（店舗） | `sales`、`backroom` |
+| `warehouse_small`（事務室付き倉庫） | `{ storage: hardware, office: office_supplies }` |
+| `single_room`（小屋） | `{ storage: cleaning_supplies }` |
+| `shop_small`（店舗） | `{ sales: food_supplies, backroom: medical_supplies }` |
+| `library_small`（中央通路のある図書館） | `{ west: novels, east: textbooks }` |
+| `workshop_small`（南北に出入口のある作業場） | `{ benches: mechanic_tools, parts: electronics }` |
+| `cottage_small`（台所と寝室のある住宅） | `{ kitchen: kitchen_supplies, bedroom: bedding }` |
+| `cafe_small`（カフェ） | `{ tables: cafe_tables, display: cafe_display }` |
+| `school_small`（教室と職員室のある学校） | `{ students: school_desks, staff: office_supplies }` |
+| `post_office_small`（裏口付きの郵便局） | `{ service: office_supplies, sorting: postal_mail }` |
+| `outdoor_store_small`（別売場のあるアウトドア用品店） | `{ main: fishing_gear, annex: garden_tools }` |
 
-各スロットに `medical_supplies`（戸棚と softdrugs）、`food_supplies`（棚と cannedfood）、`empty`（床のみ）を指定できる。物資は家具ごとに chance 70。省略時は空になり、全室を空にする場合は `slots` ごと省略できる。
+どのスロットにも次のプリセットを指定できる。物資の出現確率は家具ごとに `chance: 70`。
+スロットを省略するか `empty` を指定すると床のみになる。全室を空にする場合は `slots` ごと省略できる。
+
+| プリセット | 家具 | アイテムグループ |
+|---|---|---|
+| `medical_supplies` | 戸棚 | `softdrugs` |
+| `food_supplies` | 棚 | `cannedfood` |
+| `office_supplies` | 机 | `office` |
+| `novels` | 本棚 | `novels` |
+| `textbooks` | 本棚 | `textbooks` |
+| `hardware` | 棚 | `hardware` |
+| `mechanic_tools` | 作業台 | `mechanics` |
+| `electronics` | ロッカー | `electronics` |
+| `kitchen_supplies` | カウンター | `kitchen` |
+| `clothing` | 衣装だんす | `dresser` |
+| `bedding` | ベッド | `bed` |
+| `cleaning_supplies` | 戸棚 | `cleaning` |
+| `cafe_tables` | テーブル | `coffee_table` |
+| `cafe_display` | ショーケース | `coffee_display` |
+| `school_desks` | 机 | `school` |
+| `postal_mail` | カウンター | `mail_postal` |
+| `fishing_gear` | 棚 | `fishing_items` |
+| `garden_tools` | 棚 | `garden_shed` |
 
 ```bash
 mapgen-compile --list-templates

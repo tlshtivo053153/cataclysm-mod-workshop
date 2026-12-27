@@ -24,9 +24,10 @@ def compile_map(tmp_path, entry, **options):
 
 @pytest.mark.parametrize("template", TEMPLATES)
 def test_all_slot_combinations(tmp_path, template):
-    slots = load_template(template)["slots"]
+    layout = load_template(template)
+    slots = layout["slots"]
     default = compile_map(tmp_path, {"template": template})["object"]
-    assert sum(row.count("+") for row in default["rows"]) == (1 if template == "single_room" else 2)
+    assert sum(row.count("+") for row in default["rows"]) == len(layout["doors"])
     for choices in product(PRESETS, repeat=len(slots)):
         selected = dict(zip(slots, choices, strict=True))
         obj = compile_map(tmp_path, {"template": template, "slots": selected})["object"]
@@ -83,14 +84,22 @@ def test_fixed_canvas(tmp_path, options):
 def test_discovery(monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["mapgen-compile", "--list-templates"])
     assert main() == 0
-    assert set(capsys.readouterr().out.split()) == {"single_room", "warehouse_small", "shop_small"}
+    assert set(capsys.readouterr().out.split()) == {
+        "single_room",
+        "warehouse_small",
+        "shop_small",
+        "library_small",
+        "workshop_small",
+        "cottage_small",
+        "cafe_small",
+        "school_small",
+        "post_office_small",
+        "outdoor_store_small",
+    }
     monkeypatch.setattr("sys.argv", ["mapgen-compile", "--describe", "shop_small"])
     assert main() == 0
     output = capsys.readouterr().out
-    assert all(
-        word in output
-        for word in ("sales", "backroom", "empty", "medical_supplies", "food_supplies")
-    )
+    assert all(word in output for word in ("sales", "backroom", *PRESETS))
 
 
 def test_explain_inline_definitions(tmp_path, monkeypatch, capsys):

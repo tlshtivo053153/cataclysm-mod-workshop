@@ -1,0 +1,12 @@
+rooms:
+  - { id: yard, w: 24, h: 24, wall: " ", floor: " " }
+  - { id: lobby, inside: yard, gap: 3, w: 17, h: 8, wall: "#", floor: "." }
+  - { id: sorting, below: lobby, w: 17, h: 11, wall: "#", floor: "." }
+doors:
+  - { from: yard, to: lobby, side: north, char: "+" }
+  - { from: lobby, to: sorting, char: "+" }
+  - { from: yard, to: sorting, side: south, char: "+" }
+slots:
+  service: [[6, 8], [7, 8], [15, 8], [16, 8]]
+  sorting: [[6, 13], [7, 13], [8, 13], [14, 13], [15, 13], [16, 13],
+            [6, 17], [7, 17], [8, 17], [14, 17], [15, 17], [16, 17]]

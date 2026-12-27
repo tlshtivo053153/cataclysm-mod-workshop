@@ -1,0 +1,8 @@
+rooms:
+  - { id: yard, w: 24, h: 24, wall: " ", floor: " " }
+  - { id: cafe, inside: yard, gap: 4, w: 16, h: 15, wall: "#", floor: "." }
+doors:
+  - { from: yard, to: cafe, side: north, char: "+" }
+slots:
+  tables: [[7, 8], [11, 8], [15, 8], [7, 12], [11, 12], [15, 12]]
+  display: [[8, 15], [9, 15], [10, 15], [11, 15], [12, 15], [13, 15]]

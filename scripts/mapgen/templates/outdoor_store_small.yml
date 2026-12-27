@@ -1,0 +1,11 @@
+rooms:
+  - { id: yard, w: 24, h: 24, wall: " ", floor: " " }
+  - { id: main, inside: yard, gap: 3, w: 11, h: 18, wall: "#", floor: "." }
+  - { id: annex, right_of: main, w: 8, h: 12, wall: "#", floor: "." }
+doors:
+  - { from: yard, to: main, side: north, char: "+" }
+  - { from: main, to: annex, char: "+" }
+slots:
+  main: [[5, 7], [5, 8], [5, 9], [5, 10], [5, 14], [5, 15], [5, 16], [5, 17],
+         [11, 14], [11, 15], [11, 16], [11, 17]]
+  annex: [[15, 5], [16, 5], [17, 5], [18, 5], [15, 12], [16, 12], [17, 12], [18, 12]]

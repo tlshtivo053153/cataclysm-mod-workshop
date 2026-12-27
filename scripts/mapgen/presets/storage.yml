@@ -1,3 +1,19 @@
 empty: {}
 medical_supplies: { char: M, furniture: f_cupboard, item: softdrugs, chance: 70 }
 food_supplies: { char: F, furniture: f_rack, item: cannedfood, chance: 70 }
+office_supplies: { char: D, furniture: f_desk, item: office, chance: 70 }
+novels: { char: N, furniture: f_bookcase, item: novels, chance: 70 }
+textbooks: { char: T, furniture: f_bookcase, item: textbooks, chance: 70 }
+hardware: { char: H, furniture: f_rack, item: hardware, chance: 70 }
+mechanic_tools: { char: W, furniture: f_workbench, item: mechanics, chance: 70 }
+electronics: { char: E, furniture: f_locker, item: electronics, chance: 70 }
+kitchen_supplies: { char: K, furniture: f_counter, item: kitchen, chance: 70 }
+clothing: { char: C, furniture: f_dresser, item: dresser, chance: 70 }
+bedding: { char: B, furniture: f_bed, item: bed, chance: 70 }
+cleaning_supplies: { char: S, furniture: f_cupboard, item: cleaning, chance: 70 }
+cafe_tables: { char: A, furniture: f_table, item: coffee_table, chance: 70 }
+cafe_display: { char: P, furniture: f_displaycase, item: coffee_display, chance: 70 }
+school_desks: { char: U, furniture: f_desk, item: school, chance: 70 }
+postal_mail: { char: L, furniture: f_counter, item: mail_postal, chance: 70 }
+fishing_gear: { char: R, furniture: f_rack, item: fishing_items, chance: 70 }
+garden_tools: { char: G, furniture: f_rack, item: garden_shed, chance: 70 }

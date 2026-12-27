@@ -155,7 +155,7 @@
 
 ### mapgen の基本ルール
 
-- 倉庫・小屋・店舗は [テンプレートの使い方](../scripts/mapgen/README.md#テンプレート) を参照。`mapgen-compile --list-templates` で選び、`--describe shop_small` で選択肢を確認する。`--check-only` でエラーが出たら表示された候補に直し、再検証してから出力する。
+- 建物の定型配置には [テンプレートの使い方](../scripts/mapgen/README.md#テンプレート) を参照。`mapgen-compile --list-templates` で選び、`--describe shop_small` で選択肢を確認する。`--check-only` でエラーが出たら表示された候補に直し、再検証してから出力する。
 - **24x24グリッド**: `rows` 配列は必ず24行、各行24文字ちょうど。手動カウントはミスが多いため、Python等で全行長を検証する（`common_errors.md` 参照）
 - **`fill_ter`**: パレットにマッピングのない文字に適用されるデフォルト地形。`.` は安全だが、`,`（カンマ）は CDDA 内部で特別扱いされるため、パレット未マップ状態での使用はエラーになる
 - **パレット継承と文字競合**: 継承元パレットの全文字マッピングを事前確認すること。`shelter` パレット（`parametrized_walls_palette` 継承）および `roof_palette` の文字マッピングは `external/cdda/data/json/mapgen_palettes/` で確認可能
