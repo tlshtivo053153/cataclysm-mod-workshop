@@ -64,7 +64,7 @@
 - [x] `external/cdda/doc/JSON/EFFECT_ON_CONDITION.md` — `u_spawn_item` flags / `u_cast_spell` true/false / `run_eoc_selector` variables / `recurrence` 秒 / `reveal_map` location変数 / `u_query` 条件 / `npc_die` アイテム削除を確認
 - [x] `external/cdda/doc/JSON/NPCs.md` — `u_spawn_item` の `flags` 配列、`u_remove_item_with` の全削除を確認
 - 換金ホワイトリストから `pipe` を除外（バニラ `pipe` 製作→分解で `scrap`×12の自己増殖ループになるため。現行は素材45＋Ammo 6体制。削除7品: `plastic_sheet`・`wire`・`lump_cast_iron`・`denim_patch`＋`sheet_denim_patchwork`・`scrap_cotton`・`scrap_leather`。`bottle_glass` は容器の中身消滅・重量水増しリスクのため対象外（空判定EOCなし））
-- 売却5リスト（AMMOを除く。MATS改修1＋CHEAP1＋貴重品3）の `excluded_flags` は意図的に `[MISSION_ITEM, NO_UNWIELD]` のみ（`TRADER_AVOID` 追加禁止＝`splinter` が売れなくなる。AMMOは `TRADER_AVOID` 維持。購入品は `EOC_MW_BUY` の `TRADER_AVOID` 刻印＋AMMO側除外で再売不可。解除側5リストはショップ品とID重なりなし）
+- AMMO以外の売却処理（MATS・CHEAP・貴重品4種）の `excluded_flags` は意図的に `[MISSION_ITEM, NO_UNWIELD]` のみ（`TRADER_AVOID` 追加禁止＝`splinter` が売れなくなる。AMMOは `TRADER_AVOID` 維持。購入品は `EOC_MW_BUY` の `TRADER_AVOID` 刻印＋AMMO側除外で再売不可。AMMO以外のリストはショップ品とID重なりなし）
 - 新規5DOは複製（高額4DOは単価式のみ相違、CHEAPは `floor(_count/50)` のゼロガード分岐付きで別形のため共通化不可。高額4DOも `variables` 伝播がtalker境界で未検証のため暫定複製。携帯半額の `max(1,...)` は0c消去の防止ガードとして維持）
 - 呪文 `flags: [NO_LEGS, NO_HANDS, SILENT]` の `SILENT` は詠唱メッセージ抑制（自販機演出）のため意図的に追加
 - `u_cast_spell` の `true/false_eocs` はID文字列参照のみ（インライン記述はエンジン不安定のため不可。Level2で実証済み）
@@ -102,15 +102,18 @@
 4. Level3（手動。機能・悪用テスト12項目＋30日経済テストに準拠。要点のみ以下）:
    - 入手: いずれか1経路（homebooks出現/ATM再発行/レシピ作成）でカード入手→メニュー開放
    - 換金: `scrap` 100チャージ→スタック消滅・残高200c（重量式）一致・二重支払いなし。ammo代表1種（例 `9mm`）でも換金。同一品を携帯・支店で換金し料率差（50%/100%）確認。`tin`/`lead`系が選択肢に出ないこと
-   - 購入: bandagesで正常・残高不足・ランク不足の3分岐（残り13品は同一EOC経由のため省略可）
+   - 地面売却: 車両から足元・隣接マスへ素材を降ろし、携帯と支店の両方で複数選択する。所持品と地面は同じ `EOC_MW_SELL_DO_WEIGHT` を使い、`u_mw_branch` は買取率を切り替える。地面選択を支店限定にしない。
+   - 料率: `felt_patch` 1個につき支店12c・携帯6cを所持品と地面で比較する。範囲外・壁越し・容器内の素材は残り、対象が空の場合は入金されないこと。
+   - 購入: ランク0のbandagesで正常購入と残高不足を確認。十分な残高のあるランク1でランク2商品を購入できないことを確認
    - ランク2・高額品の確認はデバッグで `u_mw_total_sold` = 50000（ランク2閾値）に設定してプレート購入で実施
    - リース: 期限後に消失（装備中・所持・地面・セーブ跨ぎ）。プレートは装着のまま期限を迎えるケースを含む。期限操作はデバッグ時刻送りで実施
    - `_FAIL`系返金分岐は到達不能な防御のため未実行として記録する
    - セーブ→ロード後に `u_mw_cents` / `u_mw_total_sold` / `u_mw_rank` が維持されること
-   - 支店: デバッグreveal/テレポートでATM存在確認。死亡で残高消失、購入品14＋リース2が換金対象外であること、uncraft→換金の利益なしを確認
+   - 支店: デバッグreveal/テレポートでATM存在確認。死亡で残高消失、通常商品17品とリース2品の再売却不可、uncraft→換金の利益なしを確認。特に `9mm` と `223` は拾った弾を売却でき、購入分は `TRADER_AVOID` で除外されることを比較する
 
 ### 完了条件
 
 - [x] Level1: JSON構文OK
 - [x] Level2: 起動OK（エラーなし）
-- [x] Level3: 意図通り動作（全手順確認済み。Level定義の正本は `rules/verification.md`。T2/金/プラチナ1000c/地面Phase1の再確認は本拡張のLevel3で実施すること）
+- [x] Level3: 意図通り動作（従来の検証記録。Level定義の正本は `rules/verification.md`）
+- [ ] Level3再確認: 重量制素材・地面売却の両経路、金・プラチナの単価、ランク制限、購入弾薬の再売却防止を上記手順で確認する。

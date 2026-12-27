@@ -1,32 +1,43 @@
 # Money World — Meridian
 
-A dead economy's living bank. Find a Meridian card, sell junk and ammo to the
-recycler, and buy supplies and time-limited leases from machines, not humans.
+文明が崩壊した後も営業を続ける銀行、Meridian。探索や解体で集めた資源を換金し、物資の購入や装備のリースに使えます。
 
-## Setup
+## 導入とカードの入手
 
-- Back up your save before enabling. Removing this mod mid-save is unsupported:
-  visited branch tiles, the ATM furniture, and leased items reference mod IDs.
-- Enable `money_world` alongside `dda`. No other dependencies.
+- `dda` と `money_world` を有効にします。既存セーブは事前にバックアップしてください。訪問済みの支店やATM、リース品がMODのIDを参照するため、途中での削除はサポートしていません。
+- 住宅の本に紛れたカードを探すか、支店ATMで無料発行できます。プラスチック片、電子スクラップ、ワイヤーとはんだごてを使う製作レシピもあります。
+- 残高はキャラクターに紐づきます。カードを紛失しても再発行で引き継げますが、死亡すると失われます。バニラの現金、ATM、NPC交易とは別会計です。
 
-## How it works
+## 車両で集めた素材を売る
 
-- The card is a key, not a wallet. Balance lives on your character
-  (`u_mw_cents`) and survives losing the card. Death wipes it.
-- Buyback is recycler-only: T1 scrap 35 at 2c, patch-tier 16 at 1c, ammo at
-  2c per charge; gold 100c, platinum 1000c, diamond 5000c, other gems 1500c.
-  Branch ATM pays 100％, the mobile card pays 50％ (T2 single charge stays 1c;
-  halves apply from 2 charges).
-- Non-whitelisted items (containers, food, gear, valuables) are never bought,
-  so backpack contents can never vanish into a sale.
-- Top gear is lease-only and dissolves when the lease expires.
+支店ATMを操作できる位置に立ち、運んできた素材を足元か隣接マスに降ろします。「Sell materials」で所持品に続いて地面の素材を複数選択できます。重い荷物を何度も持ち替える必要はありません。
 
-## Reissue
+携帯カードでも同じ範囲の地面から売却できます。現地で換金するか、支店まで運んで満額を受け取るかを選べます。地面から売れるのは下表の重量制素材だけです。
 
-- Lost your card? Any branch ATM prints one for free, or craft one
-  (plastic chunk + e-scrap + wire, soldering).
+## 買取価格
 
-## v1.0 scope
+100c = $1。売却できるのは指定品だけです。
 
-- 14 permanent goods, 2 leases, 2 services, 1 branch, ranks 0-2.
-- No shared balance with vanilla `cash`, ATMs, or NPC traders.
+| 対象 | 支店ATMでの買取額 |
+|---|---:|
+| 木材・鉄・布など32品 | 0.04c/g |
+| 銅・真鍮など4品 | 0.12c/g |
+| ケブラー・ノーメックス・フェルト類9品 | 4c/g |
+| 弾薬6種 | 1発2c |
+| 砂・紙 | 同一スタック50チャージごとに1c |
+| 金・プラチナ | 1チャージにつき金100c、プラチナ1,000c |
+| ダイヤモンド・その他の対象宝石9種 | 1個につきダイヤ5,000c、その他1,500c |
+
+重量制素材は重さに単価を掛け、1c未満の端数を切り捨てます。携帯カードは支店価格の半額で、端数は切り捨てます。砂・紙を除き、最低買取額は1cです。
+
+**砂・紙は端数も消費します。** 支店では50、携帯では100チャージ未満なら売却されずに残ります。例えば支店で99チャージを売ると、スタック全体を消費して1cを受け取ります。
+
+## 口座と買い物
+
+累計換金額が$50でランク1、$500でランク2に上がります。購入で残高を使ってもランクは下がりません。
+
+- 通常商品17品（ランク2限定の高額商品3品を含む）
+- リース装備2品（ブレード6時間、プレート12時間）。期限が来ると消失します。
+- 診療と地図調査の2サービス
+
+開発方針は[仕様書](spec.md)、実装と検証手順は[設計書](design.md)を参照してください。
