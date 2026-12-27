@@ -6,5 +6,142 @@
     "name": "Meridian branch",
     "sym": "M",
     "color": "light_cyan"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "mw_warehouse",
+    "copy-from": "generic_city_building",
+    "name": "Meridian logistics warehouse",
+    "sym": "M",
+    "color": "cyan"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "mw_atm_corner",
+    "copy-from": "generic_city_building",
+    "name": "Meridian ATM corner",
+    "sym": "M",
+    "color": "light_cyan"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "mw_drive_through",
+    "copy-from": "generic_city_building",
+    "name": "Meridian drive-through",
+    "sym": "M",
+    "color": "light_cyan"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "mw_local_branch",
+    "copy-from": "generic_city_building",
+    "name": "Meridian local branch",
+    "sym": "M",
+    "color": "cyan"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "mw_exchange",
+    "copy-from": "generic_city_building",
+    "name": "Meridian precious metals exchange",
+    "sym": "M",
+    "color": "yellow"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "mw_medical",
+    "copy-from": "generic_city_building",
+    "name": "Meridian medical center",
+    "sym": "M",
+    "color": "light_red"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "mw_security",
+    "copy-from": "generic_city_building",
+    "name": "Meridian security center",
+    "sym": "M",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["mw_central_f1_0_0", "mw_central_f1_0_1", "mw_central_f1_1_0", "mw_central_f1_1_1"],
+    "copy-from": "generic_city_building",
+    "name": "Meridian central branch",
+    "sym": "M",
+    "color": "light_cyan",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["mw_central_b1_0_0", "mw_central_b1_0_1", "mw_central_b1_1_0", "mw_central_b1_1_1"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Meridian central branch",
+    "sym": "M",
+    "color": "light_cyan",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["mw_datacenter_f1_0_0", "mw_datacenter_f1_0_1"],
+    "copy-from": "generic_city_building",
+    "name": "Meridian data center",
+    "sym": "M",
+    "color": "cyan",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["mw_datacenter_b1_0_0", "mw_datacenter_b1_0_1"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Meridian data center",
+    "sym": "M",
+    "color": "cyan",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["mw_hq_f1_0_0", "mw_hq_f1_0_1", "mw_hq_f1_0_2", "mw_hq_f1_1_0", "mw_hq_f1_1_1", "mw_hq_f1_1_2", "mw_hq_f1_2_0", "mw_hq_f1_2_1", "mw_hq_f1_2_2"],
+    "copy-from": "generic_city_building",
+    "name": "Meridian headquarters",
+    "sym": "M",
+    "color": "yellow",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["mw_hq_f2_0_0", "mw_hq_f2_0_1", "mw_hq_f2_0_2", "mw_hq_f2_1_0", "mw_hq_f2_1_1", "mw_hq_f2_1_2", "mw_hq_f2_2_0", "mw_hq_f2_2_1", "mw_hq_f2_2_2"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Meridian headquarters",
+    "sym": "M",
+    "color": "yellow",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["mw_hq_f3_0_0", "mw_hq_f3_0_1", "mw_hq_f3_0_2", "mw_hq_f3_1_0", "mw_hq_f3_1_1", "mw_hq_f3_1_2", "mw_hq_f3_2_0", "mw_hq_f3_2_1", "mw_hq_f3_2_2"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Meridian headquarters",
+    "sym": "M",
+    "color": "yellow",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["mw_hq_b1_0_0", "mw_hq_b1_0_1", "mw_hq_b1_0_2", "mw_hq_b1_1_0", "mw_hq_b1_1_1", "mw_hq_b1_1_2", "mw_hq_b1_2_0", "mw_hq_b1_2_1", "mw_hq_b1_2_2"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Meridian headquarters",
+    "sym": "M",
+    "color": "yellow",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["mw_hq_b2_0_0", "mw_hq_b2_0_1", "mw_hq_b2_0_2", "mw_hq_b2_1_0", "mw_hq_b2_1_1", "mw_hq_b2_1_2", "mw_hq_b2_2_0", "mw_hq_b2_2_1", "mw_hq_b2_2_2"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Meridian headquarters",
+    "sym": "M",
+    "color": "yellow",
+    "vision_levels": "large_city_building"
   }
 ]

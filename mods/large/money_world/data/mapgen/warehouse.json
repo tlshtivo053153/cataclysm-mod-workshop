@@ -1,0 +1,61 @@
+[
+  {
+    "type": "mapgen",
+    "om_terrain": "mw_warehouse",
+    "weight": 100,
+    "object": {
+      "fill_ter": "t_pavement",
+      "rotation": 2,
+      "rows": [
+        "########################",
+        "#ddFFF#rrrFFrrrrFFrrrFF#",
+        "#FCFFF+FFFFFFFFFFFFFFFF#",
+        "#FFFFC#FFxxFFxxFFxxFFFF#",
+        "#FFdFF#FFFFFFFFFFFFFFFF#",
+        "##--+#####++##++########",
+        "#rFFF#..................",
+        "#rFFF#..yyyy..yyyy......",
+        "#FFFF+..y........y......",
+        "#FxxF#..y........y......",
+        "#FFFF#..................",
+        "######..y........y......",
+        "........y........y......",
+        ".....A............A.....",
+        "........y........y......",
+        "........y........y......",
+        "........................",
+        "........y........y......",
+        "........y........y......",
+        "........................",
+        "........y........y......",
+        "........y........y......",
+        "........................",
+        "........................"
+      ],
+      "terrain": {
+        "#": "t_concrete_wall",
+        ".": "t_pavement",
+        "y": "t_pavement_y",
+        "+": "t_door_c",
+        "-": "t_window",
+        "F": "t_floor",
+        "d": "t_floor",
+        "C": "t_floor",
+        "r": "t_floor",
+        "x": "t_floor"
+      },
+      "furniture": {
+        "A": "f_mw_atm",
+        "d": "f_desk",
+        "C": "f_chair",
+        "r": "f_rack",
+        "x": "f_crate_c"
+      },
+      "items": {
+        "d": { "item": "SUS_office_desk", "chance": 45 },
+        "r": { "item": "hardware", "chance": 25 },
+        "x": { "item": "tools_common", "chance": 20 }
+      }
+    }
+  }
+]

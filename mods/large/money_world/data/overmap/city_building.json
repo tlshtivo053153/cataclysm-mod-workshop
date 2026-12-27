@@ -5,5 +5,135 @@
     "locations": [ "land" ],
     "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "mw_branch_1_north" } ],
     "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "mw_meridian_warehouse",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "mw_warehouse_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "mw_meridian_atm_corner",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "mw_atm_corner_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "mw_meridian_drive_through",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "mw_drive_through_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "mw_meridian_local_branch",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "mw_local_branch_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "mw_meridian_exchange",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "mw_exchange_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "mw_meridian_medical",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "mw_medical_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "mw_meridian_security",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "mw_security_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "mw_meridian_central",
+    "locations": ["land"],
+    "overmaps": [
+      { "point": [ 0, 0, 0 ], "overmap": "mw_central_f1_0_0_north" },
+      { "point": [ 1, 0, 0 ], "overmap": "mw_central_f1_0_1_north" },
+      { "point": [ 0, 1, 0 ], "overmap": "mw_central_f1_1_0_north" },
+      { "point": [ 1, 1, 0 ], "overmap": "mw_central_f1_1_1_north" },
+      { "point": [ 0, 0, -1 ], "overmap": "mw_central_b1_0_0_north" },
+      { "point": [ 1, 0, -1 ], "overmap": "mw_central_b1_0_1_north" },
+      { "point": [ 0, 1, -1 ], "overmap": "mw_central_b1_1_0_north" },
+      { "point": [ 1, 1, -1 ], "overmap": "mw_central_b1_1_1_north" }
+    ],
+    "flags": ["MAN_MADE", "CLASSIC"]
+  },
+  {
+    "type": "city_building",
+    "id": "mw_meridian_datacenter",
+    "locations": ["land"],
+    "overmaps": [
+      { "point": [ 0, 0, 0 ], "overmap": "mw_datacenter_f1_0_0_north" },
+      { "point": [ 1, 0, 0 ], "overmap": "mw_datacenter_f1_0_1_north" },
+      { "point": [ 0, 0, -1 ], "overmap": "mw_datacenter_b1_0_0_north" },
+      { "point": [ 1, 0, -1 ], "overmap": "mw_datacenter_b1_0_1_north" }
+    ],
+    "flags": ["MAN_MADE", "CLASSIC"]
+  },
+  {
+    "type": "city_building",
+    "id": "mw_meridian_hq",
+    "locations": ["land"],
+    "overmaps": [
+      { "point": [ 0, 0, 0 ], "overmap": "mw_hq_f1_0_0_north" },
+      { "point": [ 1, 0, 0 ], "overmap": "mw_hq_f1_0_1_north" },
+      { "point": [ 2, 0, 0 ], "overmap": "mw_hq_f1_0_2_north" },
+      { "point": [ 0, 1, 0 ], "overmap": "mw_hq_f1_1_0_north" },
+      { "point": [ 1, 1, 0 ], "overmap": "mw_hq_f1_1_1_north" },
+      { "point": [ 2, 1, 0 ], "overmap": "mw_hq_f1_1_2_north" },
+      { "point": [ 0, 2, 0 ], "overmap": "mw_hq_f1_2_0_north" },
+      { "point": [ 1, 2, 0 ], "overmap": "mw_hq_f1_2_1_north" },
+      { "point": [ 2, 2, 0 ], "overmap": "mw_hq_f1_2_2_north" },
+      { "point": [ 0, 0, 1 ], "overmap": "mw_hq_f2_0_0_north" },
+      { "point": [ 1, 0, 1 ], "overmap": "mw_hq_f2_0_1_north" },
+      { "point": [ 2, 0, 1 ], "overmap": "mw_hq_f2_0_2_north" },
+      { "point": [ 0, 1, 1 ], "overmap": "mw_hq_f2_1_0_north" },
+      { "point": [ 1, 1, 1 ], "overmap": "mw_hq_f2_1_1_north" },
+      { "point": [ 2, 1, 1 ], "overmap": "mw_hq_f2_1_2_north" },
+      { "point": [ 0, 2, 1 ], "overmap": "mw_hq_f2_2_0_north" },
+      { "point": [ 1, 2, 1 ], "overmap": "mw_hq_f2_2_1_north" },
+      { "point": [ 2, 2, 1 ], "overmap": "mw_hq_f2_2_2_north" },
+      { "point": [ 0, 0, 2 ], "overmap": "mw_hq_f3_0_0_north" },
+      { "point": [ 1, 0, 2 ], "overmap": "mw_hq_f3_0_1_north" },
+      { "point": [ 2, 0, 2 ], "overmap": "mw_hq_f3_0_2_north" },
+      { "point": [ 0, 1, 2 ], "overmap": "mw_hq_f3_1_0_north" },
+      { "point": [ 1, 1, 2 ], "overmap": "mw_hq_f3_1_1_north" },
+      { "point": [ 2, 1, 2 ], "overmap": "mw_hq_f3_1_2_north" },
+      { "point": [ 0, 2, 2 ], "overmap": "mw_hq_f3_2_0_north" },
+      { "point": [ 1, 2, 2 ], "overmap": "mw_hq_f3_2_1_north" },
+      { "point": [ 2, 2, 2 ], "overmap": "mw_hq_f3_2_2_north" },
+      { "point": [ 0, 0, -1 ], "overmap": "mw_hq_b1_0_0_north" },
+      { "point": [ 1, 0, -1 ], "overmap": "mw_hq_b1_0_1_north" },
+      { "point": [ 2, 0, -1 ], "overmap": "mw_hq_b1_0_2_north" },
+      { "point": [ 0, 1, -1 ], "overmap": "mw_hq_b1_1_0_north" },
+      { "point": [ 1, 1, -1 ], "overmap": "mw_hq_b1_1_1_north" },
+      { "point": [ 2, 1, -1 ], "overmap": "mw_hq_b1_1_2_north" },
+      { "point": [ 0, 2, -1 ], "overmap": "mw_hq_b1_2_0_north" },
+      { "point": [ 1, 2, -1 ], "overmap": "mw_hq_b1_2_1_north" },
+      { "point": [ 2, 2, -1 ], "overmap": "mw_hq_b1_2_2_north" },
+      { "point": [ 0, 0, -2 ], "overmap": "mw_hq_b2_0_0_north" },
+      { "point": [ 1, 0, -2 ], "overmap": "mw_hq_b2_0_1_north" },
+      { "point": [ 2, 0, -2 ], "overmap": "mw_hq_b2_0_2_north" },
+      { "point": [ 0, 1, -2 ], "overmap": "mw_hq_b2_1_0_north" },
+      { "point": [ 1, 1, -2 ], "overmap": "mw_hq_b2_1_1_north" },
+      { "point": [ 2, 1, -2 ], "overmap": "mw_hq_b2_1_2_north" },
+      { "point": [ 0, 2, -2 ], "overmap": "mw_hq_b2_2_0_north" },
+      { "point": [ 1, 2, -2 ], "overmap": "mw_hq_b2_2_1_north" },
+      { "point": [ 2, 2, -2 ], "overmap": "mw_hq_b2_2_2_north" }
+    ],
+    "flags": ["MAN_MADE", "CLASSIC"]
   }
 ]

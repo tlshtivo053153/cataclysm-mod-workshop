@@ -1,0 +1,111 @@
+[
+  {
+    "type": "palette",
+    "id": "mw_meridian_large",
+    "terrain": {
+      "#": "t_concrete_wall",
+      ".": "t_thconc_floor",
+      "_": "t_pavement",
+      "y": "t_pavement_y",
+      "%": "t_rock",
+      "~": "t_open_air",
+      "+": "t_door_c",
+      "L": "t_door_metal_pickable",
+      "=": "t_door_glass_c",
+      "!": "t_window_alarm",
+      "-": "t_window",
+      ">": "t_stairs_down",
+      "<": "t_stairs_up"
+    },
+    "furniture": {
+      "A": "f_mw_atm",
+      "c": "f_counter",
+      "d": "f_desk",
+      "C": "f_chair",
+      "t": "f_table",
+      "p": "f_indoor_plant",
+      "b": "f_bench",
+      "l": "f_sofa",
+      "s": "f_sink",
+      "f": "f_fridge",
+      "r": "f_rack",
+      "k": "f_locker",
+      "F": "f_filing_cabinet",
+      "h": "f_console",
+      "S": "f_server",
+      "a": "f_air_conditioner",
+      "g": "f_generator_broken",
+      "B": "f_rack",
+      "x": "f_safe_l",
+      "X": "f_safe_l",
+      "G": "f_gunsafe_ml",
+      "e": "f_rack",
+      "m": "f_lab_bench",
+      "u": "f_glass_cabinet",
+      "w": "f_bookcase",
+      "v": "f_displaycase",
+      "q": "f_safe_l"
+    },
+    "items": {
+      "d": {
+        "item": "SUS_office_desk",
+        "chance": 28
+      },
+      "F": {
+        "item": "SUS_office_filing_cabinet",
+        "chance": 25
+      },
+      "w": {
+        "item": "manuals",
+        "chance": 15
+      },
+      "f": {
+        "item": "SUS_fridge_breakroom",
+        "chance": 55
+      },
+      "e": {
+        "item": "tools_electronics",
+        "chance": 28
+      },
+      "r": {
+        "item": "supplies_electronics",
+        "chance": 20
+      },
+      "k": {
+        "item": "museum_security",
+        "chance": 16
+      },
+      "x": {
+        "item": "mansion_safe_nogun",
+        "chance": 12
+      },
+      "G": {
+        "item": "mansion_guns",
+        "chance": 23
+      },
+      "u": {
+        "item": "hospital_medical_items",
+        "chance": 24
+      },
+      "v": {
+        "item": "jewelry_front",
+        "chance": 12
+      }
+    },
+    "item": {
+      "B": {
+        "item": "small_storage_battery",
+        "chance": 40
+      },
+      "X": {
+        "item": "gold_small",
+        "chance": 18,
+        "amount": 1
+      },
+      "q": {
+        "item": "diamond",
+        "chance": 12
+      }
+    }
+  }
+]
