@@ -27,7 +27,7 @@
 | overmap_terrain | `mw_branch_1` | Meridian支店（copy-from `generic_city_building`） |
 | city_building | `mw_meridian_branch` | 街区画配置（`land`、1x1＋ATM） |
 | region_overlay | 全regionの`shops`に重み1500（`s_grocery`並み）で登録 |
-| mapgen | `mw_branch_1` | 支店1x1（24x24、ATMのみ） |
+| mapgen | `mw_branch_1` | 支店1x1（24x24、中央はATMへの搬入路、左右に窓口・待合席・相談室・職員休憩室） |
 | item_group | `homebooks`（extend） | カード配布（`copy-from`＋`extend`） |
 | recipe | `mw_card` | カード再作成 |
 | EOC | `EOC_MW_REFRESH_RANK` | ランク更新 |
