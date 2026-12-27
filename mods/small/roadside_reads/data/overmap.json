@@ -1,0 +1,32 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "roadside_reads_cafe",
+    "copy-from": "generic_city_building",
+    "looks_like": "s_restaurant_coffee",
+    "name": "roadside book cafe",
+    "color": "white_magenta"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "roadside_reads_roof",
+    "copy-from": "generic_city_building_roof",
+    "looks_like": "s_restaurant_coffee_roof",
+    "name": "roadside book cafe roof",
+    "color": "white_magenta"
+  },
+  {
+    "type": "overmap_special",
+    "id": "roadside_reads",
+    "overmaps": [
+      { "point": [ 0, 0, 0 ], "overmap": "roadside_reads_cafe_north" },
+      { "point": [ 0, 0, 1 ], "overmap": "roadside_reads_roof_north" },
+      { "point": [ 0, -1, 0 ], "locations": [ "land", "road" ] }
+    ],
+    "connections": [ { "point": [ 0, -1, 0 ], "terrain": "road", "connection": "local_road", "from": [ 0, 0, 0 ] } ],
+    "locations": [ "wilderness" ],
+    "city_distance": [ 3, 10 ],
+    "occurrences": [ 0, 1 ],
+    "flags": [ "CLASSIC", "URBAN", "MAN_MADE" ]
+  }
+]

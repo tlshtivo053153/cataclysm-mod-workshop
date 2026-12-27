@@ -1,0 +1,4 @@
+entries:
+  - om_terrain: roadside_reads_cafe
+    template: cafe_small
+    slots: { tables: cafe_tables, display: novels }

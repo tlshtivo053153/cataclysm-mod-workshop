@@ -1,0 +1,12 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "roadside_reads",
+    "name": "Roadside Reads",
+    "authors": [ "cdda_mod_framework" ],
+    "description": "Adds a small roadside book cafe with snacks on the tables and novels on the shelves.",
+    "category": "buildings",
+    "dependencies": [ "dda" ],
+    "version": "1.0"
+  }
+]

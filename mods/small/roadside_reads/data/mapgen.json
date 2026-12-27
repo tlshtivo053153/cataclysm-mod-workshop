@@ -1,0 +1,155 @@
+[
+  {
+    "type": "mapgen",
+    "om_terrain": "roadside_reads_cafe",
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "    ########+#######    ",
+        "    #..............#    ",
+        "    #..............#    ",
+        "    #..............#    ",
+        "    w.cA..cA..cA...w    ",
+        "    #..............#    ",
+        "    #..............#    ",
+        "    #..............#    ",
+        "    w.cA..cA..cA...w    ",
+        "    #..............#    ",
+        "    #..............#    ",
+        "    #...NNNNNN.....#    ",
+        "    #..............#    ",
+        "    #..............#    ",
+        "    ################    ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [],
+      "furniture": {
+        "A": "f_table",
+        "N": "f_bookcase",
+        "c": "f_chair"
+      },
+      "place_items": [
+        {
+          "item": "coffee_table",
+          "chance": 70,
+          "x": 7,
+          "y": 8
+        },
+        {
+          "item": "coffee_table",
+          "chance": 70,
+          "x": 11,
+          "y": 8
+        },
+        {
+          "item": "coffee_table",
+          "chance": 70,
+          "x": 15,
+          "y": 8
+        },
+        {
+          "item": "coffee_table",
+          "chance": 70,
+          "x": 7,
+          "y": 12
+        },
+        {
+          "item": "coffee_table",
+          "chance": 70,
+          "x": 11,
+          "y": 12
+        },
+        {
+          "item": "coffee_table",
+          "chance": 70,
+          "x": 15,
+          "y": 12
+        },
+        {
+          "item": "novels",
+          "chance": 70,
+          "x": 8,
+          "y": 15
+        },
+        {
+          "item": "novels",
+          "chance": 70,
+          "x": 9,
+          "y": 15
+        },
+        {
+          "item": "novels",
+          "chance": 70,
+          "x": 10,
+          "y": 15
+        },
+        {
+          "item": "novels",
+          "chance": 70,
+          "x": 11,
+          "y": 15
+        },
+        {
+          "item": "novels",
+          "chance": 70,
+          "x": 12,
+          "y": 15
+        },
+        {
+          "item": "novels",
+          "chance": 70,
+          "x": 13,
+          "y": 15
+        }
+      ],
+      "terrain": {
+        "#": "t_wall",
+        ".": "t_floor",
+        "+": "t_door_c",
+        "A": "t_floor",
+        "N": "t_floor",
+        "c": "t_floor",
+        "w": "t_window_domestic"
+      },
+      "place_zones": [
+        {
+          "type": "ZONE_START_POINT",
+          "faction": "your_followers",
+          "x": [
+            8,
+            15
+          ],
+          "y": [
+            5,
+            6
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "roadside_reads_roof",
+    "object": {
+      "fill_ter": "t_open_air",
+      "set": [
+        {
+          "square": "terrain",
+          "id": "t_flat_roof",
+          "x": 4,
+          "y": 4,
+          "x2": 19,
+          "y2": 18
+        }
+      ]
+    }
+  }
+]
