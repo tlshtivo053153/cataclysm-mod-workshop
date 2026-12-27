@@ -1,0 +1,10 @@
+rooms:
+  - { id: yard, w: 24, h: 24, wall: " ", floor: " " }
+  - { id: storage, inside: yard, gap: 2, w: 13, h: 16, wall: "#", floor: "." }
+  - { id: office, right_of: storage, w: 7, h: 16, wall: "#", floor: "." }
+doors:
+  - { from: yard, to: storage, side: north, char: "+" }
+  - { from: storage, to: office, char: "+" }
+slots:
+  storage: [[4, 7], [5, 7], [6, 7], [10, 7], [11, 7], [12, 7],
+            [4, 15], [5, 15], [6, 15], [10, 15], [11, 15], [12, 15]]

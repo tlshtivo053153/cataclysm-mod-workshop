@@ -297,36 +297,13 @@ entries:
         finally:
             temp_path.unlink()
 
-    def test_parse_rooms_as_mapping(self):
-        yml = """\
+    def test_reject_rooms_as_mapping(self, tmp_path):
+        source = tmp_path / "rooms.yml"
+        source.write_text("""
 entries:
-  - om_terrain: "test"
-    fill_ter: "t_floor"
+  - om_terrain: test
     rooms:
-      main:
-        w: 6
-        h: 6
-        wall: "#"
-        floor: "."
-      kitchen:
-        right_of: "main"
-        w: 4
-        h: 4
-        wall: "#"
-        floor: "."
-"""
-        import tempfile
-
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".yml", delete=False) as f:
-            f.write(yml)
-            temp_path = Path(f.name)
-        try:
-            doc = parse_dsl(temp_path)
-            entry = doc.entries[0]
-            assert isinstance(entry.rooms, dict)
-            assert "main" in entry.rooms
-            assert "kitchen" in entry.rooms
-            assert entry.rooms["main"].w == 6
-            assert entry.rooms["kitchen"].x == 6
-        finally:
-            temp_path.unlink()
+      main: {w: 6, h: 6, wall: "#", floor: "."}
+""")
+        with pytest.raises(CompileError, match="list.*explicit 'id'"):
+            parse_dsl(source)

@@ -28,6 +28,7 @@ from mapgen.schema import (
     RoomSpec,
     make_room,
 )
+from mapgen.template import expand_template
 from mapgen.utils import resolve_global_coords
 
 
@@ -46,58 +47,42 @@ def _integer(value: Any, field: str, where: str) -> None:
         raise CompileError(f"{where}: '{field}' must be an integer, got {value!r}")
 
 
-def _detect_new_placement_keys(
+def _parse_placement(
     room_data: dict[str, Any],
     room_id: str,
 ) -> PlaceSpec | None:
-    new_keys = _RELATIVE_KEYS & set(room_data.keys())
+    new_keys = _RELATIVE_KEYS & room_data.keys()
     if not new_keys:
         return None
 
-    right_of = room_data.get("right_of")
-    left_of = room_data.get("left_of")
-    above = room_data.get("above")
-    below = room_data.get("below")
-    inside = room_data.get("inside")
-    align = room_data.get("align")
-    gap = room_data.get("gap", 0)
-    _integer(gap, "gap", f"Room '{room_id}'")
-
-    place_count = sum(1 for v in [right_of, left_of, above, below, inside] if v is not None)
-    if place_count == 0:
+    targets = [
+        key for key in ("right_of", "left_of", "above", "below", "inside") if key in room_data
+    ]
+    if not targets:
         raise CompileError(
             f"Room '{room_id}': must specify one of 'right_of', 'left_of', "
             f"'above', 'below', or 'inside' for relative placement"
         )
-    if place_count > 1:
+    if len(targets) > 1:
         raise CompileError(
             f"Room '{room_id}': cannot specify multiple placement targets "
             f"(right_of/left_of/above/below/inside) — use exactly one"
         )
 
+    key = targets[0]
+    ref = room_data[key]
+    if not isinstance(ref, str) or not ref:
+        raise CompileError(f"Room '{room_id}': '{key}' must name an earlier room")
+    gap = room_data.get("gap", 0)
+    _integer(gap, "gap", f"Room '{room_id}'")
     if gap < 0:
         raise CompileError(f"Room '{room_id}': 'gap' must be >= 0, got {gap}")
 
-    if inside is not None:
-        if align is None:
-            align = "north"
-        return _build_inside_placement(inside, align, gap, room_id)
-    else:
-        ref = right_of or left_of or above or below
-        assert ref is not None  # guaranteed by place_count check above
-        if right_of is not None or left_of is not None:
-            if align is None:
-                align = "top"
-            return _build_adjacent_placement(
-                ref, "east" if right_of is not None else "west", align, gap, room_id
-            )
-        elif above is not None or below is not None:
-            if align is None:
-                align = "left"
-            return _build_adjacent_placement(
-                ref, "north" if above is not None else "south", align, gap, room_id
-            )
-    return None  # pragma: no cover - exhaustive via place_count guards; satisfies mypy strict
+    if key == "inside":
+        return _build_inside_placement(ref, room_data.get("align", "top-left"), gap, room_id)
+    side = {"right_of": "east", "left_of": "west", "above": "north", "below": "south"}[key]
+    default = "top" if side in ("east", "west") else "left"
+    return _build_adjacent_placement(ref, side, room_data.get("align", default), gap, room_id)
 
 
 def _build_adjacent_placement(
@@ -108,24 +93,23 @@ def _build_adjacent_placement(
     room_id: str,
 ) -> PlaceSpec:
     if side in ("east", "west"):
-        if align not in ("top", "bottom", "center", "middle"):
+        if align not in ("top", "bottom", "center"):
             raise CompileError(
                 f"Room '{room_id}': 'align' for right_of/left_of must be "
-                f"top, bottom, center, or middle, got '{align}'"
+                f"top, bottom, or center, got '{align}'"
             )
     else:
-        if align not in ("left", "right", "center", "middle"):
+        if align not in ("left", "right", "center"):
             raise CompileError(
                 f"Room '{room_id}': 'align' for above/below must be "
-                f"left, right, center, or middle, got '{align}'"
+                f"left, right, or center, got '{align}'"
             )
 
     return PlaceSpec(
         relative_to=ref,
         side=side,
-        anchor="south",
         margin=gap,
-        _align_style=align,
+        align=align,
     )
 
 
@@ -135,144 +119,41 @@ def _build_inside_placement(
     gap: int,
     room_id: str,
 ) -> PlaceSpec:
-    valid_aligns = {
-        "top",
-        "north",
-        "bottom",
-        "south",
-        "left",
-        "west",
-        "right",
-        "east",
-        "center",
-        "middle",
-        "top-left",
-        "north-west",
-        "top-right",
-        "north-east",
-        "bottom-left",
-        "south-west",
-        "bottom-right",
-        "south-east",
-    }
-    if align not in valid_aligns:
+    if align not in ("top-left", "top-right", "bottom-left", "bottom-right", "center"):
         raise CompileError(
             f"Room '{room_id}': invalid 'align' for inside placement: '{align}' — "
-            f"must be one of: top, bottom, left, right, center, "
-            f"or compound like south-east, top-left, etc."
+            "use top-left, top-right, bottom-left, bottom-right, or center"
         )
-
-    anchor_map = {
-        "top": "north",
-        "north": "north",
-        "bottom": "south",
-        "south": "south",
-        "left": "west",
-        "west": "west",
-        "right": "east",
-        "east": "east",
-        "center": "north",
-        "middle": "north",
-        "top-left": "north",
-        "north-west": "north",
-        "top-right": "north",
-        "north-east": "north",
-        "bottom-left": "south",
-        "south-west": "south",
-        "bottom-right": "south",
-        "south-east": "south",
-    }
-    anchor = anchor_map.get(align, "south")
-
-    return PlaceSpec(
-        inside=inside,
-        side="south",
-        anchor=anchor,
-        margin=gap,
-        _align_style=align,
-    )
+    return PlaceSpec(inside=inside, margin=gap, align=align)
 
 
-def _check_deps_cycle(
-    room_id: str,
-    start: str,
-    deps: dict[str, set[str]],
-    visited: set[str],
-) -> None:
-    if room_id in visited:
-        if room_id == start:
-            cycle_path = " → ".join(list(visited) + [room_id])
-            raise CompileError(
-                f"Circular room placement dependency detected: {cycle_path} — "
-                f"relative placement must form a directed acyclic graph"
-            )
-        return
-    visited.add(room_id)
-    for dep in deps.get(room_id, set()):
-        _check_deps_cycle(dep, start, deps, visited)
-    visited.discard(room_id)
-
-
-def _parse_rooms(
-    entry_data: dict[str, Any], canvas_size: int, has_layout: bool = False
-) -> dict[str, RoomSpec]:
+def _parse_rooms(entry_data: dict[str, Any], has_layout: bool = False) -> dict[str, RoomSpec]:
     rooms_data = entry_data.get("rooms", [])
 
-    room_items: list[tuple[str, dict[str, Any]]] = []
-    if isinstance(rooms_data, dict):
-        for room_id, room_data in rooms_data.items():
-            if not isinstance(room_data, dict):
-                raise CompileError(f"Room '{room_id}': value must be a mapping")
-            if not isinstance(room_id, str):
-                raise CompileError(f"Room id must be a string, got {room_id!r}")
-            room_items.append((room_id, room_data))
-    elif isinstance(rooms_data, list):
-        for room_data in rooms_data:
-            _mapping(room_data, "room", "Room list entry")
-            room_id = room_data.get("id")
-            if not isinstance(room_id, str) or not room_id:
-                raise CompileError("Room missing required field: id")
-            room_items.append((room_id, room_data))
-    else:
-        raise CompileError("'rooms' must be a list or mapping")
+    if not isinstance(rooms_data, list):
+        raise CompileError("'rooms' must be a list; give each room an explicit 'id'")
 
     specs: dict[str, RoomSpec] = {}
-    deps: dict[str, set[str]] = {}
-    is_first = True
-
-    for room_id, room_data in room_items:
+    for room_data in rooms_data:
+        _mapping(room_data, "room", "Room list entry")
+        room_id = room_data.get("id")
+        if not isinstance(room_id, str) or not room_id:
+            raise CompileError("Room missing required field: id")
         if room_id in specs:
             raise DuplicateRoomIdError(
                 f"Duplicate room id: '{room_id}' — each room must have a unique id"
             )
 
-        inner_w = room_data.get("inner_w")
-        inner_h = room_data.get("inner_h")
+        if "anchor" in room_data:
+            raise CompileError(
+                f"Room '{room_id}': replace 'anchor' with 'align' and relative placement"
+            )
+        if "inner_w" in room_data or "inner_h" in room_data:
+            raise CompileError(
+                f"Room '{room_id}': replace inner_w/inner_h with w/h including walls (add 2)"
+            )
         w = room_data.get("w")
         h = room_data.get("h")
-
-        if inner_w is not None and w is not None:
-            raise CompileError(
-                f"Room '{room_id}': cannot specify both 'w' and 'inner_w' — "
-                f"use 'inner_w' for interior width (walls added automatically: w = inner_w + 2) "
-                f"or 'w' for total width including walls"
-            )
-        if inner_h is not None and h is not None:
-            raise CompileError(
-                f"Room '{room_id}': cannot specify both 'h' and 'inner_h' — "
-                f"use 'inner_h' for interior height (walls added automatically: h = inner_h + 2) "
-                f"or 'h' for total height including walls"
-            )
-        if inner_w is not None:
-            _integer(inner_w, "inner_w", f"Room '{room_id}'")
-            if inner_w < 0:
-                raise CompileError(f"Room '{room_id}': inner_w must be >= 0, got {inner_w}")
-            w = inner_w + 2
-        if inner_h is not None:
-            _integer(inner_h, "inner_h", f"Room '{room_id}'")
-            if inner_h < 0:
-                raise CompileError(f"Room '{room_id}': inner_h must be >= 0, got {inner_h}")
-            h = inner_h + 2
         if w is not None:
             _integer(w, "w", f"Room '{room_id}'")
         if h is not None:
@@ -285,115 +166,45 @@ def _parse_rooms(
         _one_char(wall, "wall", f"Room '{room_id}'")
         _one_char(floor, "floor", f"Room '{room_id}'")
 
-        has_x = "x" in room_data
-        has_y = "y" in room_data
-        has_place = "place" in room_data
-        has_new_placement = bool(_RELATIVE_KEYS & set(room_data.keys()))
-
-        if has_x or has_y:
+        if "x" in room_data or "y" in room_data:
             raise CompileError(
                 f"Room '{room_id}': x/y absolute coordinates are no longer supported. "
                 f"Use right_of/left_of/above/below/inside for relative placement, "
                 f"or 'layout' with 'canvas.cols'/'canvas.rows' for grid-based placement."
             )
 
-        if has_place:
+        if "place" in room_data:
             raise CompileError(
                 f"Room '{room_id}': 'place' dict is no longer supported. "
                 f"Use right_of/left_of/above/below/inside for relative placement instead."
             )
 
-        if w is None and h is None:
-            if has_layout:
-                w = 0
-                h = 0
-            else:
-                missing = []
-                if w is None:
-                    missing.append("w")
-                if h is None:
-                    missing.append("h")
-                raise CompileError(f"Room '{room_id}' missing required field: {', '.join(missing)}")
-        else:
-            w = w or 0
-            h = h or 0
-
-        place = None
-        dep_rooms: set[str] = set()
-
-        if has_new_placement:
-            place = _detect_new_placement_keys(room_data, room_id)
-            if place:
-                if place.relative_to:
-                    dep_rooms.add(place.relative_to)
-                if place.inside:
-                    dep_rooms.add(place.inside)
-        elif not has_layout and not is_first:
+        if not has_layout and (w is None or h is None):
+            raise CompileError(f"Room '{room_id}' missing required field: w or h")
+        place = _parse_placement(room_data, room_id)
+        if place:
+            ref = place.inside or place.relative_to
+            if ref not in specs:
+                raise CompileError(
+                    f"Room '{room_id}': references unknown room '{ref}'. Define '{ref}' first."
+                )
+        elif not has_layout and specs:
             raise CompileError(
                 f"Room '{room_id}': must specify a relative placement key "
-                f"(right_of/left_of/above/below/inside) or use 'layout' for grid placement. "
-                f"The first room in the list can be the anchor (placed at 0,0)."
+                "(right_of/left_of/above/below/inside) or use 'layout' for grid placement."
             )
 
-        specs[room_id] = RoomSpec(
-            id=room_id,
-            x=0,
-            y=0,
-            w=w,
-            h=h,
-            wall=wall,
-            floor=floor,
-            place=place,
-        )
-        deps[room_id] = dep_rooms
-        is_first = False
-
-    for room_id, dep_set in deps.items():
-        for dep in dep_set:
-            if dep not in specs:
-                raise CompileError(
-                    f"Room '{room_id}': references unknown room '{dep}'. "
-                    f"Known rooms: {', '.join(sorted(specs.keys()))}"
-                )
-
-    for room_id in deps:
-        if deps[room_id]:
-            _check_deps_cycle(room_id, room_id, deps, set())
-
-    unresolved = set(specs.keys())
-    resolved: dict[str, RoomSpec] = {}
-
-    while unresolved:
-        for room_id in specs:
-            if room_id not in unresolved:
-                continue
-            spec = specs[room_id]
-            if has_layout:
-                resolved[room_id] = spec
-                unresolved.discard(room_id)
-            elif spec.place is not None:
-                req_rooms = deps[room_id]
-                if all(r in resolved for r in req_rooms):
-                    x, y = resolve_room_placement(spec.place, spec.w, spec.h, resolved)
-                    spec.x = x
-                    spec.y = y
-                    resolved[room_id] = spec
-                    unresolved.discard(room_id)
-            else:
-                spec.x = 0
-                spec.y = 0
-                resolved[room_id] = spec
-                unresolved.discard(room_id)
-
-    if not has_layout:
-        for spec in resolved.values():
+        spec = RoomSpec(id=room_id, w=w or 0, h=h or 0, wall=wall, floor=floor, place=place)
+        if not has_layout:
             if spec.w < 1 or spec.h < 1:
                 raise InvalidRoomSizeError(
                     f"Room '{spec.id}': invalid size w={spec.w}, h={spec.h} — both must be >= 1"
                 )
-            spec.validate_bounds(canvas_size, spec.id)
-
-    return resolved
+            if place:
+                spec.x, spec.y = resolve_room_placement(place, spec.w, spec.h, specs)
+            spec.validate_bounds(room_id)
+        specs[room_id] = spec
+    return specs
 
 
 def _parse_doors(entry_data: dict[str, Any], resolved: dict[str, RoomSpec]) -> list[DoorSpec]:
@@ -407,7 +218,6 @@ def _parse_doors(entry_data: dict[str, Any], resolved: dict[str, RoomSpec]) -> l
                 char=door_data["char"],
                 offset=door_data.get("offset"),
                 side=door_data.get("side"),
-                position=door_data.get("position"),
             )
         except KeyError as e:
             raise CompileError(f"Door missing required field: {e}") from e
@@ -419,15 +229,9 @@ def _parse_doors(entry_data: dict[str, Any], resolved: dict[str, RoomSpec]) -> l
             raise CompileError(
                 f"{where}: invalid side '{spec.side}' — must be north, south, east, or west"
             )
-        if spec.position is not None and spec.offset is not None:
+        if "position" in door_data:
             raise CompileError(
-                f"Door between '{spec.from_room}' and '{spec.to_room}': "
-                f"cannot specify both 'position' and 'offset' — use one or the other"
-            )
-        if spec.position is not None and spec.position not in ("left", "center", "right"):
-            raise CompileError(
-                f"Door between '{spec.from_room}' and '{spec.to_room}': "
-                f"invalid position '{spec.position}' — must be left, center, or right"
+                f"{where}: remove 'position'; use a zero-based 'offset' or omit it for center"
             )
         if spec.from_room not in resolved:
             known = list(resolved.keys())
@@ -451,60 +255,57 @@ def _parse_doors(entry_data: dict[str, Any], resolved: dict[str, RoomSpec]) -> l
     return door_specs
 
 
-def _parse_features(
-    entry_data: dict[str, Any], resolved: dict[str, RoomSpec], canvas_size: int
-) -> list[FeatureSpec]:
+def _parse_features(entry_data: dict[str, Any], resolved: dict[str, RoomSpec]) -> list[FeatureSpec]:
     feature_specs: list[FeatureSpec] = []
     for feat_data in entry_data.get("features", []):
         _mapping(feat_data, "feature", "Feature entry")
         room_name = feat_data.get("room")
-        if room_name is not None and room_name not in resolved:
+        if not isinstance(room_name, str) or not room_name:
+            raise CompileError("Feature requires 'room'; move absolute tiles to 'global'")
+        if room_name not in resolved:
             raise FeatureOutOfRoomError(f"Feature references unknown room: '{room_name}'")
-        room_spec = resolved.get(room_name) if room_name is not None else None
+        room_spec = resolved[room_name]
         tiles_data = feat_data.get("tiles", [])
         if not isinstance(tiles_data, list):
             raise CompileError(f"Feature entry: 'tiles' must be a list, got {tiles_data!r}")
         tiles: list[FeatureTile] = []
         for tile_data in tiles_data:
-            _mapping(tile_data, "tile", f"Feature tile in room '{room_name}'")
+            where = f"Feature tile in room '{room_name}'"
+            _mapping(tile_data, "tile", where)
+            if "meaning" in tile_data:
+                raise CompileError(
+                    "Remove 'meaning'; define the character in terrain, furniture or a palette"
+                )
             try:
                 tile = FeatureTile(
                     char=tile_data["char"],
                     x=tile_data["x"],
                     y=tile_data["y"],
-                    meaning=tile_data.get("meaning"),
                 )
             except KeyError as e:
-                room_label = f"room '{room_name}'" if room_name else "global space"
-                raise CompileError(
-                    f"Feature tile in {room_label} missing required field: {e}"
-                ) from e
-            where = f"Feature tile in room '{room_name}'" if room_name else "Feature tile"
+                raise CompileError(f"{where} missing required field: {e}") from e
             _one_char(tile.char, "char", where)
             _integer(tile.x, "x", where)
             _integer(tile.y, "y", where)
 
-            if room_spec is not None:
-                if tile.x < 0 or tile.x >= room_spec.w or tile.y < 0 or tile.y >= room_spec.h:
-                    raise FeatureOutOfRoomError(
-                        f"Feature tile at ({tile.x},{tile.y}) is outside room '{room_name}' "
-                        f"(valid range: x=0-{room_spec.w - 1}, y=0-{room_spec.h - 1})"
-                    )
-            else:
-                if tile.x < 0 or tile.x >= canvas_size or tile.y < 0 or tile.y >= canvas_size:
-                    raise FeatureOutOfGridError(
-                        f"Feature tile at ({tile.x},{tile.y}) is outside canvas "
-                        f"(valid range: x=0-{canvas_size - 1}, y=0-{canvas_size - 1})"
-                    )
+            if not (0 <= tile.x < room_spec.w and 0 <= tile.y < room_spec.h):
+                raise FeatureOutOfRoomError(
+                    f"Feature tile at ({tile.x},{tile.y}) is outside room '{room_name}' "
+                    f"(valid range: x=0-{room_spec.w - 1}, y=0-{room_spec.h - 1})"
+                )
             tiles.append(tile)
         feature_specs.append(FeatureSpec(room=room_name, tiles=tiles))
     return feature_specs
 
 
-def _parse_global_tiles(entry_data: dict[str, Any], canvas_size: int) -> list[GlobalTile]:
+def _parse_global_tiles(entry_data: dict[str, Any]) -> list[GlobalTile]:
     global_tiles: list[GlobalTile] = []
     for gt_data in entry_data.get("global", []):
         _mapping(gt_data, "global tile", "Global tile")
+        if "meaning" in gt_data:
+            raise CompileError(
+                "Remove 'meaning'; define the character in terrain, furniture or a palette"
+            )
         try:
             gt = GlobalTile(
                 char=gt_data["char"],
@@ -532,14 +333,14 @@ def _parse_global_tiles(entry_data: dict[str, Any], canvas_size: int) -> list[Gl
                     f"got {coord!r}"
                 )
         for x_val in resolve_global_coords(gt.x):
-            if x_val < 0 or x_val > canvas_size - 1:
+            if x_val < 0 or x_val > MAPGEN_SIZE - 1:
                 raise FeatureOutOfGridError(
-                    f"Global tile x={x_val} out of bounds (0-{canvas_size - 1})"
+                    f"Global tile x={x_val} out of bounds (0-{MAPGEN_SIZE - 1})"
                 )
         for y_val in resolve_global_coords(gt.y):
-            if y_val < 0 or y_val > canvas_size - 1:
+            if y_val < 0 or y_val > MAPGEN_SIZE - 1:
                 raise FeatureOutOfGridError(
-                    f"Global tile y={y_val} out of bounds (0-{canvas_size - 1})"
+                    f"Global tile y={y_val} out of bounds (0-{MAPGEN_SIZE - 1})"
                 )
         global_tiles.append(gt)
     return global_tiles
@@ -553,24 +354,7 @@ def _extract_pass_through(entry_data: dict[str, Any]) -> dict[str, Any]:
     return pass_through
 
 
-def _parse_no_door(
-    entry_data: dict[str, Any], resolved: dict[str, RoomSpec]
-) -> list[tuple[str, str]]:
-    no_door_pairs: list[tuple[str, str]] = []
-    for pair_data in entry_data.get("no_door", []):
-        if not isinstance(pair_data, list) or len(pair_data) != 2:
-            raise CompileError(f"'no_door' entries must be lists of 2 room IDs, got: {pair_data}")
-        room_a, room_b = pair_data[0], pair_data[1]
-        if room_a not in resolved:
-            raise CompileError(f"'no_door' references unknown room: '{room_a}'")
-        if room_b not in resolved:
-            raise CompileError(f"'no_door' references unknown room: '{room_b}'")
-        no_door_pairs.append((room_a, room_b))
-    return no_door_pairs
-
-
-def _validate_entry(entry_data: dict[str, Any], canvas_size: int = MAPGEN_SIZE) -> EntrySpec:
-    _mapping(entry_data, "entry", "Entry")
+def _validate_entry(entry_data: dict[str, Any]) -> EntrySpec:
     om_terrain = entry_data.get("om_terrain")
     if not isinstance(om_terrain, str) or not om_terrain:
         raise CompileError("Entry missing required field: om_terrain")
@@ -581,29 +365,28 @@ def _validate_entry(entry_data: dict[str, Any], canvas_size: int = MAPGEN_SIZE) 
     palette = entry_data.get("palette", [])
     if not isinstance(palette, list) or any(not isinstance(p, str) for p in palette):
         raise CompileError(f"Entry '{om_terrain}': 'palette' must be a list of strings")
-    auto_doors = entry_data.get("auto_doors", True)
-    default_door_char = entry_data.get("default_door_char", "+")
-    _one_char(default_door_char, "default_door_char", f"Entry '{om_terrain}'")
-
     layout_matrix = entry_data.get("layout")
     has_layout = layout_matrix is not None
-    rooms = _parse_rooms(entry_data, canvas_size, has_layout=has_layout)
+    rooms = _parse_rooms(entry_data, has_layout=has_layout)
 
     layout_canvas = entry_data.get("canvas")
+    if isinstance(layout_canvas, dict) and layout_canvas.keys() - {"cols", "rows"}:
+        raise CompileError(
+            "Entry 'canvas' only accepts cols and rows for layout; size is fixed at 24x24"
+        )
     if layout_canvas is not None and layout_matrix is not None:
-        resolve_entry_layout(layout_canvas, layout_matrix, rooms, canvas_size)
+        resolve_entry_layout(layout_canvas, layout_matrix, rooms)
     elif layout_matrix is not None:
         raise CompileError("'layout' requires 'canvas' with 'cols' and 'rows' to define cell sizes")
-    elif layout_canvas is not None and "cols" in layout_canvas:
+    elif layout_canvas is not None:
         raise CompileError(
             "'canvas' with 'cols'/'rows' requires 'layout' matrix to define room placement"
         )
 
     door_specs = _parse_doors(entry_data, rooms)
-    feature_specs = _parse_features(entry_data, rooms, canvas_size)
-    global_tiles = _parse_global_tiles(entry_data, canvas_size)
+    feature_specs = _parse_features(entry_data, rooms)
+    global_tiles = _parse_global_tiles(entry_data)
     pass_through = _extract_pass_through(entry_data)
-    no_door_pairs = _parse_no_door(entry_data, rooms)
 
     return EntrySpec(
         om_terrain=om_terrain,
@@ -614,9 +397,6 @@ def _validate_entry(entry_data: dict[str, Any], canvas_size: int = MAPGEN_SIZE) 
         features=feature_specs,
         global_tiles=global_tiles,
         pass_through=pass_through,
-        auto_doors=auto_doors,
-        default_door_char=default_door_char,
-        no_door=no_door_pairs,
     )
 
 
@@ -655,31 +435,30 @@ def parse_dsl(yaml_path: Path) -> DSLDocument:
     if not isinstance(entries_data, list):
         raise CompileError("'entries' must be a list")
 
-    canvas_data = raw.get("canvas")
-    canvas_size: int = MAPGEN_SIZE
-    if canvas_data is not None:
-        if not isinstance(canvas_data, dict):
-            raise CompileError("'canvas' must be a mapping with 'w' and 'h' keys")
-        cw = canvas_data.get("w")
-        ch = canvas_data.get("h")
-        if cw is None or ch is None:
-            raise CompileError("'canvas' must contain both 'w' and 'h' keys")
-        if not isinstance(cw, int) or not isinstance(ch, int):
-            raise CompileError("'canvas.w' and 'canvas.h' must be integers")
-        if cw < 2 or ch < 2:
-            raise CompileError(f"'canvas' dimensions must be >= 2, got w={cw} h={ch}")
-        if cw != ch:
-            raise CompileError(f"'canvas' must be square (w={cw}, h={ch})")
-        canvas_size = cw
-
-    center = raw.get("center", False)
-    if not isinstance(center, bool):
-        raise CompileError("'center' must be a boolean")
+    if "canvas" in raw or "center" in raw:
+        raise CompileError(
+            "Remove top-level 'canvas' and 'center': use fixed 24x24 placement or entry layout"
+        )
 
     entries: list[EntrySpec] = []
     for entry_data in entries_data:
-        entry = _validate_entry(entry_data, canvas_size=canvas_size)
+        _mapping(entry_data, "entry", "Entry")
+        if "rows" in entry_data:
+            raise CompileError("Direct 'rows' overrides are forbidden")
+        if removed := entry_data.keys() & {"auto_doors", "no_door", "default_door_char"}:
+            raise CompileError(
+                f"Remove {sorted(removed)}; declare each door in 'doors' with from, to and char"
+            )
+        if "center" in entry_data or "meaning" in entry_data:
+            raise CompileError(
+                "Remove 'center' and 'meaning'; use explicit placement and tile definitions"
+            )
+        if "template" in entry_data or "slots" in entry_data:
+            if raw.keys() - {"entries"}:
+                raise CompileError("Template documents only accept 'entries' at top level")
+            entry_data = expand_template(entry_data)
+        entry = _validate_entry(entry_data)
         _validate_room_overlaps(entry)
         entries.append(entry)
 
-    return DSLDocument(entries=entries, canvas=canvas_data, canvas_size=canvas_size, center=center)
+    return DSLDocument(entries=entries)

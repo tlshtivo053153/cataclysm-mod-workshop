@@ -20,16 +20,10 @@ def collect_stair_positions(
     """
     positions: set[tuple[int, int]] = set()
     for feat in features:
+        room = rooms[feat.room]
         for tile in feat.tiles:
-            if tile.char not in STAIR_CHARS:
-                continue
-            if feat.room is not None:
-                room_spec = rooms.get(feat.room)
-                if room_spec is None:
-                    continue
-                positions.add((room_spec.x + tile.x, room_spec.y + tile.y))
-            else:
-                positions.add((tile.x, tile.y))
+            if tile.char in STAIR_CHARS:
+                positions.add((room.x + tile.x, room.y + tile.y))
     for gt in global_tiles:
         if gt.char not in STAIR_CHARS:
             continue
@@ -41,7 +35,7 @@ def collect_stair_positions(
     return positions
 
 
-def validate_stairs(entries: list[EntryContext], canvas_size: int) -> list[CompileError]:
+def validate_stairs(entries: list[EntryContext]) -> list[CompileError]:
     """Validate stair/ladder position matching between adjacent z-levels.
 
     Entries are expected to be in z-order (top to bottom: roof → ground →

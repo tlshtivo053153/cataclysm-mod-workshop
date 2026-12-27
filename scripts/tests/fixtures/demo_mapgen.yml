@@ -16,7 +16,7 @@ entries:
         floor: "."
       - id: "closet"
         inside: "living"
-        align: "bottom"
+        align: "bottom-left"
         gap: 2
         w: 3
         h: 3

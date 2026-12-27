@@ -71,6 +71,7 @@ The `scripts/mapgen/` package provides a DSL compiler for CDDA mapgen JSON
 - `mapgen/cli.py` — CLI entry point (`mapgen-compile`)
 - `mapgen/compiler.py` — Main compiler entry point
 - `mapgen/parser.py` — DSL parser
+- `mapgen/template.py` — Bundled template and slot preset expansion
 - `mapgen/schema.py` — JSON schema validation
 - `mapgen/validation.py` — Map validation
 - `mapgen/grid.py` — Grid layout processing
@@ -79,7 +80,6 @@ The `scripts/mapgen/` package provides a DSL compiler for CDDA mapgen JSON
 - `mapgen/walls.py` — Wall rendering
 - `mapgen/doors.py` — Door placement
 - `mapgen/placement.py` — Furniture/monster/item placement
-- `mapgen/centering.py` — Grid centering
 - `mapgen/builder.py` — Map assembly
 - `mapgen/json_emitter.py` — JSON output
 - `mapgen/constants.py` — Shared constants

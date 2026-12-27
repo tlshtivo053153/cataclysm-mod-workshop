@@ -9,18 +9,13 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
 class TestCanvas:
-    def test_canvas_valid(self):
-        doc = parse_dsl(FIXTURES / "canvas_32.yml")
-        assert doc.canvas == {"w": 32, "h": 32}
-        assert len(doc.entries) == 1
-
-    def test_canvas_invalid_size(self):
-        with pytest.raises(CompileError, match="canvas"):
-            parse_dsl(FIXTURES / "canvas_invalid_size.yml")
+    @pytest.mark.parametrize("name", ["canvas_32", "canvas_invalid_size", "canvas_oob"])
+    def test_removed_canvas(self, name):
+        with pytest.raises(CompileError, match="24x24"):
+            parse_dsl(FIXTURES / f"{name}.yml")
 
     def test_canvas_default(self):
         doc = parse_dsl(FIXTURES / "single_room.yml")
-        assert doc.canvas is None
         from mapgen.compiler import Compiler
 
         compiler = Compiler()
@@ -29,10 +24,6 @@ class TestCanvas:
         grid = entries[0].grid
         assert grid.width == MAPGEN_SIZE
         assert grid.height == MAPGEN_SIZE
-
-    def test_canvas_room_oob(self):
-        with pytest.raises(CompileError, match="out of bounds"):
-            parse_dsl(FIXTURES / "canvas_oob.yml")
 
 
 class TestAnchorPlacement:
@@ -84,9 +75,9 @@ class TestAnchorPlacement:
         assert grid.get(7, 5) == "="
 
 
-class TestDoorPosition:
-    def test_door_position_left(self):
-        doc = parse_dsl(FIXTURES / "door_position_left.yml")
+class TestDoorOffset:
+    def test_door_offset_first(self):
+        doc = parse_dsl(FIXTURES / "door_offset_first.yml")
         from mapgen.compiler import Compiler
 
         compiler = Compiler()
@@ -94,8 +85,8 @@ class TestDoorPosition:
         grid = entries[0].grid
         assert grid.get(3, 0) == "="
 
-    def test_door_position_right(self):
-        doc = parse_dsl(FIXTURES / "door_position_right.yml")
+    def test_door_offset_last(self):
+        doc = parse_dsl(FIXTURES / "door_offset_last.yml")
         from mapgen.compiler import Compiler
 
         compiler = Compiler()
@@ -117,37 +108,7 @@ class TestDoorPosition:
         assert grid.get(5, 4) == "="
 
 
-class TestMeaningAnnotation:
-    def test_meaning_match_no_warning(self):
-        doc = parse_dsl(FIXTURES / "meaning_annotation.yml")
-        from mapgen.compiler import Compiler
-
-        compiler = Compiler()
-        entries = compiler.compile(doc)
-        meaning_warnings = [
-            w
-            for w in entries[0].warnings
-            if w.code in ("meaning_conflict", "meaning_not_in_palette")
-        ]
-        assert len(meaning_warnings) == 1
-
-    def test_meaning_conflict_warning(self):
-        doc = parse_dsl(FIXTURES / "meaning_annotation.yml")
-        from mapgen.compiler import Compiler
-
-        compiler = Compiler()
-        entries = compiler.compile(doc)
-        conflict_warnings = [w for w in entries[0].warnings if w.code == "meaning_conflict"]
-        assert len(conflict_warnings) == 1
-        assert "f_custom_chair" in conflict_warnings[0].message
-        assert "f_sofa" in conflict_warnings[0].message
-
-    def test_meaning_not_in_palette_warning(self):
-        doc = parse_dsl(FIXTURES / "meaning_unknown.yml")
-        from mapgen.compiler import Compiler
-
-        compiler = Compiler()
-        entries = compiler.compile(doc)
-        meaning_warnings = [w for w in entries[0].warnings if w.code == "meaning_not_in_palette"]
-        assert len(meaning_warnings) == 1
-        assert "f_mystery_item" in meaning_warnings[0].message
+@pytest.mark.parametrize("name", ["meaning_annotation", "meaning_unknown"])
+def test_removed_meaning(name):
+    with pytest.raises(CompileError, match="Remove 'meaning'"):
+        parse_dsl(FIXTURES / f"{name}.yml")

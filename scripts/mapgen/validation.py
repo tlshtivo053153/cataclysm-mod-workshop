@@ -1,4 +1,4 @@
-"""Post-compilation validation: reachability, palette, meaning, passthrough."""
+"""Post-compilation validation: reachability, palette, passthrough."""
 
 from __future__ import annotations
 
@@ -25,7 +25,6 @@ class PostValidator:
         rooms: dict[str, Room],
         room_specs: dict[str, RoomSpec],
         spec: EntrySpec,
-        canvas_size: int = MAPGEN_SIZE,
     ) -> list[Warning]:
         warnings: list[Warning] = []
 
@@ -38,7 +37,6 @@ class PostValidator:
             grid,
             passable_chars,
             stair_positions,
-            canvas_size=canvas_size,
         )
 
         if entry_points:
@@ -60,7 +58,6 @@ class PostValidator:
             )
 
         warnings.extend(self._check_palette_chars(grid, EMPTY_CELL_CHAR, spec.palette))
-        warnings.extend(self._check_meaning_consistency(spec))
         warnings.extend(self._check_passthrough_collision(ctx))
         return warnings
 
@@ -69,7 +66,6 @@ class PostValidator:
         grid: Grid,
         passable_chars: set[str],
         stair_positions: set[tuple[int, int]],
-        canvas_size: int = MAPGEN_SIZE,
     ) -> list[tuple[int, int]]:
         if stair_positions:
             return [
@@ -79,16 +75,16 @@ class PostValidator:
             ]
 
         perimeter_passable: list[tuple[int, int]] = []
-        for x in range(canvas_size):
+        for x in range(MAPGEN_SIZE):
             if grid.get(x, 0) in passable_chars:
                 perimeter_passable.append((x, 0))
-            if grid.get(x, canvas_size - 1) in passable_chars:
-                perimeter_passable.append((x, canvas_size - 1))
-        for y in range(1, canvas_size - 1):
+            if grid.get(x, MAPGEN_SIZE - 1) in passable_chars:
+                perimeter_passable.append((x, MAPGEN_SIZE - 1))
+        for y in range(1, MAPGEN_SIZE - 1):
             if grid.get(0, y) in passable_chars:
                 perimeter_passable.append((0, y))
-            if grid.get(canvas_size - 1, y) in passable_chars:
-                perimeter_passable.append((canvas_size - 1, y))
+            if grid.get(MAPGEN_SIZE - 1, y) in passable_chars:
+                perimeter_passable.append((MAPGEN_SIZE - 1, y))
 
         return perimeter_passable
 
@@ -115,34 +111,6 @@ class PostValidator:
                     ),
                 )
             )
-        return warnings
-
-    def _check_meaning_consistency(self, spec: EntrySpec) -> list[Warning]:
-        warnings: list[Warning] = []
-        for feat in spec.features:
-            for tile in feat.tiles:
-                if tile.meaning is None:
-                    continue
-                palette_meanings: list[str | None] = []
-                for palette_name in spec.palette:
-                    palette_meanings.append(
-                        self._palette_registry.explain_char(palette_name, tile.char)
-                    )
-                if all(pm is None for pm in palette_meanings):
-                    warnings.append(
-                        Warning(
-                            code="meaning_not_in_palette",
-                            message=f"Meaning '{tile.meaning}' for char '{tile.char}' not found in any palette",
-                        )
-                    )
-                elif not any(pm == tile.meaning for pm in palette_meanings):
-                    first_conflict = next(pm for pm in palette_meanings if pm is not None)
-                    warnings.append(
-                        Warning(
-                            code="meaning_conflict",
-                            message=f"Meaning '{tile.meaning}' for char '{tile.char}' conflicts with palette definition '{first_conflict}'",
-                        )
-                    )
         return warnings
 
     @staticmethod

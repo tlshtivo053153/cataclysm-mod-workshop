@@ -5,7 +5,6 @@ freely from anywhere in the package.
 """
 
 STAIR_CHARS: set[str] = {">", "<", "*", "^"}
-FALLBACK_DOOR_CHAR: str = "+"
 
 KNOWN_KEYS: set[str] = {
     "om_terrain",
@@ -17,9 +16,6 @@ KNOWN_KEYS: set[str] = {
     "global",
     "canvas",
     "layout",
-    "auto_doors",
-    "default_door_char",
-    "no_door",
 }
 
 COMPILER_KEYS: set[str] = {"fill_ter", "rows", "palettes"}

@@ -46,7 +46,7 @@ class TestPrintExplanations:
         compiler = Compiler()
         doc = parse_dsl(src)
         entries = compiler.compile(doc)
-        _print_explanations(compiler, entries, doc.entries)
+        _print_explanations(compiler, entries)
         out = capsys.readouterr().out
         assert "Characters used:" in out
 

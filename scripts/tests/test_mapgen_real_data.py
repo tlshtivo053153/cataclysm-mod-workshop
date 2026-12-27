@@ -29,3 +29,10 @@ class TestFortifiedGarageDsl:
             rows = e.grid.to_rows()
             assert len(rows) == 24
             assert all(len(r) == 24 for r in rows)
+
+        ground, roof, _ = Compiler().emit(entries)
+        assert ground["object"]["place_zones"][0]["type"] == "ZONE_START_POINT"
+        assert roof["object"]["terrain"]["*"] == "t_ladder_up"
+        assert roof["object"]["furniture"]["~"] == "f_sandbag_half"
+        assert roof["object"]["place_items"][0]["item"] == "SUS_trash_roof"
+        assert all("pass_through" not in entry.pass_through for entry in entries)

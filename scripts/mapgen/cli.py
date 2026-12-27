@@ -14,7 +14,8 @@ from common import backup_file, save_json
 from mapgen import CompileError, EntryContext
 from mapgen.compiler import Compiler
 from mapgen.parser import parse_dsl
-from mapgen.schema import DSLDocument, EntrySpec
+from mapgen.schema import DSLDocument
+from mapgen.template import PRESETS, TEMPLATES, load_template
 
 
 def _print_warnings(entries: list[EntryContext]) -> None:
@@ -26,10 +27,9 @@ def _print_warnings(entries: list[EntryContext]) -> None:
 def _print_explanations(
     compiler: Compiler,
     entries: list[EntryContext],
-    doc_entries: list[EntrySpec],
 ) -> None:
-    for entry, spec in zip(entries, doc_entries, strict=True):
-        for line in compiler.explain_chars(entry, features=spec.features):
+    for entry in entries:
+        for line in compiler.explain_chars(entry):
             print(line)
 
 
@@ -104,7 +104,7 @@ def _run_single_file(
 
     _print_warnings(entries)
     if explain:
-        _print_explanations(compiler, entries, doc.entries)
+        _print_explanations(compiler, entries)
 
     if not check_only:
         if output_path is None:
@@ -174,7 +174,7 @@ def _run_mod_dir(
         data = compiler.emit(entries)
         _print_warnings(entries)
         if explain:
-            _print_explanations(compiler, entries, doc.entries)
+            _print_explanations(compiler, entries)
 
         if not check_only:
             _write_output(output_dir / f"{yml_file.stem}.json", data, backup)
@@ -226,10 +226,23 @@ def main() -> int:
     parser.add_argument(
         "--explain",
         action="store_true",
-        help="Show palette character meanings used in the compiled map",
+        help="Show inline and palette character definitions used in the compiled map",
     )
 
+    parser.add_argument("--list-templates", action="store_true", help="List bundled templates")
+    parser.add_argument("--describe", metavar="TEMPLATE", help="List slots and presets")
     args = parser.parse_args()
+    if args.list_templates:
+        print("\n".join(TEMPLATES))
+        return 0
+    if args.describe is not None:
+        try:
+            layout = load_template(args.describe)
+        except CompileError as e:
+            parser.error(str(e))
+        for slot in layout["slots"]:
+            print(f"{slot} (default: empty): {', '.join(PRESETS)}")
+        return 0
 
     palette_paths: list[Path] = list(args.palette_dir) if args.palette_dir else []
 

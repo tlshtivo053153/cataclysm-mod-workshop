@@ -1,5 +1,5 @@
 entries:
-  - om_terrain: "door_position_left_test"
+  - om_terrain: "door_offset_first_test"
     fill_ter: "t_floor"
     rooms:
       - id: "a"
@@ -17,4 +17,4 @@ entries:
       - from: "a"
         to: "b"
         char: "="
-        position: "left"
+        offset: 0

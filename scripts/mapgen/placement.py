@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from mapgen import CompileError, InvalidRoomSizeError
+from mapgen.grid import MAPGEN_SIZE
 from mapgen.schema import PlaceSpec, RoomSpec
 
 
@@ -51,23 +52,7 @@ def resolve_room_placement(
                 f"Room with w={w},h={h} and margin={place.margin} does not fit inside "
                 f"'{place.inside}' (w={ref.w},h={ref.h})"
             )
-        if place._align_style is not None:
-            x, y = _resolve_inside_compound_align(place, ref, w, h)
-        else:
-            anchor = place.anchor
-            if anchor == "south":
-                x = ref.x + place.margin
-                y = ref.y + ref.h - h - place.margin
-            elif anchor == "east":
-                x = ref.x + ref.w - w - place.margin
-                y = ref.y + place.margin
-            elif anchor in ("north", "west"):
-                x = ref.x + place.margin
-                y = ref.y + place.margin
-            else:
-                raise CompileError(
-                    f"Invalid anchor: '{anchor}' — must be north, south, east, or west"
-                )
+        x, y = _resolve_inside_compound_align(place, ref, w, h)
     else:
         raise CompileError("Unreachable: place must have relative_to or inside")  # pragma: no cover
 
@@ -75,27 +60,19 @@ def resolve_room_placement(
 
 
 def _resolve_align_y(place: PlaceSpec, ref: RoomSpec, h: int) -> int:
-    style = place._align_style
-    if style is None:
-        return ref.y
-    if style == "top":
-        return ref.y
-    elif style == "bottom":
+    style = place.align
+    if style == "bottom":
         return ref.y + ref.h - h
-    elif style in ("center", "middle"):
+    elif style == "center":
         return ref.y + (ref.h - h) // 2
     return ref.y
 
 
 def _resolve_align_x(place: PlaceSpec, ref: RoomSpec, w: int) -> int:
-    style = place._align_style
-    if style is None:
-        return ref.x
-    if style == "left":
-        return ref.x
-    elif style == "right":
+    style = place.align
+    if style == "right":
         return ref.x + ref.w - w
-    elif style in ("center", "middle"):
+    elif style == "center":
         return ref.x + (ref.w - w) // 2
     return ref.x
 
@@ -106,41 +83,21 @@ def _resolve_inside_compound_align(
     w: int,
     h: int,
 ) -> tuple[int, int]:
-    style = place._align_style or "top-left"
-    margin = place.margin
-
-    compound_map: dict[str, tuple[int, int]] = {
-        "top": (ref.x + margin, ref.y + margin),
-        "north": (ref.x + margin, ref.y + margin),
-        "bottom": (ref.x + margin, ref.y + ref.h - h - margin),
-        "south": (ref.x + margin, ref.y + ref.h - h - margin),
-        "left": (ref.x + margin, ref.y + margin),
-        "west": (ref.x + margin, ref.y + margin),
-        "right": (ref.x + ref.w - w - margin, ref.y + margin),
-        "east": (ref.x + ref.w - w - margin, ref.y + margin),
-        "top-left": (ref.x + margin, ref.y + margin),
-        "north-west": (ref.x + margin, ref.y + margin),
-        "top-right": (ref.x + ref.w - w - margin, ref.y + margin),
-        "north-east": (ref.x + ref.w - w - margin, ref.y + margin),
-        "bottom-left": (ref.x + margin, ref.y + ref.h - h - margin),
-        "south-west": (ref.x + margin, ref.y + ref.h - h - margin),
-        "bottom-right": (ref.x + ref.w - w - margin, ref.y + ref.h - h - margin),
-        "south-east": (ref.x + ref.w - w - margin, ref.y + ref.h - h - margin),
-        "center": (ref.x + (ref.w - w) // 2, ref.y + (ref.h - h) // 2),
-        "middle": (ref.x + (ref.w - w) // 2, ref.y + (ref.h - h) // 2),
-    }
-
-    if style in compound_map:
-        return compound_map[style]
-
-    raise CompileError(f"Invalid align style for inside placement: '{style}'")
+    if place.align == "center":
+        return ref.x + (ref.w - w) // 2, ref.y + (ref.h - h) // 2
+    x = ref.x + place.margin
+    y = ref.y + place.margin
+    if place.align in ("top-right", "bottom-right"):
+        x = ref.x + ref.w - w - place.margin
+    if place.align in ("bottom-left", "bottom-right"):
+        y = ref.y + ref.h - h - place.margin
+    return x, y
 
 
 def resolve_entry_layout(
     layout_canvas: dict[str, Any],
     layout_matrix: list[list[str]],
     rooms: dict[str, RoomSpec],
-    canvas_size: int,
 ) -> None:
     if not isinstance(layout_canvas, dict):
         raise CompileError("'canvas' for layout must be a mapping with 'cols' and 'rows' keys")
@@ -155,9 +112,9 @@ def resolve_entry_layout(
 
     total_w = sum(cols)
     total_h = sum(rows)
-    if total_w > canvas_size or total_h > canvas_size:
+    if total_w > MAPGEN_SIZE or total_h > MAPGEN_SIZE:
         raise CompileError(
-            f"Layout canvas ({total_w}x{total_h}) exceeds mapgen canvas ({canvas_size}x{canvas_size}) — "
+            f"Layout canvas ({total_w}x{total_h}) exceeds mapgen canvas ({MAPGEN_SIZE}x{MAPGEN_SIZE}) — "
             f"reduce column widths or row heights"
         )
 
@@ -210,13 +167,13 @@ def resolve_entry_layout(
             raise CompileError(
                 f"Room '{cell_id}': specified w={spec.w} conflicts with layout-computed "
                 f"width {computed_w} (spans columns {c_min}-{c_max - 1}). "
-                f"Omit 'w'/'h' or 'inner_w'/'inner_h' to use layout-derived sizes."
+                f"Omit 'w'/'h' to use layout-derived sizes."
             )
         if spec.h != 0 and spec.h != computed_h:
             raise CompileError(
                 f"Room '{cell_id}': specified h={spec.h} conflicts with layout-computed "
                 f"height {computed_h} (spans rows {r_min}-{r_max - 1}). "
-                f"Omit 'w'/'h' or 'inner_w'/'inner_h' to use layout-derived sizes."
+                f"Omit 'w'/'h' to use layout-derived sizes."
             )
 
         spec.w = computed_w
@@ -228,4 +185,4 @@ def resolve_entry_layout(
             raise InvalidRoomSizeError(
                 f"Room '{cell_id}': layout-computed size w={spec.w}, h={spec.h} — both must be >= 1"
             )
-        spec.validate_bounds(canvas_size, cell_id, "layout-resolved position")
+        spec.validate_bounds(cell_id, "layout-resolved position")

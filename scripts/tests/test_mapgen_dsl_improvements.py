@@ -25,106 +25,15 @@ def _compile_yml(yml: str):
     return compiler.compile(doc)
 
 
-class TestInnerDimensions:
-    def test_inner_w_converts_to_w_plus_2(self):
-        yml = """\
+@pytest.mark.parametrize("field", ["inner_w", "inner_h"])
+def test_reject_inner_dimensions(field):
+    with pytest.raises(CompileError, match="replace inner_w/inner_h.*add 2"):
+        _parse_yml(f"""
 entries:
-  - om_terrain: "test"
-    fill_ter: "t_floor"
+  - om_terrain: test
     rooms:
-      - id: "main"
-        inner_w: 6
-        inner_h: 4
-        wall: "#"
-        floor: "."
-"""
-        doc = _parse_yml(yml)
-        room = doc.entries[0].rooms["main"]
-        assert room.w == 8
-        assert room.h == 6
-
-    def test_inner_w_0_produces_w_2(self):
-        yml = """\
-entries:
-  - om_terrain: "test"
-    fill_ter: "t_floor"
-    rooms:
-      - id: "main"
-        inner_w: 0
-        inner_h: 0
-        wall: "#"
-        floor: "."
-"""
-        doc = _parse_yml(yml)
-        room = doc.entries[0].rooms["main"]
-        assert room.w == 2
-        assert room.h == 2
-
-    def test_error_both_w_and_inner_w(self):
-        yml = """\
-entries:
-  - om_terrain: "test"
-    fill_ter: "t_floor"
-    rooms:
-      - id: "main"
-        w: 8
-        inner_w: 6
-        h: 6
-        wall: "#"
-        floor: "."
-"""
-        with pytest.raises(CompileError, match="both 'w' and 'inner_w'"):
-            _parse_yml(yml)
-
-    def test_error_both_h_and_inner_h(self):
-        yml = """\
-entries:
-  - om_terrain: "test"
-    fill_ter: "t_floor"
-    rooms:
-      - id: "main"
-        h: 8
-        inner_h: 4
-        w: 6
-        wall: "#"
-        floor: "."
-"""
-        with pytest.raises(CompileError, match="both 'h' and 'inner_h'"):
-            _parse_yml(yml)
-
-    def test_error_inner_w_negative(self):
-        yml = """\
-entries:
-  - om_terrain: "test"
-    fill_ter: "t_floor"
-    rooms:
-      - id: "main"
-        inner_w: -1
-        h: 6
-        wall: "#"
-        floor: "."
-"""
-        with pytest.raises(CompileError, match="inner_w must be >= 0"):
-            _parse_yml(yml)
-
-    def test_compiler_uses_inner_dimensions(self):
-        yml = """\
-entries:
-  - om_terrain: "test"
-    fill_ter: "t_floor"
-    rooms:
-      - id: "main"
-        inner_w: 4
-        inner_h: 4
-        wall: "#"
-        floor: "."
-"""
-        entries = _compile_yml(yml)
-        grid = entries[0].grid
-        assert grid.get(0, 0) == "#"
-        assert grid.get(1, 1) == "."
-        assert grid.get(4, 4) == "."
-        assert grid.get(5, 5) == "#"
+      - {{id: a, {field}: 4, w: 6, h: 6, wall: "#", floor: "."}}
+""")
 
 
 class TestRelativePlacement:
@@ -353,7 +262,7 @@ entries:
         assert storage.x == 2
         assert storage.y == 6
 
-    def test_inside_align_south_east(self):
+    def test_inside_align_bottom_right(self):
         yml = """\
 entries:
   - om_terrain: "test"
@@ -366,7 +275,7 @@ entries:
         floor: "."
       - id: "inner"
         inside: "outer"
-        align: "south-east"
+        align: "bottom-right"
         gap: 1
         w: 4
         h: 4
@@ -512,7 +421,7 @@ entries:
         wall: "#"
         floor: "."
 """
-        with pytest.raises(CompileError, match="align.*right_of.*must be top, bottom, center"):
+        with pytest.raises(CompileError, match="align.*right_of.*must be top, bottom, or center"):
             _parse_yml(yml)
 
     def test_error_align_top_for_vertical(self):
@@ -534,7 +443,7 @@ entries:
         wall: "#"
         floor: "."
 """
-        with pytest.raises(CompileError, match="align.*below.*must be left, right, center"):
+        with pytest.raises(CompileError, match="align.*below.*must be left, right, or center"):
             _parse_yml(yml)
 
     def test_error_unknown_reference(self):
@@ -572,13 +481,13 @@ entries:
       - [hall, kitchen]
     rooms:
       - id: hall
-        inner_w: 6
-        inner_h: 6
+        w: 8
+        h: 8
         wall: "#"
         floor: "."
       - id: kitchen
-        inner_w: 6
-        inner_h: 6
+        w: 8
+        h: 8
         wall: "#"
         floor: "="
 """
@@ -606,23 +515,23 @@ entries:
       - [closet, bathroom]
     rooms:
       - id: hall
-        inner_w: 6
-        inner_h: 4
+        w: 8
+        h: 6
         wall: "#"
         floor: "."
       - id: kitchen
-        inner_w: 6
-        inner_h: 4
+        w: 8
+        h: 6
         wall: "#"
         floor: "="
       - id: closet
-        inner_w: 6
-        inner_h: 4
+        w: 8
+        h: 6
         wall: "#"
         floor: ","
       - id: bathroom
-        inner_w: 6
-        inner_h: 4
+        w: 8
+        h: 6
         wall: "#"
         floor: "o"
 """
@@ -658,23 +567,23 @@ entries:
       - [kitchen, living, storage]
     rooms:
       - id: hall
-        inner_w: 14
-        inner_h: 4
+        w: 16
+        h: 6
         wall: "#"
         floor: "."
       - id: storage
-        inner_w: 6
-        inner_h: 10
+        w: 8
+        h: 12
         wall: "#"
         floor: "="
       - id: kitchen
-        inner_w: 6
-        inner_h: 4
+        w: 8
+        h: 6
         wall: "#"
         floor: ","
       - id: living
-        inner_w: 6
-        inner_h: 4
+        w: 8
+        h: 6
         wall: "#"
         floor: "o"
 """
@@ -734,8 +643,8 @@ entries:
       - [hall, nonexistent]
     rooms:
       - id: hall
-        inner_w: 6
-        inner_h: 6
+        w: 8
+        h: 8
         wall: "#"
         floor: "."
 """
@@ -754,13 +663,13 @@ entries:
       - [hall]
     rooms:
       - id: hall
-        inner_w: 6
-        inner_h: 6
+        w: 8
+        h: 8
         wall: "#"
         floor: "."
       - id: forgotten
-        inner_w: 6
-        inner_h: 6
+        w: 8
+        h: 8
         wall: "#"
         floor: "."
 """
@@ -779,13 +688,13 @@ entries:
       - [hall, kitchen]
     rooms:
       - id: hall
-        inner_w: 6
-        inner_h: 6
+        w: 8
+        h: 8
         wall: "#"
         floor: "."
       - id: kitchen
-        inner_w: 6
-        inner_h: 6
+        w: 8
+        h: 8
         wall: "#"
         floor: "."
 """
@@ -902,13 +811,13 @@ entries:
       - [hall, kitchen]
     rooms:
       - id: hall
-        inner_w: 4
-        inner_h: 4
+        w: 6
+        h: 6
         wall: "#"
         floor: "."
       - id: kitchen
-        inner_w: 4
-        inner_h: 4
+        w: 6
+        h: 6
         wall: "#"
         floor: "="
 """
@@ -921,153 +830,23 @@ entries:
         assert grid.get(7, 1) == "="
 
 
-class TestAutoDoors:
-    def test_auto_doors_between_adjacent_rooms(self):
-        yml = """\
-entries:
-  - om_terrain: "test"
-    fill_ter: "t_floor"
-    auto_doors: true
-    default_door_char: "="
-    rooms:
-      - id: "left"
-        w: 6
-        h: 6
-        wall: "#"
-        floor: "."
-      - id: "right"
-        right_of: "left"
-        w: 6
-        h: 6
-        wall: "#"
-        floor: "."
-"""
-        entries = _compile_yml(yml)
-        grid = entries[0].grid
-        assert grid.get(5, 3) == "="
-
-    def test_auto_doors_with_inner_dimensions(self):
-        yml = """\
-entries:
-  - om_terrain: "test"
-    fill_ter: "t_floor"
-    auto_doors: true
-    rooms:
-      - id: "left"
-        inner_w: 4
-        inner_h: 4
-        wall: "#"
-        floor: "."
-      - id: "right"
-        right_of: "left"
-        inner_w: 4
-        inner_h: 4
-        wall: "#"
-        floor: "."
-"""
-        entries = _compile_yml(yml)
-        grid = entries[0].grid
-        assert grid.get(5, 3) == "+"
-
-    def test_auto_doors_with_layout(self):
-        yml = """\
-entries:
-  - om_terrain: "test"
-    fill_ter: "t_floor"
-    auto_doors: true
-    default_door_char: "="
-    canvas:
-      cols: [6, 6]
-      rows: [6]
-    layout:
-      - [hall, kitchen]
-    rooms:
-      - id: hall
-        inner_w: 4
-        inner_h: 4
-        wall: "#"
-        floor: "."
-      - id: kitchen
-        inner_w: 4
-        inner_h: 4
-        wall: "#"
-        floor: ","
-"""
-        entries = _compile_yml(yml)
-        grid = entries[0].grid
-        assert grid.get(5, 3) == "="
-
-    def test_auto_doors_no_duplicate_existing(self):
-        yml = """\
-entries:
-  - om_terrain: "test"
-    fill_ter: "t_floor"
-    auto_doors: true
-    default_door_char: "+"
-    rooms:
-      - id: "left"
-        w: 6
-        h: 6
-        wall: "#"
-        floor: "."
-      - id: "right"
-        right_of: "left"
-        w: 6
-        h: 6
-        wall: "#"
-        floor: "."
-    doors:
-      - from: "left"
-        to: "right"
-        char: "X"
-"""
-        entries = _compile_yml(yml)
-        grid = entries[0].grid
-        assert grid.get(5, 3) == "X"
-
-    def test_auto_doors_no_passthrough_leak(self):
-        yml = """\
-entries:
-  - om_terrain: "test"
-    fill_ter: "t_floor"
-    auto_doors: true
-    rooms:
-      - id: "left"
-        w: 6
-        h: 6
-        wall: "#"
-        floor: "."
-      - id: "right"
-        right_of: "left"
-        w: 6
-        h: 6
-        wall: "#"
-        floor: "."
-"""
-        doc = _parse_yml(yml)
-        entry = doc.entries[0]
-        assert "auto_doors" not in entry.pass_through
-        assert "default_door_char" not in entry.pass_through
-
-
 class TestCombinedFeatures:
-    def test_inner_w_plus_right_of_plus_auto_doors(self):
+    def test_right_of_with_explicit_doors(self):
         yml = """\
 entries:
   - om_terrain: "test"
     fill_ter: "t_floor"
-    auto_doors: true
-    default_door_char: "="
+    doors: [{from: hall, to: kitchen, char: "="}]
     rooms:
       - id: "hall"
-        inner_w: 4
-        inner_h: 4
+        w: 6
+        h: 6
         wall: "#"
         floor: "."
       - id: "kitchen"
         right_of: "hall"
-        inner_w: 4
-        inner_h: 4
+        w: 6
+        h: 6
         wall: "#"
         floor: ","
 """
@@ -1075,13 +854,12 @@ entries:
         grid = entries[0].grid
         assert grid.get(5, 3) == "="
 
-    def test_layout_with_inner_w_auto_doors_and_features(self):
+    def test_layout_with_explicit_doors_and_features(self):
         yml = """\
 entries:
   - om_terrain: "test"
     fill_ter: "t_floor"
-    auto_doors: true
-    default_door_char: "="
+    doors: [{from: hall, to: kitchen, char: "="}]
     canvas:
       cols: [6, 6]
       rows: [6]
@@ -1089,13 +867,13 @@ entries:
       - [hall, kitchen]
     rooms:
       - id: hall
-        inner_w: 4
-        inner_h: 4
+        w: 6
+        h: 6
         wall: "#"
         floor: "."
       - id: kitchen
-        inner_w: 4
-        inner_h: 4
+        w: 6
+        h: 6
         wall: "#"
         floor: ","
     features:
@@ -1110,13 +888,12 @@ entries:
         assert grid.get(5, 3) == "="
         assert grid.get(7, 1) == "H"
 
-    def test_vertical_adjacent_auto_doors(self):
+    def test_vertical_adjacent_explicit_doors(self):
         yml = """\
 entries:
   - om_terrain: "test"
     fill_ter: "t_floor"
-    auto_doors: true
-    default_door_char: "="
+    doors: [{from: top, to: bottom, char: "="}]
     rooms:
       - id: "top"
         w: 6
@@ -1134,13 +911,11 @@ entries:
         grid = entries[0].grid
         assert grid.get(3, 5) == "="
 
-    def test_gap_nonzero_prevents_auto_doors(self):
+    def test_gap_preserves_empty_space(self):
         yml = """\
 entries:
   - om_terrain: "test"
     fill_ter: "t_floor"
-    auto_doors: true
-    default_door_char: "="
     rooms:
       - id: "left"
         w: 4
@@ -1160,12 +935,11 @@ entries:
         assert grid.get(2, 3) == "."
         assert grid.get(5, 3) == " "
 
-    def test_contained_auto_doors(self):
+    def test_contained_room_without_doors(self):
         yml = """\
 entries:
   - om_terrain: "test"
     fill_ter: "t_floor"
-    auto_doors: true
     rooms:
       - id: "outer"
         w: 10
@@ -1184,7 +958,7 @@ entries:
         entries = _compile_yml(yml)
         grid = entries[0].grid
         chars = grid.collect_used_chars(fill_char=" ")
-        assert "+" in chars
+        assert "+" not in chars
 
 
 class TestStairMismatch:
@@ -1199,7 +973,7 @@ class TestStairMismatch:
         lower = EntryContext("bottom", "t_floor", [], Grid(5, 5), {}, [])
         lower.grid.place(2, 2, ">")
         lower.stair_positions = {(2, 2)}
-        assert validate_stairs([upper, lower], 5) != []
+        assert validate_stairs([upper, lower]) != []
 
     def test_ladder_mismatch(self):
         from mapgen import EntryContext
@@ -1212,4 +986,4 @@ class TestStairMismatch:
         lower = EntryContext("bottom", "t_floor", [], Grid(5, 5), {}, [])
         lower.grid.place(3, 3, "*")
         lower.stair_positions = {(3, 3)}
-        assert validate_stairs([upper, lower], 5) != []
+        assert validate_stairs([upper, lower]) != []

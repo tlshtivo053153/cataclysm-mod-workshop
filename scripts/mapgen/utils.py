@@ -1,4 +1,4 @@
-"""Coordinate resolution helpers shared by parser, stairs, and centering."""
+"""Coordinate resolution helpers shared by parser and stairs."""
 
 from __future__ import annotations
 
