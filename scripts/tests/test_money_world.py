@@ -7,18 +7,17 @@ DATA = Path(__file__).parents[2] / "mods/large/money_world/data"
 
 def test_sale_scans_and_preview():
     sales = json.loads((DATA / "eoc/sell.json").read_text())
+    assert "u_run_inv_eocs" not in json.dumps(sales)
     scans = {"all": Counter(), "manual_mult": Counter()}
     for eoc in sales:
         for action in eoc["effect"]:
             if "search_data" not in action:
                 continue
-            source = "u_run_inv_eocs" if "u_run_inv_eocs" in action else "u_map_run_item_eocs"
-            if source == "u_map_run_item_eocs":
-                assert (action["min_radius"], action["max_radius"]) == (0, 1)
-            scans[action[source]][
-                source, json.dumps(action["search_data"]), tuple(action["true_eocs"])
+            assert (action["min_radius"], action["max_radius"]) == (0, 1)
+            scans[action["u_map_run_item_eocs"]][
+                json.dumps(action["search_data"]), tuple(action["true_eocs"])
             ] += 1
-    assert len(scans["all"]) == 14
+    assert len(scans["all"]) == sum(scans["all"].values()) == 7
     assert scans["all"] == scans["manual_mult"]
     settle = next(e for e in sales if e["id"] == "EOC_MW_SETTLE")["effect"][0]
     assert settle["if"] == {"math": ["u_mw_preview == 1"]}

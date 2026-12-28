@@ -5,16 +5,6 @@
     "effect": [
       {"math": ["_sold_before = u_mw_total_sold"]},
       {
-        "u_run_inv_eocs": "manual_mult",
-        "title": "Sell materials (weight x rate)",
-        "search_data": [
-          {"flags": ["MW_SELL_BULK"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]},
-          {"flags": ["MW_SELL_ALLOY"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]},
-          {"flags": ["MW_SELL_EXOTIC"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}
-        ],
-        "true_eocs": ["EOC_MW_SELL_DO_WEIGHT"]
-      },
-      {
         "title": "Ground: Sell materials (weight x rate)",
         "search_data": [
           {"flags": ["MW_SELL_BULK"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]},
@@ -35,17 +25,6 @@
     "id": "EOC_MW_SELL_AMMO",
     "effect": [
       {"math": ["_sold_before = u_mw_total_sold"]},
-      {
-        "u_run_inv_eocs": "manual_mult",
-        "title": "Sell ammo (2c/round)",
-        "search_data": [
-          {
-            "id": ["9mm", "223", "556", "shot_00", "shot_slug", "22_lr"],
-            "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID"]
-          }
-        ],
-        "true_eocs": ["EOC_MW_SELL_DO"]
-      },
       {
         "title": "Ground: Sell ammo (2c/round)",
         "search_data": [
@@ -101,12 +80,6 @@
     "id": "EOC_MW_SELL_CHEAP",
     "effect": [
       {"math": ["_sold_before = u_mw_total_sold"]},
-      {
-        "u_run_inv_eocs": "manual_mult",
-        "title": "Sell bulk (50 charges = 1c)",
-        "search_data": [{"id": ["material_sand", "paper"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
-        "true_eocs": ["EOC_MW_SELL_DO_CHEAP"]
-      },
       {
         "title": "Ground: Sell bulk (50 charges = 1c)",
         "search_data": [{"id": ["material_sand", "paper"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
@@ -165,12 +138,6 @@
     "effect": [
       {"math": ["_sold_before = u_mw_total_sold"]},
       {
-        "u_run_inv_eocs": "manual_mult",
-        "title": "Sell platinum (1000c/charge)",
-        "search_data": [{"id": ["platinum_small"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
-        "true_eocs": ["EOC_MW_SELL_DO_PLATINUM"]
-      },
-      {
         "title": "Ground: Sell platinum (1000c/charge)",
         "search_data": [{"id": ["platinum_small"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
         "true_eocs": ["EOC_MW_SELL_DO_PLATINUM"],
@@ -199,12 +166,6 @@
     "effect": [
       {"math": ["_sold_before = u_mw_total_sold"]},
       {
-        "u_run_inv_eocs": "manual_mult",
-        "title": "Sell diamond (5000c each)",
-        "search_data": [{"id": ["diamond"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
-        "true_eocs": ["EOC_MW_SELL_DO_GEM_DIAMOND"]
-      },
-      {
         "title": "Ground: Sell diamond (5000c each)",
         "search_data": [{"id": ["diamond"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
         "true_eocs": ["EOC_MW_SELL_DO_GEM_DIAMOND"],
@@ -232,17 +193,6 @@
     "id": "EOC_MW_SELL_GEMS_OTHER",
     "effect": [
       {"math": ["_sold_before = u_mw_total_sold"]},
-      {
-        "u_run_inv_eocs": "manual_mult",
-        "title": "Sell gems (1500c each)",
-        "search_data": [
-          {
-            "id": ["garnet", "amethyst", "aquamarine", "emerald", "ruby", "sapphire", "opal", "peridot", "pearl"],
-            "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]
-          }
-        ],
-        "true_eocs": ["EOC_MW_SELL_DO_GEMS_OTHER"]
-      },
       {
         "title": "Ground: Sell gems (1500c each)",
         "search_data": [
@@ -276,12 +226,6 @@
     "id": "EOC_MW_SELL_GOLD",
     "effect": [
       {"math": ["_sold_before = u_mw_total_sold"]},
-      {
-        "u_run_inv_eocs": "manual_mult",
-        "title": "Sell gold (100c/charge)",
-        "search_data": [{"id": ["gold_small"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
-        "true_eocs": ["EOC_MW_SELL_DO_GOLD"]
-      },
       {
         "title": "Ground: Sell gold (100c/charge)",
         "search_data": [{"id": ["gold_small"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
@@ -336,15 +280,6 @@
     "id": "EOC_MW_SCAN_MATS",
     "effect": [
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {"flags": ["MW_SELL_BULK"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]},
-          {"flags": ["MW_SELL_ALLOY"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]},
-          {"flags": ["MW_SELL_EXOTIC"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}
-        ],
-        "true_eocs": ["EOC_MW_SELL_DO_WEIGHT"]
-      },
-      {
         "search_data": [
           {"flags": ["MW_SELL_BULK"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]},
           {"flags": ["MW_SELL_ALLOY"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]},
@@ -372,7 +307,7 @@
         "then": [
           {
             "if": {
-              "u_query": "Sell ALL Materials from inventory and nearby ground for <u_val:mw_quote>c net?  Fee: <u_val:mw_fee>c.  Discarded sand/paper charges: <u_val:mw_loss>.",
+              "u_query": "Sell ALL Materials on the ground within 1 tile for <u_val:mw_quote>c net?  Fee: <u_val:mw_fee>c.  Discarded sand/paper charges: <u_val:mw_loss>.",
               "default": false
             },
             "then": [{"math": ["_sold_before = u_mw_total_sold"]}, {"run_eocs": "EOC_MW_SCAN_MATS"}, {"run_eocs": "EOC_MW_RECEIPT"}]
@@ -387,16 +322,6 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_SCAN_AMMO",
     "effect": [
-      {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "id": ["9mm", "223", "556", "shot_00", "shot_slug", "22_lr"],
-            "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID"]
-          }
-        ],
-        "true_eocs": ["EOC_MW_SELL_DO"]
-      },
       {
         "search_data": [
           {
@@ -426,7 +351,7 @@
         "then": [
           {
             "if": {
-              "u_query": "Sell ALL Ammo from inventory and nearby ground for <u_val:mw_quote>c net?  Fee: <u_val:mw_fee>c.  Discarded sand/paper charges: <u_val:mw_loss>.",
+              "u_query": "Sell ALL Ammo on the ground within 1 tile for <u_val:mw_quote>c net?  Fee: <u_val:mw_fee>c.  Discarded sand/paper charges: <u_val:mw_loss>.",
               "default": false
             },
             "then": [{"math": ["_sold_before = u_mw_total_sold"]}, {"run_eocs": "EOC_MW_SCAN_AMMO"}, {"run_eocs": "EOC_MW_RECEIPT"}]
@@ -441,11 +366,6 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_SCAN_CHEAP",
     "effect": [
-      {
-        "u_run_inv_eocs": "all",
-        "search_data": [{"id": ["material_sand", "paper"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
-        "true_eocs": ["EOC_MW_SELL_DO_CHEAP"]
-      },
       {
         "search_data": [{"id": ["material_sand", "paper"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
         "true_eocs": ["EOC_MW_SELL_DO_CHEAP"],
@@ -470,7 +390,7 @@
         "then": [
           {
             "if": {
-              "u_query": "Sell ALL Sand and paper from inventory and nearby ground for <u_val:mw_quote>c net?  Fee: <u_val:mw_fee>c.  Discarded sand/paper charges: <u_val:mw_loss>.",
+              "u_query": "Sell ALL Sand and paper on the ground within 1 tile for <u_val:mw_quote>c net?  Fee: <u_val:mw_fee>c.  Discarded sand/paper charges: <u_val:mw_loss>.",
               "default": false
             },
             "then": [{"math": ["_sold_before = u_mw_total_sold"]}, {"run_eocs": "EOC_MW_SCAN_CHEAP"}, {"run_eocs": "EOC_MW_RECEIPT"}]
@@ -486,11 +406,6 @@
     "id": "EOC_MW_SCAN_VALUABLES",
     "effect": [
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [{"id": ["platinum_small"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
-        "true_eocs": ["EOC_MW_SELL_DO_PLATINUM"]
-      },
-      {
         "search_data": [{"id": ["platinum_small"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
         "true_eocs": ["EOC_MW_SELL_DO_PLATINUM"],
         "min_radius": 0,
@@ -498,26 +413,11 @@
         "u_map_run_item_eocs": "all"
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [{"id": ["diamond"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
-        "true_eocs": ["EOC_MW_SELL_DO_GEM_DIAMOND"]
-      },
-      {
         "search_data": [{"id": ["diamond"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
         "true_eocs": ["EOC_MW_SELL_DO_GEM_DIAMOND"],
         "min_radius": 0,
         "max_radius": 1,
         "u_map_run_item_eocs": "all"
-      },
-      {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "id": ["garnet", "amethyst", "aquamarine", "emerald", "ruby", "sapphire", "opal", "peridot", "pearl"],
-            "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]
-          }
-        ],
-        "true_eocs": ["EOC_MW_SELL_DO_GEMS_OTHER"]
       },
       {
         "search_data": [
@@ -530,11 +430,6 @@
         "min_radius": 0,
         "max_radius": 1,
         "u_map_run_item_eocs": "all"
-      },
-      {
-        "u_run_inv_eocs": "all",
-        "search_data": [{"id": ["gold_small"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
-        "true_eocs": ["EOC_MW_SELL_DO_GOLD"]
       },
       {
         "search_data": [{"id": ["gold_small"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
@@ -560,7 +455,7 @@
         "then": [
           {
             "if": {
-              "u_query": "Sell ALL Valuables from inventory and nearby ground for <u_val:mw_quote>c net?  Fee: <u_val:mw_fee>c.  Discarded sand/paper charges: <u_val:mw_loss>.",
+              "u_query": "Sell ALL Valuables on the ground within 1 tile for <u_val:mw_quote>c net?  Fee: <u_val:mw_fee>c.  Discarded sand/paper charges: <u_val:mw_loss>.",
               "default": false
             },
             "then": [{"math": ["_sold_before = u_mw_total_sold"]}, {"run_eocs": "EOC_MW_SCAN_VALUABLES"}, {"run_eocs": "EOC_MW_RECEIPT"}]
@@ -579,10 +474,10 @@
         "run_eoc_selector": ["EOC_MW_ALL_MATS", "EOC_MW_ALL_AMMO", "EOC_MW_ALL_CHEAP", "EOC_MW_ALL_VALUABLES", "EOC_MW_MENU"],
         "names": ["Materials", "Ammo", "Sand and paper", "Valuables", "Back"],
         "descriptions": [
-          "Appraise inventory and nearby ground before selling everything in this category.",
-          "Appraise inventory and nearby ground before selling everything in this category.",
-          "Appraise inventory and nearby ground before selling everything in this category.",
-          "Appraise inventory and nearby ground before selling everything in this category.",
+          "Appraise items on the ground within 1 tile before selling everything in this category.",
+          "Appraise items on the ground within 1 tile before selling everything in this category.",
+          "Appraise items on the ground within 1 tile before selling everything in this category.",
+          "Appraise items on the ground within 1 tile before selling everything in this category.",
           "Return."
         ],
         "keys": ["a", "b", "c", "d", "e"],

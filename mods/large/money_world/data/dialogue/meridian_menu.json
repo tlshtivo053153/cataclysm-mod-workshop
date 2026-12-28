@@ -4,8 +4,8 @@
     "id": "TALK_MW_MENU",
     "dynamic_line": {
       "math": ["u_mw_rank == 2"],
-      "yes": "Meridian | Balance <u_val:mw_cents>c | Lifetime sales <u_val:mw_total_sold>c | Rate <u_val:mw_rate>% | Tier <u_val:mw_rank>.  Maximum tier reached.",
-      "no": "Meridian | Balance <u_val:mw_cents>c | Lifetime sales <u_val:mw_total_sold>c | Rate <u_val:mw_rate>% | Tier <u_val:mw_rank>.  Next tier in <u_val:mw_next>c."
+      "yes": "Meridian | Balance <u_val:mw_cents>c | Lifetime sales <u_val:mw_total_sold>c | Rate <u_val:mw_rate>% | Tier <u_val:mw_rank>.  Maximum tier reached.  Sales: ground only, within 1 tile.",
+      "no": "Meridian | Balance <u_val:mw_cents>c | Lifetime sales <u_val:mw_total_sold>c | Rate <u_val:mw_rate>% | Tier <u_val:mw_rank>.  Next tier in <u_val:mw_next>c.  Sales: ground only, within 1 tile."
     },
     "responses": [
       {"text": "Sell materials", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_SELL_MATS"}},

@@ -35,7 +35,7 @@
 | EOC | `EOC_MW_REFRESH_RANK` | ランク更新 |
 | EOC | `EOC_MW_OPEN_MOBILE` / `EOC_MW_OPEN_BRANCH` | 入口（携帯/支店） |
 | EOC | `EOC_MW_MENU` / `EOC_MW_SHOP` / 系 | メニュー・ショップ・カテゴリ |
-| EOC | `EOC_MW_SELL_MATS` / `EOC_MW_SELL_AMMO` / `EOC_MW_SELL_DO_WEIGHT` / `EOC_MW_SELL_DO` | 換金4系統のうちMATS/AMMO＋単価DO（MATSは素材80品をrate flag 3種で分割選択・所持＋地面の2ブロック計6エントリ。単価DOは重量式 `_value = max(1, floor(n_weight()/1000 × K))`、KはEXOTIC 4.0 / ALLOY 0.12 / 既定BULK 0.04。旧 `EOC_MW_SELL_DO` はAMMO専用として `_value=_count*2` 固定で存続。地面Phaseは `u_map_run_item_eocs` で同一DO流用） |
+| EOC | `EOC_MW_SELL_MATS` / `EOC_MW_SELL_AMMO` / `EOC_MW_SELL_DO_WEIGHT` / `EOC_MW_SELL_DO` | 換金4系統のうちMATS/AMMO＋単価DO（MATSは素材80品をrate flag 3種で絞り込み。単価DOは重量式 `_value = max(1, floor(n_weight()/1000 × K))`、KはEXOTIC 4.0 / ALLOY 0.12 / 既定BULK 0.04。旧 `EOC_MW_SELL_DO` はAMMO専用として `_value=_count*2` 固定で存続。個別・一括ともに地面のみを `u_map_run_item_eocs` で検索し同一DOを流用） |
 | EOC | `EOC_MW_SELL_CHEAP` / `EOC_MW_SELL_DO_CHEAP` | 砂・紙の換金wrapper＋DO（50 charges = 1c、不足時は保持） |
 | EOC | `EOC_MW_SELL_VALUABLES` | 貴重品の親セレクタ（Platinum / Diamond / Gems / Gold / Back、単一effectのみ） |
 | EOC | `EOC_MW_SELL_PLATINUM` / `EOC_MW_SELL_DO_PLATINUM` | プラチナ換金wrapper＋DO（1000c/charge） |
@@ -134,8 +134,8 @@
 4. Level3（手動。機能・悪用テスト12項目＋30日経済テストに準拠。要点のみ以下）:
    - 入手: いずれか1経路（homebooks出現/ATM再発行/レシピ作成）でカード入手→メニュー開放
    - 換金: `scrap` 100チャージ→スタック消滅・残高200c（重量式）一致・二重支払いなし。ammo代表1種（例 `9mm`）でも換金。同一品を携帯・支店で換金し料率差（50%/100%）確認。`tin`/`lead`系が選択肢に出ないこと
-   - 地面売却: 車両から足元・隣接マスへ素材を降ろし、携帯と支店の両方で複数選択する。所持品と地面は同じ `EOC_MW_SELL_DO_WEIGHT` を使い、`u_mw_branch` は買取率を切り替える。地面選択を支店限定にしない。
-   - 料率: `felt_patch` 1個につき支店12c・携帯6cを所持品と地面で比較する。範囲外・壁越し・容器内の素材は残り、対象が空の場合は入金されないこと。
+   - 地面売却: 車両から足元・隣接マスへ素材を降ろし、携帯と支店の両方で複数選択する。個別・一括ともに `EOC_MW_SELL_DO_WEIGHT` を使い、`u_mw_branch` は買取率を切り替える。地面選択を支店限定にしない。
+   - 料率: `felt_patch` を所持品と地面に各1個用意し、個別・一括ともに地面の1個だけで支店12c・携帯6cになること。所持品・装備品・車両カーゴ内・範囲外・壁越し・容器内の品は残り、地面が空なら入金されないこと。
    - 購入: ランク0のbandagesで正常購入と残高不足を確認。十分な残高のあるランク1でランク2商品を購入できないことを確認
    - ランク2・高額品の確認はデバッグで `u_mw_total_sold` = 50000（ランク2閾値）に設定してプレート購入で実施
    - リース: 期限後に消失（装備中・所持・地面・セーブ跨ぎ）。プレートは装着のまま期限を迎えるケースを含む。期限操作はデバッグ時刻送りで実施
@@ -151,7 +151,7 @@
 - [x] Level1: JSON構文OK
 - [x] Level2: 起動OK（エラーなし）
 - [x] Level3: 意図通り動作（従来の検証記録。Level定義の正本は `rules/verification.md`）
-- [ ] Level3再確認: 重量制素材・地面売却の両経路、金・プラチナの単価、ランク制限、購入弾薬の再売却防止を上記手順で確認する。
+- [ ] Level3再確認: 地面限定の個別・一括売却、金・プラチナの単価、ランク制限、購入弾薬の再売却防止を上記手順で確認する。
 
 
 ### 2026-12-29 追加分の判断と試験記録
