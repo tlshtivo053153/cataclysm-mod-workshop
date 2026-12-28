@@ -45,3 +45,29 @@ def test_catalog_prices_and_resale():
             ]
     assert len(products) == 41
     assert not materials.intersection(products)
+
+
+def test_facility_terminals():
+    furniture = json.loads((DATA / "furniture/terminals.json").read_text())
+    actions = json.loads((DATA / "eoc/terminals.json").read_text())
+    for site, price, items in [
+        ("warehouse", 6000, {"2x4": 20, "nail": 200}),
+        ("security", 30000, {"armor_riot": 1, "helmet_riot": 1}),
+        ("medical", 20000, {}),
+    ]:
+        layout = json.loads((DATA / f"mapgen/{site}.json").read_text())[0]["object"]
+        assert sum(row.count("S") for row in layout["rows"]) == 1
+        assert any("SA" in row or "AS" in row for row in layout["rows"])
+        terminal = next(f for f in furniture if f["id"] == layout["furniture"]["S"])
+        (eid,) = terminal["examine_action"]["effect_on_conditions"]
+        (prompt,) = next(a["effect"] for a in actions if a["id"] == eid)
+        assert prompt["if"]["default"] is False
+        assert f"{price}c" in prompt["if"]["u_query"]
+        (sale,) = prompt["then"]
+        assert {"math": [f"u_mw_cents >= {price}"]} in sale["if"]["and"]
+        effects = sale["then"]
+        assert effects.count({"math": [f"u_mw_cents -= {price}"]}) == 1
+        assert {e["u_spawn_item"]: e["count"] for e in effects if "u_spawn_item" in e} == items
+        if site == "medical":
+            assert {"math": ["u_pain() > 0"]} in sale["if"]["and"][1]["or"]
+            assert {"math": ["u_pain() = 0"]} in effects

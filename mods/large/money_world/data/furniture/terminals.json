@@ -1,0 +1,29 @@
+[
+  {
+    "type": "furniture",
+    "id": "f_mw_warehouse",
+    "copy-from": "f_mw_atm",
+    "name": "Meridian building supplies terminal",
+    "description": "Buy 20 planks and 200 nails for 6000c using your Meridian account.",
+    "color": "yellow",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_WAREHOUSE"]}
+  },
+  {
+    "type": "furniture",
+    "id": "f_mw_security",
+    "copy-from": "f_mw_atm",
+    "name": "Meridian security equipment terminal",
+    "description": "Buy a riot armor suit and a riot helmet for 30000c using your Meridian account.",
+    "color": "yellow",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_SECURITY"]}
+  },
+  {
+    "type": "furniture",
+    "id": "f_mw_medical",
+    "copy-from": "f_mw_atm",
+    "name": "Meridian advanced clinic terminal",
+    "description": "Restore all body parts to full HP and clear pain for 20000c using your Meridian account.",
+    "color": "yellow",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_MEDICAL"]}
+  }
+]

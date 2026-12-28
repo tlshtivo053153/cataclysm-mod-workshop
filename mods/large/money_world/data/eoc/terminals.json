@@ -1,0 +1,85 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_WAREHOUSE",
+    "effect": [
+      {
+        "if": {"u_query": "Buy 20 planks and 200 nails for 6000c?  Balance: <u_val:mw_cents>c.", "default": false},
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_mw_cents >= 6000"]}]},
+            "then": [
+              {"math": ["u_mw_cents -= 6000"]},
+              {"u_spawn_item": "2x4", "count": 20, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "nail", "count": 200, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Meridian building supplies: 6000c paid.  Balance: <u_val:mw_cents>c.", "type": "good"}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SECURITY",
+    "effect": [
+      {
+        "if": {"u_query": "Buy a riot armor suit and a riot helmet for 30000c?  Balance: <u_val:mw_cents>c.", "default": false},
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_mw_cents >= 30000"]}]},
+            "then": [
+              {"math": ["u_mw_cents -= 30000"]},
+              {"u_spawn_item": "armor_riot", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "helmet_riot", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Meridian security equipment: 30000c paid.  Balance: <u_val:mw_cents>c.", "type": "good"}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_MEDICAL",
+    "effect": [
+      {
+        "if": {"u_query": "Restore all body parts to full HP and clear pain for 20000c?  Balance: <u_val:mw_cents>c.", "default": false},
+        "then": [
+          {
+            "if": {
+              "and": [
+                {"math": ["u_mw_cents >= 20000"]},
+                {
+                  "or": [
+                    {"math": ["u_hp( 'head' ) < u_hp_max( 'head' )"]},
+                    {"math": ["u_hp( 'torso' ) < u_hp_max( 'torso' )"]},
+                    {"math": ["u_hp( 'arm_l' ) < u_hp_max( 'arm_l' )"]},
+                    {"math": ["u_hp( 'arm_r' ) < u_hp_max( 'arm_r' )"]},
+                    {"math": ["u_hp( 'leg_l' ) < u_hp_max( 'leg_l' )"]},
+                    {"math": ["u_hp( 'leg_r' ) < u_hp_max( 'leg_r' )"]},
+                    {"math": ["u_pain() > 0"]}
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {"math": ["u_mw_cents -= 20000"]},
+              {"math": ["u_hp( 'head' ) = u_hp_max( 'head' )"]},
+              {"math": ["u_hp( 'torso' ) = u_hp_max( 'torso' )"]},
+              {"math": ["u_hp( 'arm_l' ) = u_hp_max( 'arm_l' )"]},
+              {"math": ["u_hp( 'arm_r' ) = u_hp_max( 'arm_r' )"]},
+              {"math": ["u_hp( 'leg_l' ) = u_hp_max( 'leg_l' )"]},
+              {"math": ["u_hp( 'leg_r' ) = u_hp_max( 'leg_r' )"]},
+              {"math": ["u_pain() = 0"]},
+              {"u_message": "Meridian advanced clinic: 20000c paid.  Balance: <u_val:mw_cents>c.", "type": "good"}
+            ],
+            "else": [{"u_message": "No injuries or pain, or insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  }
+]
