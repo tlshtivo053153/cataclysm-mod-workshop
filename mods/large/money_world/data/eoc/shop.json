@@ -296,8 +296,13 @@
   },
   {
     "type": "effect_on_condition",
+    "id": "EOC_MW_LEASE_WARNING",
+    "effect": [{"u_message": "Meridian: Your <context_val:lease_name> lease expires in 30 minutes.", "type": "warning"}]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_MW_BUY_BLADE",
-    "condition": {"and": [{"math": ["u_mw_cents >= 30000"]}, {"math": ["u_mw_rank >= 1"]}, {"not": {"u_has_item": "mw_lease_blade"}}]},
+    "condition": {"and": [{"math": ["u_mw_cents >= 30000"]}, {"math": ["u_mw_rank >= 1"]}]},
     "effect": [
       {"math": ["u_mw_cents = u_mw_cents - 30000"]},
       {
@@ -306,12 +311,16 @@
         "false_eocs": ["EOC_MW_BUY_BLADE_FAIL"]
       }
     ],
-    "false_effect": [{"u_message": "Insufficient balance, tier, or an active lease.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
+    "false_effect": [{"u_message": "Insufficient balance or tier.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
   },
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY_BLADE_OK",
-    "effect": [{"u_message": "Lease active: monomolecular blade (6 hours).", "type": "good"}, {"run_eocs": "EOC_MW_SHOP"}]
+    "effect": [
+      {"u_message": "Lease active: monomolecular blade (6 hours).", "type": "good"},
+      {"run_eocs": "EOC_MW_LEASE_WARNING", "time_in_future": "330 minutes", "variables": {"lease_name": "monomolecular blade"}},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ]
   },
   {
     "type": "effect_on_condition",
@@ -329,7 +338,6 @@
       "and": [
         {"math": ["u_mw_cents >= 40000"]},
         {"math": ["u_mw_rank >= 2"]},
-        {"not": {"u_has_item": "mw_lease_plate"}},
         {"not": {"u_is_wearing": "mw_lease_plate"}}
       ]
     },
@@ -341,12 +349,16 @@
         "false_eocs": ["EOC_MW_BUY_PLATE_FAIL"]
       }
     ],
-    "false_effect": [{"u_message": "Insufficient balance, tier, or an active lease.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
+    "false_effect": [{"u_message": "Insufficient balance or tier, or already wearing the plate.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
   },
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY_PLATE_OK",
-    "effect": [{"u_message": "Lease active: hardlight plate (12 hours).", "type": "good"}, {"run_eocs": "EOC_MW_SHOP"}]
+    "effect": [
+      {"u_message": "Lease active: hardlight plate (12 hours).", "type": "good"},
+      {"run_eocs": "EOC_MW_LEASE_WARNING", "time_in_future": "690 minutes", "variables": {"lease_name": "hardlight plate"}},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ]
   },
   {
     "type": "effect_on_condition",
@@ -678,7 +690,7 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY_PICKAXE",
-    "condition": {"and": [{"math": ["u_mw_cents >= 2500"]}, {"math": ["u_mw_rank >= 1"]}, {"not": {"u_has_item": "mw_lease_pickaxe"}}]},
+    "condition": {"and": [{"math": ["u_mw_cents >= 2500"]}, {"math": ["u_mw_rank >= 1"]}]},
     "effect": [
       {"math": ["u_mw_cents = u_mw_cents - 2500"]},
       {
@@ -687,12 +699,16 @@
         "false_eocs": ["EOC_MW_BUY_PICKAXE_FAIL"]
       }
     ],
-    "false_effect": [{"u_message": "Insufficient balance, tier, or an active lease.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
+    "false_effect": [{"u_message": "Insufficient balance or tier.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
   },
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY_PICKAXE_OK",
-    "effect": [{"u_message": "Lease active: pickaxe (6 hours).", "type": "good"}, {"run_eocs": "EOC_MW_SHOP"}]
+    "effect": [
+      {"u_message": "Lease active: pickaxe (6 hours).", "type": "good"},
+      {"run_eocs": "EOC_MW_LEASE_WARNING", "time_in_future": "330 minutes", "variables": {"lease_name": "pickaxe"}},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ]
   },
   {
     "type": "effect_on_condition",
@@ -706,7 +722,7 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY_BINOCULARS",
-    "condition": {"and": [{"math": ["u_mw_cents >= 2000"]}, {"math": ["u_mw_rank >= 1"]}, {"not": {"u_has_item": "mw_lease_binoculars"}}]},
+    "condition": {"and": [{"math": ["u_mw_cents >= 2000"]}, {"math": ["u_mw_rank >= 1"]}]},
     "effect": [
       {"math": ["u_mw_cents = u_mw_cents - 2000"]},
       {
@@ -715,12 +731,16 @@
         "false_eocs": ["EOC_MW_BUY_BINOCULARS_FAIL"]
       }
     ],
-    "false_effect": [{"u_message": "Insufficient balance, tier, or an active lease.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
+    "false_effect": [{"u_message": "Insufficient balance or tier.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
   },
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY_BINOCULARS_OK",
-    "effect": [{"u_message": "Lease active: pair of binoculars (6 hours).", "type": "good"}, {"run_eocs": "EOC_MW_SHOP"}]
+    "effect": [
+      {"u_message": "Lease active: pair of binoculars (6 hours).", "type": "good"},
+      {"run_eocs": "EOC_MW_LEASE_WARNING", "time_in_future": "330 minutes", "variables": {"lease_name": "pair of binoculars"}},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ]
   },
   {
     "type": "effect_on_condition",
@@ -734,7 +754,7 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY_BOLTCUTTERS",
-    "condition": {"and": [{"math": ["u_mw_cents >= 3000"]}, {"math": ["u_mw_rank >= 1"]}, {"not": {"u_has_item": "mw_lease_boltcutters"}}]},
+    "condition": {"and": [{"math": ["u_mw_cents >= 3000"]}, {"math": ["u_mw_rank >= 1"]}]},
     "effect": [
       {"math": ["u_mw_cents = u_mw_cents - 3000"]},
       {
@@ -743,12 +763,16 @@
         "false_eocs": ["EOC_MW_BUY_BOLTCUTTERS_FAIL"]
       }
     ],
-    "false_effect": [{"u_message": "Insufficient balance, tier, or an active lease.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
+    "false_effect": [{"u_message": "Insufficient balance or tier.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
   },
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY_BOLTCUTTERS_OK",
-    "effect": [{"u_message": "Lease active: pair of bolt cutters (6 hours).", "type": "good"}, {"run_eocs": "EOC_MW_SHOP"}]
+    "effect": [
+      {"u_message": "Lease active: pair of bolt cutters (6 hours).", "type": "good"},
+      {"run_eocs": "EOC_MW_LEASE_WARNING", "time_in_future": "330 minutes", "variables": {"lease_name": "pair of bolt cutters"}},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ]
   },
   {
     "type": "effect_on_condition",

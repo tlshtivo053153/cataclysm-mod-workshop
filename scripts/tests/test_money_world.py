@@ -71,3 +71,26 @@ def test_facility_terminals():
         if site == "medical":
             assert {"math": ["u_pain() > 0"]} in sale["if"]["and"][1]["or"]
             assert {"math": ["u_pain() = 0"]} in effects
+
+
+def test_lease_conditions_and_warnings():
+    shop = {e["id"]: e for e in json.loads((DATA / "eoc/shop.json").read_text())}
+    spells = json.loads((DATA / "spells/leases.json").read_text())
+    warning = "EOC_MW_LEASE_WARNING"
+    assert "<context_val:lease_name>" in shop[warning]["effect"][0]["u_message"]
+    assert len(spells) == 5
+    for spell in spells:
+        item = spell["effect_str"]
+        buy = "EOC_MW_BUY_" + item.removeprefix("mw_lease_").upper()
+        conditions = shop[buy]["condition"]["and"]
+        assert conditions[2:] == (
+            [{"not": {"u_is_wearing": item}}] if item == "mw_lease_plate" else []
+        )
+        cast = shop[buy]["effect"][1]
+        assert cast["u_cast_spell"]["id"] == spell["id"]
+        success = shop[cast["true_eocs"][0]]["effect"]
+        (notice,) = [action for action in success if action.get("run_eocs") == warning]
+        assert notice["variables"]["lease_name"] in success[0]["u_message"]
+        assert spell["min_duration"] == spell["max_duration"]
+        assert notice["time_in_future"] == f"{spell['min_duration'] // 6000 - 30} minutes"
+        assert warning not in json.dumps(shop[cast["false_eocs"][0]])
