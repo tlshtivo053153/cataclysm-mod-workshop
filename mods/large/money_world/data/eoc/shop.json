@@ -10,6 +10,10 @@
           "EOC_MW_SHOP_ARMOR",
           "EOC_MW_SHOP_LEASE",
           "EOC_MW_SHOP_HIGH",
+          "EOC_MW_SHOP_FIELD",
+          "EOC_MW_SHOP_BUILD",
+          "EOC_MW_SHOP_GARAGE",
+          "EOC_MW_SHOP_KITS",
           "EOC_MW_MENU"
         ],
         "names": [
@@ -18,22 +22,23 @@
           "Armor",
           "Leases",
           "High-End",
+          "Field supplies",
+          "Construction",
+          "Workshop and vehicles",
+          "Supply kits",
           "Back"
         ],
-        "keys": [
-          "c",
-          "t",
-          "a",
-          "l",
-          "h",
-          "b"
-        ],
+        "keys": ["c", "t", "a", "l", "h", "f", "u", "g", "k", "b"],
         "descriptions": [
           "Medicine and ammo.",
           "Hand tools and devices.",
           "Leather, helmet, boots.",
           "Time-limited Meridian hardware.",
           "Rank 2 - endgame sinks.",
+          "crackers, jerky, stethoscope, backpack, binoculars, sewing kit, thread, heavy battery cell.",
+          "hammer, screwdriver, saw, shovel, pickaxe, ax, nail, rope 30.",
+          "wrench, hacksaw, pliers, jack, multitool, soldering iron, welder, boltcutters.",
+          "Discounted supplies.",
           "Back to main menu."
         ],
         "title": "Meridian catalog",
@@ -48,103 +53,47 @@
       {
         "run_eoc_selector": [
           {
-            "effect": {
-              "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "bandages",
-                "price": "400",
-                "rank": "0",
-                "count": "5"
-              }
-            },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 400" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "bandages", "price": "400", "rank": "0", "count": "5"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= 400"]}, {"math": ["u_mw_rank >= 0"]}]},
             "id": "EOC_MW_BUY_bandages"
           },
           {
-            "effect": {
-              "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "disinfectant",
-                "price": "800",
-                "rank": "0",
-                "count": "1"
-              }
-            },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 800" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "disinfectant", "price": "800", "rank": "0", "count": "1"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= 800"]}, {"math": ["u_mw_rank >= 0"]}]},
             "id": "EOC_MW_BUY_disinfectant"
           },
           {
-            "effect": {
-              "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "antibiotics",
-                "price": "1600",
-                "rank": "0",
-                "count": "5"
-              }
-            },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 1600" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "antibiotics", "price": "1600", "rank": "0", "count": "5"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= 1600"]}, {"math": ["u_mw_rank >= 0"]}]},
             "id": "EOC_MW_BUY_antibiotics"
           },
           {
-            "effect": {
-              "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "aspirin",
-                "price": "600",
-                "rank": "0",
-                "count": "10"
-              }
-            },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 600" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "aspirin", "price": "600", "rank": "0", "count": "10"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= 600"]}, {"math": ["u_mw_rank >= 0"]}]},
             "id": "EOC_MW_BUY_aspirin"
           },
           {
-            "effect": {
-              "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "9mm",
-                "price": "3000",
-                "rank": "0",
-                "count": "50"
-              }
-            },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 3000" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "9mm", "price": "3000", "rank": "0", "count": "50"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= 3000"]}, {"math": ["u_mw_rank >= 0"]}]},
             "id": "EOC_MW_BUY_9mm"
           },
           {
-            "effect": {
-              "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "223",
-                "price": "3600",
-                "rank": "0",
-                "count": "30"
-              }
-            },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 3600" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "223", "price": "3600", "rank": "0", "count": "30"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= 3600"]}, {"math": ["u_mw_rank >= 0"]}]},
             "id": "EOC_MW_BUY_223"
           },
           "EOC_MW_SHOP"
         ],
         "names": [
-          "bandages x5 \u2014 $4",
-          "disinfectant \u2014 $8",
-          "antibiotics x5 \u2014 $16",
-          "aspirin x10 \u2014 $6",
-          "9mm x50 \u2014 $30",
-          ".223 x30 \u2014 $36",
+          "bandages x5 — 400c",
+          "disinfectant — 800c",
+          "antibiotics x5 — 1600c",
+          "aspirin x10 — 600c",
+          "9mm x50 — 3000c",
+          ".223 x30 — 3600c",
           "Back"
         ],
-        "keys": [
-          "a",
-          "b",
-          "c",
-          "d",
-          "e",
-          "f",
-          "g"
-        ],
+        "keys": ["a", "b", "c", "d", "e", "f", "g"],
         "descriptions": [
           "Rank 0 - stops bleeding",
           "Rank 0 - disinfects bites",
@@ -166,88 +115,41 @@
       {
         "run_eoc_selector": [
           {
-            "effect": {
-              "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "crowbar",
-                "price": "1600",
-                "rank": "0",
-                "count": "1"
-              }
-            },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 1600" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "crowbar", "price": "1600", "rank": "0", "count": "1"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= 1600"]}, {"math": ["u_mw_rank >= 0"]}]},
             "id": "EOC_MW_BUY_crowbar"
           },
           {
-            "effect": {
-              "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "flashlight",
-                "price": "1000",
-                "rank": "0",
-                "count": "1"
-              }
-            },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 1000" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "flashlight", "price": "1000", "rank": "0", "count": "1"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= 1000"]}, {"math": ["u_mw_rank >= 0"]}]},
             "id": "EOC_MW_BUY_flashlight"
           },
           {
-            "effect": {
-              "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "mask_gas",
-                "price": "2500",
-                "rank": "0",
-                "count": "1"
-              }
-            },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 2500" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mask_gas", "price": "2500", "rank": "0", "count": "1"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= 2500"]}, {"math": ["u_mw_rank >= 0"]}]},
             "id": "EOC_MW_BUY_mask_gas"
           },
           {
-            "effect": {
-              "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "portable_generator",
-                "price": "15000",
-                "rank": "0",
-                "count": "1"
-              }
-            },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 15000" ] }, { "math": [ "u_mw_rank >= 0" ] } ] },
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "portable_generator", "price": "15000", "rank": "0", "count": "1"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= 15000"]}, {"math": ["u_mw_rank >= 0"]}]},
             "id": "EOC_MW_BUY_portable_generator"
           },
           {
-            "effect": {
-              "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "goggles_nv",
-                "price": "45000",
-                "rank": "1",
-                "count": "1"
-              }
-            },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 45000" ] }, { "math": [ "u_mw_rank >= 1" ] } ] },
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "goggles_nv", "price": "45000", "rank": "1", "count": "1"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= 45000"]}, {"math": ["u_mw_rank >= 1"]}]},
             "id": "EOC_MW_BUY_goggles_nv"
           },
           "EOC_MW_SHOP"
         ],
         "names": [
-          "crowbar \u2014 $16",
-          "flashlight \u2014 $10",
-          "gas mask \u2014 $25",
-          "portable generator \u2014 $150",
-          "light amp goggles \u2014 $450",
+          "crowbar — 1600c",
+          "flashlight — 1000c",
+          "gas mask — 2500c",
+          "portable generator — 15000c",
+          "light amp goggles — 45000c",
           "Back"
         ],
-        "keys": [
-          "a",
-          "b",
-          "c",
-          "d",
-          "e",
-          "f"
-        ],
+        "keys": ["a", "b", "c", "d", "e", "f"],
         "descriptions": [
           "Rank 0 - prying tool",
           "Rank 0 - portable light",
@@ -268,64 +170,25 @@
       {
         "run_eoc_selector": [
           {
-            "effect": {
-              "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "jacket_leather",
-                "price": "10000",
-                "rank": "1",
-                "count": "1"
-              }
-            },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 10000" ] }, { "math": [ "u_mw_rank >= 1" ] } ] },
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "jacket_leather", "price": "10000", "rank": "1", "count": "1"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= 10000"]}, {"math": ["u_mw_rank >= 1"]}]},
             "id": "EOC_MW_BUY_jacket_leather"
           },
           {
-            "effect": {
-              "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "helmet_army",
-                "price": "10000",
-                "rank": "1",
-                "count": "1"
-              }
-            },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 10000" ] }, { "math": [ "u_mw_rank >= 1" ] } ] },
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "helmet_army", "price": "10000", "rank": "1", "count": "1"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= 10000"]}, {"math": ["u_mw_rank >= 1"]}]},
             "id": "EOC_MW_BUY_helmet_army"
           },
           {
-            "effect": {
-              "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "boots_combat",
-                "price": "9000",
-                "rank": "1",
-                "count": "1"
-              }
-            },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 9000" ] }, { "math": [ "u_mw_rank >= 1" ] } ] },
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "boots_combat", "price": "9000", "rank": "1", "count": "1"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= 9000"]}, {"math": ["u_mw_rank >= 1"]}]},
             "id": "EOC_MW_BUY_boots_combat"
           },
           "EOC_MW_SHOP"
         ],
-        "names": [
-          "leather jacket \u2014 $100",
-          "army helmet \u2014 $100",
-          "combat boots \u2014 $90",
-          "Back"
-        ],
-        "keys": [
-          "a",
-          "b",
-          "c",
-          "d"
-        ],
-        "descriptions": [
-          "Rank 1 - torso protection",
-          "Rank 1 - head protection",
-          "Rank 1 - feet protection",
-          "Back to catalog."
-        ],
+        "names": ["leather jacket — 10000c", "army helmet — 10000c", "combat boots — 9000c", "Back"],
+        "keys": ["a", "b", "c", "d"],
+        "descriptions": ["Rank 1 - torso protection", "Rank 1 - head protection", "Rank 1 - feet protection", "Back to catalog."],
         "title": "Armor",
         "allow_cancel": true
       }
@@ -339,21 +202,26 @@
         "run_eoc_selector": [
           "EOC_MW_BUY_BLADE",
           "EOC_MW_BUY_PLATE",
+          "EOC_MW_BUY_PICKAXE",
+          "EOC_MW_BUY_BINOCULARS",
+          "EOC_MW_BUY_BOLTCUTTERS",
           "EOC_MW_SHOP"
         ],
         "names": [
-          "monomolecular blade \u2014 $300 / 6h",
-          "hardlight plate \u2014 $400 / 12h",
+          "monomolecular blade — 30000c / 6h",
+          "hardlight plate — 40000c / 12h",
+          "pickaxe — 2500c / 6h",
+          "pair of binoculars — 2000c / 6h",
+          "pair of bolt cutters — 3000c / 6h",
           "Back"
         ],
-        "keys": [
-          "a",
-          "b",
-          "c"
-        ],
+        "keys": ["a", "b", "p", "v", "x", "c"],
         "descriptions": [
           "Rank 1.  Dissolves on expiry.",
-          "Rank 2.  Dissolves on expiry.",
+          "Rank 2.  Cannot be removed until expiry!",
+          "Rank 1.  Dissolves on expiry.",
+          "Rank 1.  Dissolves on expiry.",
+          "Rank 1.  Dissolves on expiry.",
           "Back to catalog."
         ],
         "title": "Leases (time-limited, one of each)",
@@ -370,65 +238,32 @@
           {
             "effect": {
               "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "autoclave",
-                "price": "32000",
-                "rank": "2",
-                "count": "1",
-                "ret": "high"
-              }
+              "variables": {"item_id": "autoclave", "price": "32000", "rank": "2", "count": "1", "ret": "high"}
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 32000" ] }, { "math": [ "u_mw_rank >= 2" ] } ] },
+            "condition": {"and": [{"math": ["u_mw_cents >= 32000"]}, {"math": ["u_mw_rank >= 2"]}]},
             "id": "EOC_MW_BUY_autoclave"
           },
           {
             "effect": {
               "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "solar_panel_v2",
-                "price": "38000",
-                "rank": "2",
-                "count": "1",
-                "ret": "high"
-              }
+              "variables": {"item_id": "solar_panel_v2", "price": "38000", "rank": "2", "count": "1", "ret": "high"}
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 38000" ] }, { "math": [ "u_mw_rank >= 2" ] } ] },
+            "condition": {"and": [{"math": ["u_mw_cents >= 38000"]}, {"math": ["u_mw_rank >= 2"]}]},
             "id": "EOC_MW_BUY_solar_panel_v2"
           },
           {
             "effect": {
               "run_eocs": "EOC_MW_BUY",
-              "variables": {
-                "item_id": "purifier",
-                "price": "45000",
-                "rank": "2",
-                "count": "1",
-                "ret": "high"
-              }
+              "variables": {"item_id": "purifier", "price": "45000", "rank": "2", "count": "1", "ret": "high"}
             },
-            "condition": { "and": [ { "math": [ "u_mw_cents >= 45000" ] }, { "math": [ "u_mw_rank >= 2" ] } ] },
+            "condition": {"and": [{"math": ["u_mw_cents >= 45000"]}, {"math": ["u_mw_rank >= 2"]}]},
             "id": "EOC_MW_BUY_purifier"
           },
           "EOC_MW_SHOP"
         ],
-        "names": [
-          "autoclave \u2014 $320",
-          "solar panel v2 \u2014 $380",
-          "purifier \u2014 $450",
-          "Back"
-        ],
-        "keys": [
-          "a",
-          "b",
-          "c",
-          "d"
-        ],
-        "descriptions": [
-          "Rank 2 - endgame sink",
-          "Rank 2 - endgame sink",
-          "Rank 2 - endgame sink",
-          "Back to catalog."
-        ],
+        "names": ["autoclave — 32000c", "solar panel v2 — 38000c", "purifier — 45000c", "Back"],
+        "keys": ["a", "b", "c", "d"],
+        "descriptions": ["Rank 2 - endgame sink", "Rank 2 - endgame sink", "Rank 2 - endgame sink", "Back to catalog."],
         "title": "High-End",
         "allow_cancel": true
       }
@@ -438,146 +273,53 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY",
     "condition": {
-      "and": [
-        {
-          "expects_vars": [
-            "item_id",
-            "price",
-            "rank",
-            "count"
-          ]
-        },
-        {
-          "math": [
-            "u_mw_cents >= _price"
-          ]
-        },
-        {
-          "math": [
-            "u_mw_rank >= _rank"
-          ]
-        }
-      ]
+      "and": [{"expects_vars": ["item_id", "price", "rank", "count"]}, {"math": ["u_mw_cents >= _price"]}, {"math": ["u_mw_rank >= _rank"]}]
     },
     "effect": [
+      {"math": ["u_mw_cents = u_mw_cents - _price"]},
+      {"u_spawn_item": {"context_val": "item_id"}, "count": {"context_val": "count"}, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_message": "Purchased.", "type": "good"},
       {
-        "math": [
-          "u_mw_cents = u_mw_cents - _price"
-        ]
-      },
-      {
-        "u_spawn_item": {
-          "context_val": "item_id"
-        },
-        "count": {
-          "context_val": "count"
-        },
-        "flags": [
-          "TRADER_AVOID",
-          "NO_SALVAGE"
-        ]
-      },
-      {
-        "u_message": "Purchased.",
-        "type": "good"
-      },
-      {
-        "if": { "compare_string": [ "high", { "context_val": "ret" } ] },
-        "then": [ { "run_eocs": "EOC_MW_SHOP_HIGH" } ],
-        "else": [ { "run_eocs": "EOC_MW_SHOP" } ]
+        "if": {"compare_string": ["high", {"context_val": "ret"}]},
+        "then": [{"run_eocs": "EOC_MW_SHOP_HIGH"}],
+        "else": [{"run_eocs": "EOC_MW_SHOP"}]
       }
     ],
     "false_effect": [
+      {"u_message": "Insufficient balance or account tier.", "type": "bad"},
       {
-        "u_message": "Insufficient balance or account tier.",
-        "type": "bad"
-      },
-      {
-        "if": { "compare_string": [ "high", { "context_val": "ret" } ] },
-        "then": [ { "run_eocs": "EOC_MW_SHOP_HIGH" } ],
-        "else": [ { "run_eocs": "EOC_MW_SHOP" } ]
+        "if": {"compare_string": ["high", {"context_val": "ret"}]},
+        "then": [{"run_eocs": "EOC_MW_SHOP_HIGH"}],
+        "else": [{"run_eocs": "EOC_MW_SHOP"}]
       }
     ]
   },
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY_BLADE",
-    "condition": {
-      "and": [
-        {
-          "math": [
-            "u_mw_cents >= 30000"
-          ]
-        },
-        {
-          "math": [
-            "u_mw_rank >= 1"
-          ]
-        },
-        {
-          "not": {
-            "u_has_item": "mw_lease_blade"
-          }
-        }
-      ]
-    },
+    "condition": {"and": [{"math": ["u_mw_cents >= 30000"]}, {"math": ["u_mw_rank >= 1"]}, {"not": {"u_has_item": "mw_lease_blade"}}]},
     "effect": [
+      {"math": ["u_mw_cents = u_mw_cents - 30000"]},
       {
-        "math": [
-          "u_mw_cents = u_mw_cents - 30000"
-        ]
-      },
-      {
-        "u_cast_spell": {
-          "id": "mw_conjure_lease_blade"
-        },
-        "true_eocs": [
-          "EOC_MW_BUY_BLADE_OK"
-        ],
-        "false_eocs": [
-          "EOC_MW_BUY_BLADE_FAIL"
-        ]
+        "u_cast_spell": {"id": "mw_conjure_lease_blade"},
+        "true_eocs": ["EOC_MW_BUY_BLADE_OK"],
+        "false_eocs": ["EOC_MW_BUY_BLADE_FAIL"]
       }
     ],
-    "false_effect": [
-      {
-        "u_message": "Insufficient balance, tier, or an active lease.",
-        "type": "bad"
-      },
-      {
-        "run_eocs": "EOC_MW_SHOP"
-      }
-    ]
+    "false_effect": [{"u_message": "Insufficient balance, tier, or an active lease.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
   },
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY_BLADE_OK",
-    "effect": [
-      {
-        "u_message": "Lease active: monomolecular blade (6 hours).",
-        "type": "good"
-      },
-      {
-        "run_eocs": "EOC_MW_SHOP"
-      }
-    ]
+    "effect": [{"u_message": "Lease active: monomolecular blade (6 hours).", "type": "good"}, {"run_eocs": "EOC_MW_SHOP"}]
   },
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY_BLADE_FAIL",
     "effect": [
-      {
-        "math": [
-          "u_mw_cents = u_mw_cents + 30000"
-        ]
-      },
-      {
-        "u_message": "Blade materialization failed; refunded.",
-        "type": "bad"
-      },
-      {
-        "run_eocs": "EOC_MW_SHOP"
-      }
+      {"math": ["u_mw_cents = u_mw_cents + 30000"]},
+      {"u_message": "Blade materialization failed; refunded.", "type": "bad"},
+      {"run_eocs": "EOC_MW_SHOP"}
     ]
   },
   {
@@ -585,85 +327,436 @@
     "id": "EOC_MW_BUY_PLATE",
     "condition": {
       "and": [
-        {
-          "math": [
-            "u_mw_cents >= 40000"
-          ]
-        },
-        {
-          "math": [
-            "u_mw_rank >= 2"
-          ]
-        },
-        {
-          "not": {
-            "u_has_item": "mw_lease_plate"
-          }
-        },
-        {
-          "not": {
-            "u_is_wearing": "mw_lease_plate"
-          }
-        }
+        {"math": ["u_mw_cents >= 40000"]},
+        {"math": ["u_mw_rank >= 2"]},
+        {"not": {"u_has_item": "mw_lease_plate"}},
+        {"not": {"u_is_wearing": "mw_lease_plate"}}
       ]
     },
     "effect": [
+      {"math": ["u_mw_cents = u_mw_cents - 40000"]},
       {
-        "math": [
-          "u_mw_cents = u_mw_cents - 40000"
-        ]
-      },
-      {
-        "u_cast_spell": {
-          "id": "mw_conjure_lease_plate"
-        },
-        "true_eocs": [
-          "EOC_MW_BUY_PLATE_OK"
-        ],
-        "false_eocs": [
-          "EOC_MW_BUY_PLATE_FAIL"
-        ]
+        "u_cast_spell": {"id": "mw_conjure_lease_plate"},
+        "true_eocs": ["EOC_MW_BUY_PLATE_OK"],
+        "false_eocs": ["EOC_MW_BUY_PLATE_FAIL"]
       }
     ],
-    "false_effect": [
-      {
-        "u_message": "Insufficient balance, tier, or an active lease.",
-        "type": "bad"
-      },
-      {
-        "run_eocs": "EOC_MW_SHOP"
-      }
-    ]
+    "false_effect": [{"u_message": "Insufficient balance, tier, or an active lease.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
   },
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY_PLATE_OK",
-    "effect": [
-      {
-        "u_message": "Lease active: hardlight plate (12 hours).",
-        "type": "good"
-      },
-      {
-        "run_eocs": "EOC_MW_SHOP"
-      }
-    ]
+    "effect": [{"u_message": "Lease active: hardlight plate (12 hours).", "type": "good"}, {"run_eocs": "EOC_MW_SHOP"}]
   },
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY_PLATE_FAIL",
     "effect": [
+      {"math": ["u_mw_cents = u_mw_cents + 40000"]},
+      {"u_message": "Plate materialization failed; refunded.", "type": "bad"},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SHOP_FIELD",
+    "effect": [
       {
-        "math": [
-          "u_mw_cents = u_mw_cents + 40000"
-        ]
-      },
-      {
-        "u_message": "Plate materialization failed; refunded.",
-        "type": "bad"
-      },
-      {
-        "run_eocs": "EOC_MW_SHOP"
+        "run_eoc_selector": [
+          {
+            "id": "EOC_MW_BUY_crackers",
+            "condition": {"and": [{"math": ["u_mw_cents >= 400"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "crackers", "price": "400", "rank": "0", "count": "4", "ret": "shop"}}
+          },
+          {
+            "id": "EOC_MW_BUY_jerky",
+            "condition": {"and": [{"math": ["u_mw_cents >= 600"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "jerky", "price": "600", "rank": "0", "count": "4", "ret": "shop"}}
+          },
+          {
+            "id": "EOC_MW_BUY_stethoscope",
+            "condition": {"and": [{"math": ["u_mw_cents >= 4000"]}, {"math": ["u_mw_rank >= 1"]}]},
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {"item_id": "stethoscope", "price": "4000", "rank": "1", "count": "1", "ret": "shop"}
+            }
+          },
+          {
+            "id": "EOC_MW_BUY_backpack",
+            "condition": {"and": [{"math": ["u_mw_cents >= 7000"]}, {"math": ["u_mw_rank >= 1"]}]},
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {"item_id": "backpack", "price": "7000", "rank": "1", "count": "1", "ret": "shop"}
+            }
+          },
+          {
+            "id": "EOC_MW_BUY_binoculars",
+            "condition": {"and": [{"math": ["u_mw_cents >= 8000"]}, {"math": ["u_mw_rank >= 1"]}]},
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {"item_id": "binoculars", "price": "8000", "rank": "1", "count": "1", "ret": "shop"}
+            }
+          },
+          {
+            "id": "EOC_MW_BUY_sewing_kit",
+            "condition": {"and": [{"math": ["u_mw_cents >= 2000"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {"item_id": "sewing_kit", "price": "2000", "rank": "0", "count": "1", "ret": "shop"}
+            }
+          },
+          {
+            "id": "EOC_MW_BUY_thread",
+            "condition": {"and": [{"math": ["u_mw_cents >= 800"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "thread", "price": "800", "rank": "0", "count": "100", "ret": "shop"}}
+          },
+          {
+            "id": "EOC_MW_BUY_heavy_battery_cell",
+            "condition": {"and": [{"math": ["u_mw_cents >= 6000"]}, {"math": ["u_mw_rank >= 1"]}]},
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {"item_id": "heavy_battery_cell", "price": "6000", "rank": "1", "count": "1", "ret": "shop"}
+            }
+          },
+          "EOC_MW_SHOP"
+        ],
+        "names": [
+          "cracker x4 — 400c",
+          "meat jerky x4 — 600c",
+          "stethoscope x1 — 4000c",
+          "backpack x1 — 7000c",
+          "pair of binoculars x1 — 8000c",
+          "sewing kit x1 — 2000c",
+          "thread x100 — 800c",
+          "small tool battery x1 — 6000c",
+          "Back"
+        ],
+        "descriptions": ["Rank 0", "Rank 0", "Rank 1", "Rank 1", "Rank 1", "Rank 0", "Rank 0", "Rank 1", "Return."],
+        "keys": ["a", "b", "c", "d", "e", "f", "g", "h", "i"],
+        "title": "Field supplies",
+        "allow_cancel": true
       }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SHOP_BUILD",
+    "effect": [
+      {
+        "run_eoc_selector": [
+          {
+            "id": "EOC_MW_BUY_hammer",
+            "condition": {"and": [{"math": ["u_mw_cents >= 1800"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "hammer", "price": "1800", "rank": "0", "count": "1", "ret": "shop"}}
+          },
+          {
+            "id": "EOC_MW_BUY_screwdriver",
+            "condition": {"and": [{"math": ["u_mw_cents >= 1200"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {"item_id": "screwdriver", "price": "1200", "rank": "0", "count": "1", "ret": "shop"}
+            }
+          },
+          {
+            "id": "EOC_MW_BUY_saw",
+            "condition": {"and": [{"math": ["u_mw_cents >= 2400"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "saw", "price": "2400", "rank": "0", "count": "1", "ret": "shop"}}
+          },
+          {
+            "id": "EOC_MW_BUY_shovel",
+            "condition": {"and": [{"math": ["u_mw_cents >= 3500"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "shovel", "price": "3500", "rank": "0", "count": "1", "ret": "shop"}}
+          },
+          {
+            "id": "EOC_MW_BUY_pickaxe",
+            "condition": {"and": [{"math": ["u_mw_cents >= 8500"]}, {"math": ["u_mw_rank >= 1"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "pickaxe", "price": "8500", "rank": "1", "count": "1", "ret": "shop"}}
+          },
+          {
+            "id": "EOC_MW_BUY_ax",
+            "condition": {"and": [{"math": ["u_mw_cents >= 6500"]}, {"math": ["u_mw_rank >= 1"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "ax", "price": "6500", "rank": "1", "count": "1", "ret": "shop"}}
+          },
+          {
+            "id": "EOC_MW_BUY_nail",
+            "condition": {"and": [{"math": ["u_mw_cents >= 1500"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "nail", "price": "1500", "rank": "0", "count": "100", "ret": "shop"}}
+          },
+          {
+            "id": "EOC_MW_BUY_rope_30",
+            "condition": {"and": [{"math": ["u_mw_cents >= 3500"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "rope_30", "price": "3500", "rank": "0", "count": "1", "ret": "shop"}}
+          },
+          "EOC_MW_SHOP"
+        ],
+        "names": [
+          "hammer x1 — 1800c",
+          "screwdriver x1 — 1200c",
+          "wood saw x1 — 2400c",
+          "shovel x1 — 3500c",
+          "pickaxe x1 — 8500c",
+          "wood axe x1 — 6500c",
+          "nail x100 — 1500c",
+          "long rope x1 — 3500c",
+          "Back"
+        ],
+        "descriptions": ["Rank 0", "Rank 0", "Rank 0", "Rank 0", "Rank 1", "Rank 1", "Rank 0", "Rank 0", "Return."],
+        "keys": ["a", "b", "c", "d", "e", "f", "g", "h", "i"],
+        "title": "Construction",
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SHOP_GARAGE",
+    "effect": [
+      {
+        "run_eoc_selector": [
+          {
+            "id": "EOC_MW_BUY_wrench",
+            "condition": {"and": [{"math": ["u_mw_cents >= 2000"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "wrench", "price": "2000", "rank": "0", "count": "1", "ret": "shop"}}
+          },
+          {
+            "id": "EOC_MW_BUY_hacksaw",
+            "condition": {"and": [{"math": ["u_mw_cents >= 2400"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "hacksaw", "price": "2400", "rank": "0", "count": "1", "ret": "shop"}}
+          },
+          {
+            "id": "EOC_MW_BUY_pliers",
+            "condition": {"and": [{"math": ["u_mw_cents >= 1400"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "pliers", "price": "1400", "rank": "0", "count": "1", "ret": "shop"}}
+          },
+          {
+            "id": "EOC_MW_BUY_jack",
+            "condition": {"and": [{"math": ["u_mw_cents >= 9000"]}, {"math": ["u_mw_rank >= 1"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "jack", "price": "9000", "rank": "1", "count": "1", "ret": "shop"}}
+          },
+          {
+            "id": "EOC_MW_BUY_multitool",
+            "condition": {"and": [{"math": ["u_mw_cents >= 8500"]}, {"math": ["u_mw_rank >= 1"]}]},
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {"item_id": "multitool", "price": "8500", "rank": "1", "count": "1", "ret": "shop"}
+            }
+          },
+          {
+            "id": "EOC_MW_BUY_soldering_iron",
+            "condition": {"and": [{"math": ["u_mw_cents >= 5000"]}, {"math": ["u_mw_rank >= 1"]}]},
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {"item_id": "soldering_iron", "price": "5000", "rank": "1", "count": "1", "ret": "shop"}
+            }
+          },
+          {
+            "id": "EOC_MW_BUY_welder",
+            "condition": {"and": [{"math": ["u_mw_cents >= 18000"]}, {"math": ["u_mw_rank >= 1"]}]},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "welder", "price": "18000", "rank": "1", "count": "1", "ret": "shop"}}
+          },
+          {
+            "id": "EOC_MW_BUY_boltcutters",
+            "condition": {"and": [{"math": ["u_mw_cents >= 9000"]}, {"math": ["u_mw_rank >= 1"]}]},
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {"item_id": "boltcutters", "price": "9000", "rank": "1", "count": "1", "ret": "shop"}
+            }
+          },
+          "EOC_MW_SHOP"
+        ],
+        "names": [
+          "adjustable wrench x1 — 2000c",
+          "hacksaw x1 — 2400c",
+          "pliers x1 — 1400c",
+          "bottle jack x1 — 9000c",
+          "multitool x1 — 8500c",
+          "soldering iron x1 — 5000c",
+          "arc welder x1 — 18000c",
+          "pair of bolt cutters x1 — 9000c",
+          "Back"
+        ],
+        "descriptions": ["Rank 0", "Rank 0", "Rank 0", "Rank 1", "Rank 1", "Rank 1", "Rank 1", "Rank 1", "Return."],
+        "keys": ["a", "b", "c", "d", "e", "f", "g", "h", "i"],
+        "title": "Workshop and vehicles",
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_KIT_FOOD",
+    "effect": [
+      {"math": ["u_mw_cents -= 900"]},
+      {"u_spawn_item": "crackers", "count": 4, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_spawn_item": "jerky", "count": 4, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_message": "Kit purchased."},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ],
+    "condition": {"and": [{"math": ["u_mw_cents >= 900"]}, {"math": ["u_mw_rank >= 0"]}]},
+    "false_effect": [{"u_message": "Insufficient funds or tier."}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_KIT_AID",
+    "effect": [
+      {"math": ["u_mw_cents -= 1100"]},
+      {"u_spawn_item": "bandages", "count": 5, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_spawn_item": "disinfectant", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_message": "Kit purchased."},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ],
+    "condition": {"and": [{"math": ["u_mw_cents >= 1100"]}, {"math": ["u_mw_rank >= 0"]}]},
+    "false_effect": [{"u_message": "Insufficient funds or tier."}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_KIT_SEW",
+    "effect": [
+      {"math": ["u_mw_cents -= 2500"]},
+      {"u_spawn_item": "sewing_kit", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_spawn_item": "thread", "count": 100, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_message": "Kit purchased."},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ],
+    "condition": {"and": [{"math": ["u_mw_cents >= 2500"]}, {"math": ["u_mw_rank >= 0"]}]},
+    "false_effect": [{"u_message": "Insufficient funds or tier."}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_KIT_CELL",
+    "effect": [
+      {"math": ["u_mw_cents -= 11000"]},
+      {"u_spawn_item": "heavy_battery_cell", "count": 2, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_message": "Kit purchased."},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ],
+    "condition": {"and": [{"math": ["u_mw_cents >= 11000"]}, {"math": ["u_mw_rank >= 1"]}]},
+    "false_effect": [{"u_message": "Insufficient funds or tier."}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_KIT_BUILD",
+    "effect": [
+      {"math": ["u_mw_cents -= 5000"]},
+      {"u_spawn_item": "hammer", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_spawn_item": "saw", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_spawn_item": "nail", "count": 100, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_message": "Kit purchased."},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ],
+    "condition": {"and": [{"math": ["u_mw_cents >= 5000"]}, {"math": ["u_mw_rank >= 0"]}]},
+    "false_effect": [{"u_message": "Insufficient funds or tier."}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SHOP_KITS",
+    "effect": [
+      {
+        "run_eoc_selector": ["EOC_MW_KIT_FOOD", "EOC_MW_KIT_AID", "EOC_MW_KIT_SEW", "EOC_MW_KIT_CELL", "EOC_MW_KIT_BUILD", "EOC_MW_SHOP"],
+        "names": [
+          "Trail food — 900c (rank 0)",
+          "First aid — 1100c (rank 0)",
+          "Sewing — 2500c (rank 0)",
+          "Battery pair — 11000c (rank 1)",
+          "Carpentry — 5000c (rank 0)",
+          "Back"
+        ],
+        "descriptions": [
+          "cracker x4, meat jerky x4",
+          "bandage x5, antiseptic x1",
+          "sewing kit x1, thread x100",
+          "small tool battery x2",
+          "hammer x1, wood saw x1, nail x100",
+          "Return."
+        ],
+        "keys": ["a", "b", "c", "d", "e", "f"],
+        "title": "Supply kits",
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_PICKAXE",
+    "condition": {"and": [{"math": ["u_mw_cents >= 2500"]}, {"math": ["u_mw_rank >= 1"]}, {"not": {"u_has_item": "mw_lease_pickaxe"}}]},
+    "effect": [
+      {"math": ["u_mw_cents = u_mw_cents - 2500"]},
+      {
+        "u_cast_spell": {"id": "mw_conjure_lease_pickaxe"},
+        "true_eocs": ["EOC_MW_BUY_PICKAXE_OK"],
+        "false_eocs": ["EOC_MW_BUY_PICKAXE_FAIL"]
+      }
+    ],
+    "false_effect": [{"u_message": "Insufficient balance, tier, or an active lease.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_PICKAXE_OK",
+    "effect": [{"u_message": "Lease active: pickaxe (6 hours).", "type": "good"}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_PICKAXE_FAIL",
+    "effect": [
+      {"math": ["u_mw_cents = u_mw_cents + 2500"]},
+      {"u_message": "Rental materialization failed; refunded.", "type": "bad"},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_BINOCULARS",
+    "condition": {"and": [{"math": ["u_mw_cents >= 2000"]}, {"math": ["u_mw_rank >= 1"]}, {"not": {"u_has_item": "mw_lease_binoculars"}}]},
+    "effect": [
+      {"math": ["u_mw_cents = u_mw_cents - 2000"]},
+      {
+        "u_cast_spell": {"id": "mw_conjure_lease_binoculars"},
+        "true_eocs": ["EOC_MW_BUY_BINOCULARS_OK"],
+        "false_eocs": ["EOC_MW_BUY_BINOCULARS_FAIL"]
+      }
+    ],
+    "false_effect": [{"u_message": "Insufficient balance, tier, or an active lease.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_BINOCULARS_OK",
+    "effect": [{"u_message": "Lease active: pair of binoculars (6 hours).", "type": "good"}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_BINOCULARS_FAIL",
+    "effect": [
+      {"math": ["u_mw_cents = u_mw_cents + 2000"]},
+      {"u_message": "Rental materialization failed; refunded.", "type": "bad"},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_BOLTCUTTERS",
+    "condition": {"and": [{"math": ["u_mw_cents >= 3000"]}, {"math": ["u_mw_rank >= 1"]}, {"not": {"u_has_item": "mw_lease_boltcutters"}}]},
+    "effect": [
+      {"math": ["u_mw_cents = u_mw_cents - 3000"]},
+      {
+        "u_cast_spell": {"id": "mw_conjure_lease_boltcutters"},
+        "true_eocs": ["EOC_MW_BUY_BOLTCUTTERS_OK"],
+        "false_eocs": ["EOC_MW_BUY_BOLTCUTTERS_FAIL"]
+      }
+    ],
+    "false_effect": [{"u_message": "Insufficient balance, tier, or an active lease.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_BOLTCUTTERS_OK",
+    "effect": [{"u_message": "Lease active: pair of bolt cutters (6 hours).", "type": "good"}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_BOLTCUTTERS_FAIL",
+    "effect": [
+      {"math": ["u_mw_cents = u_mw_cents + 3000"]},
+      {"u_message": "Rental materialization failed; refunded.", "type": "bad"},
+      {"run_eocs": "EOC_MW_SHOP"}
     ]
   }
 ]

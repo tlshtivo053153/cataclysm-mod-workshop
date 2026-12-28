@@ -14,5 +14,29 @@
     "name": { "str": "hardlight plate (lease)", "str_pl": "hardlight plates (lease)" },
     "description": "A Meridian hardlight projection.  The lease expires in 12 hours; the plate will dissolve.",
     "extend": { "flags": [ "TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR", "NO_TAKEOFF" ] }
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_lease_pickaxe",
+    "copy-from": "pickaxe",
+    "name": {"str": "pickaxe (lease)", "str_pl": "pickaxes (lease)"},
+    "description": "Meridian rental.  Dissolves after six hours.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_lease_binoculars",
+    "copy-from": "binoculars",
+    "name": {"str": "pair of binoculars (lease)", "str_pl": "pairs of binoculars (lease)"},
+    "description": "Meridian rental.  Dissolves after six hours.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_lease_boltcutters",
+    "copy-from": "boltcutters",
+    "name": {"str": "pair of bolt cutters (lease)", "str_pl": "pairs of bolt cutters (lease)"},
+    "description": "Meridian rental.  Dissolves after six hours.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   }
 ]

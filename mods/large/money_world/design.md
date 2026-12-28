@@ -35,21 +35,21 @@
 | EOC | `EOC_MW_REFRESH_RANK` | ランク更新 |
 | EOC | `EOC_MW_OPEN_MOBILE` / `EOC_MW_OPEN_BRANCH` | 入口（携帯/支店） |
 | EOC | `EOC_MW_MENU` / `EOC_MW_SHOP` / 系 | メニュー・ショップ・カテゴリ |
-| EOC | `EOC_MW_SELL_MATS` / `EOC_MW_SELL_AMMO` / `EOC_MW_SELL_DO_WEIGHT` / `EOC_MW_SELL_DO` | 換金4系統のうちMATS/AMMO＋単価DO（MATSは素材47品をrate flag 3種で分割選択・所持＋地面の2ブロック計6エントリ。単価DOは重量式 `_value = max(1, floor(n_weight()/1000 × K))`、KはEXOTIC 4.0 / ALLOY 0.12 / 既定BULK 0.04。旧 `EOC_MW_SELL_DO` はAMMO専用として `_value=_count*2` 固定で存続。地面Phaseは `u_map_run_item_eocs` で同一DO流用） |
+| EOC | `EOC_MW_SELL_MATS` / `EOC_MW_SELL_AMMO` / `EOC_MW_SELL_DO_WEIGHT` / `EOC_MW_SELL_DO` | 換金4系統のうちMATS/AMMO＋単価DO（MATSは素材80品をrate flag 3種で分割選択・所持＋地面の2ブロック計6エントリ。単価DOは重量式 `_value = max(1, floor(n_weight()/1000 × K))`、KはEXOTIC 4.0 / ALLOY 0.12 / 既定BULK 0.04。旧 `EOC_MW_SELL_DO` はAMMO専用として `_value=_count*2` 固定で存続。地面Phaseは `u_map_run_item_eocs` で同一DO流用） |
 | EOC | `EOC_MW_SELL_CHEAP` / `EOC_MW_SELL_DO_CHEAP` | 砂・紙の換金wrapper＋DO（50 charges = 1c、不足時は保持） |
 | EOC | `EOC_MW_SELL_VALUABLES` | 貴重品の親セレクタ（Platinum / Diamond / Gems / Gold / Back、単一effectのみ） |
 | EOC | `EOC_MW_SELL_PLATINUM` / `EOC_MW_SELL_DO_PLATINUM` | プラチナ換金wrapper＋DO（1000c/charge） |
 | EOC | `EOC_MW_SELL_GOLD` / `EOC_MW_SELL_DO_GOLD` | 金換金wrapper＋DO（100c/charge。`gold_small` のみ） |
-| item | `sell_tiers.json` 47件 | 重量単価用 `copy-from` 上書き（`MW_SELL_BULK` 32＋`MW_SELL_ALLOY` 6＋`MW_SELL_EXOTIC` 9のflag付与のみ・全品明示。`extend.flags` 追記のみで上書き禁止） |
+| item | `sell_tiers.json` 80件 | 重量単価用 `copy-from` 上書き（`MW_SELL_BULK` 54＋`MW_SELL_ALLOY` 17＋`MW_SELL_EXOTIC` 9のflag付与のみ・全品明示。`extend.flags` 追記のみで上書き禁止） |
 | json_flag | `MW_SELL_BULK` / `MW_SELL_ALLOY` / `MW_SELL_EXOTIC` | 重量単価の係数目印（BULK 0.04 / ALLOY 0.12 / EXOTIC 4.0 c/g。DO内で `npc_has_flag` 分岐） |
 | EOC | `EOC_MW_SELL_GEM_DIAMOND` / `EOC_MW_SELL_DO_GEM_DIAMOND` | ダイヤ換金wrapper＋DO（5000c/個） |
 | EOC | `EOC_MW_SELL_GEMS_OTHER` / `EOC_MW_SELL_DO_GEMS_OTHER` | その他宝石9種の換金wrapper＋DO（1500c/個一律） |
-| EOC | `EOC_MW_SHOP_CONS` / `_TOOLS` / `_ARMOR` / `_LEASE` / `EOC_MW_SHOP_HIGH` | カテゴリ5種（既存4＋Rank2高額品1）（`autoclave`/`solar_panel_v2`/`purifier`＋Backの4枠。CONS方式のinline 3品で `ret:high` 付与） |
-| EOC | `EOC_MW_BUY_<item>` ×17（inline） | 商品別購入ラッパー（selector内、ID必須。HIGH品3は `ret:high` で購入元タブへ帰還） |
+| EOC | `EOC_MW_SHOP_CONS` / `_TOOLS` / `_ARMOR` / `_LEASE` / `EOC_MW_SHOP_HIGH` | カテゴリ9種（`autoclave`/`solar_panel_v2`/`purifier`＋Backの4枠。CONS方式のinline 3品で `ret:high` 付与） |
+| EOC | `EOC_MW_BUY_<item>` ×41（inline） | 商品別購入ラッパー（selector内、ID必須。HIGH品3は `ret:high` で購入元タブへ帰還） |
 | EOC | `EOC_MW_BUY_BLADE_OK` / `_FAIL` / `EOC_MW_BUY_PLATE_OK` / `_FAIL` | リース成否分岐 |
 | EOC | `EOC_MW_CLOSE` | メニュー終了 |
 | EOC | `EOC_MW_BUY` | 通常購入（汎用＋variables） |
-| EOC | `EOC_MW_BUY_BLADE` / `EOC_MW_BUY_PLATE` | リース購入2種 |
+| EOC | `EOC_MW_BUY_BLADE` / `EOC_MW_BUY_PLATE` | リース購入5種 |
 | EOC | `EOC_MW_SERVICE` / `EOC_MW_CLINIC` / `EOC_MW_SURVEY` | サービス系 |
 | u_val | `u_mw_cents` / `u_mw_total_sold` / `u_mw_rank` / `u_mw_branch` | 口座・進行変数 |
 
@@ -81,7 +81,7 @@
 ### 素材のまとめ売り
 
 - バニラの `items/generic.json` の `e_scrap`（14g）と `items/resources/metal.json` の `scrap_aluminum`（50g）はどちらもアルミ製で、既存のALLOY単価を適用する。
-- `EOC_MW_SELL_MATS` で選択前後の累計換金額の差を表示する。入金・端数処理・ランク更新は既存の品目別処理に任せる。
+- `EOC_MW_SELL_MATS` で選択前後の累計換金額の差を表示する。単価は品目別に計算し、入金は `EOC_MW_SETTLE`、合計表示と昇格は `EOC_MW_RECEIPT` に集約する。
 
 ### 参照ファイル（実在確認済み）
 
@@ -95,7 +95,7 @@
 - [x] `external/cdda/data/json/recipes/recipe_others.json` — `activity_level` 記法確認
 - [x] `external/cdda/doc/JSON/EFFECT_ON_CONDITION.md` — `u_spawn_item` flags / `u_cast_spell` true/false / `run_eoc_selector` variables / `recurrence` 秒 / `reveal_map` location変数 / `u_query` 条件 / `npc_die` アイテム削除を確認
 - [x] `external/cdda/doc/JSON/NPCs.md` — `u_spawn_item` の `flags` 配列、`u_remove_item_with` の全削除を確認
-- 換金ホワイトリストから `pipe` を除外（バニラ `pipe` 製作→分解で `scrap`×12の自己増殖ループになるため。現行は素材47＋Ammo 6体制。削除7品: `plastic_sheet`・`wire`・`lump_cast_iron`・`denim_patch`＋`sheet_denim_patchwork`・`scrap_cotton`・`scrap_leather`。`bottle_glass` は容器の中身消滅・重量水増しリスクのため対象外（空判定EOCなし））
+- 換金ホワイトリストから `pipe` を除外（バニラ `pipe` 製作→分解で `scrap`×12の自己増殖ループになるため。現行は素材80＋Ammo 6体制。削除7品: `plastic_sheet`・`wire`・`lump_cast_iron`・`denim_patch`＋`sheet_denim_patchwork`・`scrap_cotton`・`scrap_leather`。`bottle_glass` は容器の中身消滅・重量水増しリスクのため対象外（空判定EOCなし））
 - AMMO以外の売却処理（MATS・CHEAP・貴重品4種）の `excluded_flags` は意図的に `[MISSION_ITEM, NO_UNWIELD]` のみ（`TRADER_AVOID` 追加禁止＝`splinter` が売れなくなる。AMMOは `TRADER_AVOID` 維持。購入品は `EOC_MW_BUY` の `TRADER_AVOID` 刻印＋AMMO側除外で再売不可。AMMO以外のリストはショップ品とID重なりなし）
 - 新規5DOは複製（高額4DOは単価式のみ相違、CHEAPは `floor(_count/50)` のゼロガード分岐付きで別形のため共通化不可。高額4DOも `variables` 伝播がtalker境界で未検証のため暫定複製。携帯半額の `max(1,...)` は0c消去の防止ガードとして維持）
 - 呪文 `flags: [NO_LEGS, NO_HANDS, SILENT]` の `SILENT` は詠唱メッセージ抑制（自販機演出）のため意図的に追加
@@ -144,7 +144,7 @@
    - 大型3施設: 未生成の街で地形の向きと境界を確認。各階の階段を往復し、ATM、施錠区画、戦利品、案内板を確認する。
    - 追加6施設: 各方角で道路からATMに到達し、再発行と支店料率を確認。ドライブスルーの折り返し、各施錠区画と戦利品の配置も確認。
    - 物流倉庫: 未生成の市街地で道路と入口の向きを確認。車両を左右のATMに横付けし、地面に降ろした素材の満額入金と事務室・保管棚への徒歩動線を確認する。
-   - 支店: デバッグreveal/テレポートでATM存在確認。死亡で残高消失、通常商品17品とリース2品の再売却不可、uncraft→換金の利益なしを確認。特に `9mm` と `223` は拾った弾を売却でき、購入分は `TRADER_AVOID` で除外されることを比較する
+   - 支店: デバッグreveal/テレポートでATM存在確認。死亡で残高消失、通常商品41品とリース5品の再売却不可、uncraft→換金の利益なしを確認。特に `9mm` と `223` は拾った弾を売却でき、購入分は `TRADER_AVOID` で除外されることを比較する
 
 ### 完了条件
 
@@ -152,3 +152,15 @@
 - [x] Level2: 起動OK（エラーなし）
 - [x] Level3: 意図通り動作（従来の検証記録。Level定義の正本は `rules/verification.md`）
 - [ ] Level3再確認: 重量制素材・地面売却の両経路、金・プラチナの単価、ランク制限、購入弾薬の再売却防止を上記手順で確認する。
+
+
+### 2026-12-29 追加分の判断と試験記録
+
+- CDDA 46730b6。追加33品は `sell_tiers.json` の `engine_block_massive` 以降。バニラITEMの継承元、重量、ポケットと容器、直接のrecipe・uncraftを照合した。23kgの小型エンジンブロックは920c。装飾品は重量と希少性が対応しないため既存の宝石定額制に限定した。
+- `EOC_MW_ALL_*` は `u_mw_preview` を立てて `EOC_MW_SCAN_*` を実行し、買取額・手数料・消失数を集計する。確認後のみ同じ検索を再実行する。個別選択の結果を保持して再利用する機能とカーゴ限定条件は付属の `EFFECT_ON_CONDITION.md` の検索仕様では確認できず、荷降ろしを継続する。
+- `EOC_MW_SHOP_FIELD/BUILD/GARAGE/KITS` と `EOC_MW_KIT_*` を追加。万能工具250gは8500c、バックパック633gは7000c、工具用電池350gは6000c。性能はバニラ準拠。独自強化品や防護装備の追加は既存品と競合するため保留。水は容器、運搬バッグのリースは消失時の中身、暗視装置は電源の扱いが未確認。食料と偵察用双眼鏡を採用した。
+- `mw_lease_*` と `mw_conjure_lease_*` に pickaxe、binoculars、boltcutters を追加。料金は永久品の約4分の1から3分の1。刀・プレートは性能と料金を維持。同種の所持を調べるが地面放置時の重複は未保証。消失との同期を確認できないため独立タイマー、警告、延長は見送った。
+- `EOC_MW_LIMBS/VITAL/WIDE` を追加。診療は負傷時のみ、調査は既知地形でも課金。施設検索と専用診療は探索失敗時の扱いとATMの共通性を考慮して保留。新たな上位特典がないため従来の閾値を維持。日本語化は付属の `TRANSLATING_MOD.md` に従い英語JSONからPOを作り、`lang/mo/ja/LC_MESSAGES/money_world.mo` にコンパイルできる。翻訳ファイルは未作成。
+- Level1・2合格。自動テストは `scripts/tests/test_money_world.py`。個別と一括の検索条件・単価処理参照、査定中の入金禁止、商品価格と購入条件を比較する。
+- 30日分の試算では毎日電子スクラップ、アルミくず、回路基板、小型と中型のエンジンブロックを各1個売ると、支店は計125100c（2日目と12日目に昇格）、携帯は62550c（3日目と24日目）。車両解体が進行を左右する。購入・再加工を含む実プレイとは区別する。
+- **追加分のLevel3は未実施**。PLAN 0の4項目に加え、同一セーブで一括取消・確定・個別を比較する。砂と紙は49/50/99/100/101、累計は4999/5000/49999/50000c、購入は必要額の1c下と同額で試す。満載時の足元、分解・弾抜き・包装回収、無傷診療、既知地形、リース放置・再ロード、30日間の反復収益を記録する。

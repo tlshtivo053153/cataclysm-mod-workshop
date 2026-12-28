@@ -2,15 +2,24 @@
   {
     "type": "talk_topic",
     "id": "TALK_MW_MENU",
-    "dynamic_line": "Meridian terminal.  Balance <u_val:mw_cents>c Tier <u_val:mw_rank>.",
+    "dynamic_line": {
+      "math": ["u_mw_rank == 2"],
+      "yes": "Meridian | Balance <u_val:mw_cents>c | Lifetime sales <u_val:mw_total_sold>c | Rate <u_val:mw_rate>% | Tier <u_val:mw_rank>.  Maximum tier reached.",
+      "no": "Meridian | Balance <u_val:mw_cents>c | Lifetime sales <u_val:mw_total_sold>c | Rate <u_val:mw_rate>% | Tier <u_val:mw_rank>.  Next tier in <u_val:mw_next>c."
+    },
     "responses": [
-      { "text": "Sell materials", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_MW_SELL_MATS" } },
-      { "text": "Sell ammo", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_MW_SELL_AMMO" } },
-      { "text": "Sell bulk", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_MW_SELL_CHEAP" } },
-      { "text": "Sell valuables", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_MW_SELL_VALUABLES" } },
-      { "text": "Buy", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_MW_SHOP" } },
-      { "text": "Services", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_MW_SERVICE" } },
-      { "text": "Close", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_MW_CLOSE" } }
+      {"text": "Sell materials", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_SELL_MATS"}},
+      {"text": "Sell ammo", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_SELL_AMMO"}},
+      {
+        "text": "Sell sand/paper (50 charges per cent at branch, 100 mobile, remainder lost)",
+        "topic": "TALK_DONE",
+        "effect": {"run_eocs": "EOC_MW_SELL_CHEAP"}
+      },
+      {"text": "Sell valuables", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_SELL_VALUABLES"}},
+      {"text": "Appraise / sell all by category", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_ALL"}},
+      {"text": "Buy", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_SHOP"}},
+      {"text": "Services", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_SERVICE"}},
+      {"text": "Close", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_CLOSE"}}
     ]
   }
 ]

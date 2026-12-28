@@ -4,10 +4,24 @@
     "id": "EOC_MW_SERVICE",
     "effect": [
       {
-        "run_eoc_selector": [ "EOC_MW_CLINIC", "EOC_MW_SURVEY", "EOC_MW_MENU" ],
-        "names": [ "Clinic — $50", "Map survey — $100", "Back" ],
-        "keys": [ "c", "m", "b" ],
-        "descriptions": [ "Restore all body parts to full HP.", "Rank 1.  Reveal surrounding overmap.", "Back to main menu." ],
+        "run_eoc_selector": ["EOC_MW_CLINIC", "EOC_MW_SURVEY", "EOC_MW_LIMBS", "EOC_MW_VITAL", "EOC_MW_WIDE", "EOC_MW_MENU"],
+        "names": [
+          "Clinic — 5000c",
+          "Map survey — 10000c",
+          "Limb care — 2000c",
+          "Head and torso care — 3500c",
+          "Regional survey — 25000c",
+          "Back"
+        ],
+        "keys": ["c", "m", "l", "v", "w", "b"],
+        "descriptions": [
+          "Restore all body parts to full HP.",
+          "Rank 1.  Radius 15.  Charged even on known terrain.",
+          "Restore HP in the selected region.",
+          "Restore HP in the selected region.",
+          "Tier 2.  Radius 35.  Charged even on known terrain.",
+          "Back to main menu."
+        ],
         "title": "Meridian services",
         "allow_cancel": true
       }
@@ -16,37 +30,103 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_CLINIC",
-    "condition": { "math": [ "u_mw_cents >= 5000" ] },
+    "condition": {
+      "and": [
+        {"math": ["u_mw_cents >= 5000"]},
+        {
+          "or": [
+            {"math": ["u_hp( 'head' ) < u_hp_max( 'head' )"]},
+            {"math": ["u_hp( 'torso' ) < u_hp_max( 'torso' )"]},
+            {"math": ["u_hp( 'arm_l' ) < u_hp_max( 'arm_l' )"]},
+            {"math": ["u_hp( 'arm_r' ) < u_hp_max( 'arm_r' )"]},
+            {"math": ["u_hp( 'leg_l' ) < u_hp_max( 'leg_l' )"]},
+            {"math": ["u_hp( 'leg_r' ) < u_hp_max( 'leg_r' )"]}
+          ]
+        }
+      ]
+    },
     "effect": [
-      { "math": [ "u_mw_cents = u_mw_cents - 5000" ] },
-      { "math": [ "u_hp( 'head' ) = u_hp_max( 'head' )" ] },
-      { "math": [ "u_hp( 'torso' ) = u_hp_max( 'torso' )" ] },
-      { "math": [ "u_hp( 'arm_l' ) = u_hp_max( 'arm_l' )" ] },
-      { "math": [ "u_hp( 'arm_r' ) = u_hp_max( 'arm_r' )" ] },
-      { "math": [ "u_hp( 'leg_l' ) = u_hp_max( 'leg_l' )" ] },
-      { "math": [ "u_hp( 'leg_r' ) = u_hp_max( 'leg_r' )" ] },
-      { "u_message": "Meridian clinic complete.  You feel billable.", "type": "good" },
-      { "run_eocs": "EOC_MW_MENU" }
+      {"math": ["u_mw_cents = u_mw_cents - 5000"]},
+      {"math": ["u_hp( 'head' ) = u_hp_max( 'head' )"]},
+      {"math": ["u_hp( 'torso' ) = u_hp_max( 'torso' )"]},
+      {"math": ["u_hp( 'arm_l' ) = u_hp_max( 'arm_l' )"]},
+      {"math": ["u_hp( 'arm_r' ) = u_hp_max( 'arm_r' )"]},
+      {"math": ["u_hp( 'leg_l' ) = u_hp_max( 'leg_l' )"]},
+      {"math": ["u_hp( 'leg_r' ) = u_hp_max( 'leg_r' )"]},
+      {"u_message": "Meridian clinic complete.  You feel billable.", "type": "good"},
+      {"run_eocs": "EOC_MW_MENU"}
     ],
-    "false_effect": [
-      { "u_message": "Insufficient balance for clinic.", "type": "bad" },
-      { "run_eocs": "EOC_MW_MENU" }
-    ]
+    "false_effect": [{"u_message": "No injuries in this region or insufficient balance.", "type": "bad"}, {"run_eocs": "EOC_MW_MENU"}]
   },
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_SURVEY",
-    "condition": { "and": [ { "math": [ "u_mw_cents >= 10000" ] }, { "math": [ "u_mw_rank >= 1" ] } ] },
+    "condition": {"and": [{"math": ["u_mw_cents >= 10000"]}, {"math": ["u_mw_rank >= 1"]}]},
     "effect": [
-      { "math": [ "u_mw_cents = u_mw_cents - 10000" ] },
-      { "u_location_variable": { "context_val": "mw_loc" } },
-      { "reveal_map": { "context_val": "mw_loc" }, "radius": 15 },
-      { "u_message": "Survey complete.  Meridian knows where you are.  It always did.", "type": "good" },
-      { "run_eocs": "EOC_MW_MENU" }
+      {"math": ["u_mw_cents = u_mw_cents - 10000"]},
+      {"u_location_variable": {"context_val": "mw_loc"}},
+      {"reveal_map": {"context_val": "mw_loc"}, "radius": 15},
+      {"u_message": "Survey complete.  Meridian knows where you are.  It always did.", "type": "good"},
+      {"run_eocs": "EOC_MW_MENU"}
     ],
-    "false_effect": [
-      { "u_message": "Insufficient balance or account tier for survey.", "type": "bad" },
-      { "run_eocs": "EOC_MW_MENU" }
-    ]
+    "false_effect": [{"u_message": "Insufficient balance or account tier for survey.", "type": "bad"}, {"run_eocs": "EOC_MW_MENU"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_LIMBS",
+    "condition": {
+      "and": [
+        {"math": ["u_mw_cents >= 2000"]},
+        {
+          "or": [
+            {"math": ["u_hp( 'arm_l' ) < u_hp_max( 'arm_l' )"]},
+            {"math": ["u_hp( 'arm_r' ) < u_hp_max( 'arm_r' )"]},
+            {"math": ["u_hp( 'leg_l' ) < u_hp_max( 'leg_l' )"]},
+            {"math": ["u_hp( 'leg_r' ) < u_hp_max( 'leg_r' )"]}
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {"math": ["u_mw_cents -= 2000"]},
+      {"math": ["u_hp( 'arm_l' ) = u_hp_max( 'arm_l' )"]},
+      {"math": ["u_hp( 'arm_r' ) = u_hp_max( 'arm_r' )"]},
+      {"math": ["u_hp( 'leg_l' ) = u_hp_max( 'leg_l' )"]},
+      {"math": ["u_hp( 'leg_r' ) = u_hp_max( 'leg_r' )"]},
+      {"u_message": "Meridian clinic complete.  You feel billable.", "type": "good"},
+      {"run_eocs": "EOC_MW_MENU"}
+    ],
+    "false_effect": [{"u_message": "No injuries in this region or insufficient balance.", "type": "bad"}, {"run_eocs": "EOC_MW_MENU"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_VITAL",
+    "condition": {
+      "and": [
+        {"math": ["u_mw_cents >= 3500"]},
+        {"or": [{"math": ["u_hp( 'head' ) < u_hp_max( 'head' )"]}, {"math": ["u_hp( 'torso' ) < u_hp_max( 'torso' )"]}]}
+      ]
+    },
+    "effect": [
+      {"math": ["u_mw_cents -= 3500"]},
+      {"math": ["u_hp( 'head' ) = u_hp_max( 'head' )"]},
+      {"math": ["u_hp( 'torso' ) = u_hp_max( 'torso' )"]},
+      {"u_message": "Meridian clinic complete.  You feel billable.", "type": "good"},
+      {"run_eocs": "EOC_MW_MENU"}
+    ],
+    "false_effect": [{"u_message": "No injuries in this region or insufficient balance.", "type": "bad"}, {"run_eocs": "EOC_MW_MENU"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_WIDE",
+    "condition": {"and": [{"math": ["u_mw_cents >= 25000"]}, {"math": ["u_mw_rank >= 2"]}]},
+    "effect": [
+      {"math": ["u_mw_cents -= 25000"]},
+      {"u_location_variable": {"context_val": "mw_loc"}},
+      {"reveal_map": {"context_val": "mw_loc"}, "radius": 35},
+      {"u_message": "Survey complete.  Meridian knows where you are.  It always did.", "type": "good"},
+      {"run_eocs": "EOC_MW_MENU"}
+    ],
+    "false_effect": [{"u_message": "Insufficient balance or account tier for survey.", "type": "bad"}, {"run_eocs": "EOC_MW_MENU"}]
   }
 ]

@@ -612,5 +612,194 @@
         "MW_SELL_EXOTIC"
       ]
     }
+  },
+  {
+    "type": "ITEM",
+    "id": "engine_block_massive",
+    "name": {"str": "massive engine block"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "engine_block_massive"
+  },
+  {
+    "type": "ITEM",
+    "id": "engine_block_large",
+    "name": {"str": "large engine block"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "engine_block_large"
+  },
+  {
+    "type": "ITEM",
+    "id": "engine_block_medium",
+    "name": {"str": "medium engine block"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "engine_block_medium"
+  },
+  {
+    "type": "ITEM",
+    "id": "engine_block_small",
+    "name": {"str": "small engine block"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "engine_block_small"
+  },
+  {
+    "type": "ITEM",
+    "id": "engine_block_tiny",
+    "name": {"str": "tiny engine block"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "engine_block_tiny"
+  },
+  {
+    "type": "ITEM",
+    "id": "motorcycle_headlight",
+    "name": {"str": "motorcycle headlight"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "motorcycle_headlight"
+  },
+  {
+    "type": "ITEM",
+    "id": "v_motorcycle_kickstand_item",
+    "name": {"str": "motorcycle kickstand"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "v_motorcycle_kickstand_item"
+  },
+  {"type": "ITEM", "id": "drivebelt", "name": {"str": "drive belt"}, "extend": {"flags": ["MW_SELL_BULK"]}, "copy-from": "drivebelt"},
+  {
+    "type": "ITEM",
+    "id": "filter_air",
+    "name": {"str": "air filter"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "filter_air"
+  },
+  {
+    "type": "ITEM",
+    "id": "filter_liquid",
+    "name": {"str": "automotive filter"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "filter_liquid"
+  },
+  {"type": "ITEM", "id": "glowplug", "name": {"str": "glow plug"}, "extend": {"flags": ["MW_SELL_BULK"]}, "copy-from": "glowplug"},
+  {
+    "type": "ITEM",
+    "id": "compressor",
+    "name": {"str": "compressor"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "compressor"
+  },
+  {
+    "type": "ITEM",
+    "id": "nitrogen_membrane_filter",
+    "name": {"str": "nitrogen membrane filter"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "nitrogen_membrane_filter"
+  },
+  {"type": "ITEM", "id": "hd_pipe", "name": {"str": "heavy duty pipe"}, "extend": {"flags": ["MW_SELL_BULK"]}, "copy-from": "hd_pipe"},
+  {
+    "type": "ITEM",
+    "id": "hd_pipe_fittings",
+    "name": {"str": "set of heavy duty pipe fittings", "str_pl": "sets of heavy duty pipe fittings"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "hd_pipe_fittings"
+  },
+  {
+    "type": "ITEM",
+    "id": "hd_valve",
+    "name": {"str": "heavy duty valve"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "hd_valve"
+  },
+  {
+    "type": "ITEM",
+    "id": "pressure_gauge",
+    "name": {"str": "pressure gauge"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "pressure_gauge"
+  },
+  {"type": "ITEM", "id": "pyrometer", "name": {"str": "pyrometer"}, "extend": {"flags": ["MW_SELL_BULK"]}, "copy-from": "pyrometer"},
+  {
+    "type": "ITEM",
+    "id": "hd_compressor",
+    "name": {"str": "industrial compressor"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "hd_compressor"
+  },
+  {
+    "type": "ITEM",
+    "id": "scrap_cast_iron",
+    "name": {"str_sp": "scrap cast iron"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "scrap_cast_iron"
+  },
+  {
+    "type": "ITEM",
+    "id": "lens",
+    "name": {"str": "high-quality lens", "str_pl": "high-quality lenses"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "lens"
+  },
+  {
+    "type": "ITEM",
+    "id": "lens_small",
+    "name": {"str": "small high-quality lens", "str_pl": "small high-quality lenses"},
+    "extend": {"flags": ["MW_SELL_BULK"]},
+    "copy-from": "lens_small"
+  },
+  {"type": "ITEM", "id": "circuit", "name": {"str": "circuit board"}, "extend": {"flags": ["MW_SELL_ALLOY"]}, "copy-from": "circuit"},
+  {"type": "ITEM", "id": "magnetron", "name": {"str": "magnetron"}, "extend": {"flags": ["MW_SELL_ALLOY"]}, "copy-from": "magnetron"},
+  {
+    "type": "ITEM",
+    "id": "scrap_tin",
+    "name": {"str_sp": "scrap tin"},
+    "extend": {"flags": ["MW_SELL_ALLOY"]},
+    "copy-from": "scrap_tin"
+  },
+  {"type": "ITEM", "id": "cable_xlr", "name": {"str": "XLR cable"}, "extend": {"flags": ["MW_SELL_ALLOY"]}, "copy-from": "cable_xlr"},
+  {
+    "type": "ITEM",
+    "id": "cable_speaker",
+    "name": {"str": "speaker cable"},
+    "extend": {"flags": ["MW_SELL_ALLOY"]},
+    "copy-from": "cable_speaker"
+  },
+  {
+    "type": "ITEM",
+    "id": "cable_instrument",
+    "name": {"str": "instrument cable"},
+    "extend": {"flags": ["MW_SELL_ALLOY"]},
+    "copy-from": "cable_instrument"
+  },
+  {
+    "type": "ITEM",
+    "id": "exodii_computer",
+    "name": {"str": "unfamiliar electronic thingy", "str_pl": "unfamiliar electronic thingies"},
+    "extend": {"flags": ["MW_SELL_ALLOY"]},
+    "copy-from": "exodii_computer"
+  },
+  {
+    "type": "ITEM",
+    "id": "exodii_micro_computer",
+    "name": {"str": "small unfamiliar electronic thingy", "str_pl": "small unfamiliar electronic thingies"},
+    "extend": {"flags": ["MW_SELL_ALLOY"]},
+    "copy-from": "exodii_micro_computer"
+  },
+  {
+    "type": "ITEM",
+    "id": "exodii_sensor",
+    "name": {"str": "cybernetic sensor"},
+    "extend": {"flags": ["MW_SELL_ALLOY"]},
+    "copy-from": "exodii_sensor"
+  },
+  {
+    "type": "ITEM",
+    "id": "yrax_electronics",
+    "name": {"str_sp": "woven metallics"},
+    "extend": {"flags": ["MW_SELL_ALLOY"]},
+    "copy-from": "yrax_electronics"
+  },
+  {
+    "type": "ITEM",
+    "id": "yrax_sensor",
+    "name": {"str_sp": "sensor assembly"},
+    "extend": {"flags": ["MW_SELL_ALLOY"]},
+    "copy-from": "yrax_sensor"
   }
 ]
