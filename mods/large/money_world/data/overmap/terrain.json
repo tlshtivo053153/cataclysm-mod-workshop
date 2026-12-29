@@ -143,5 +143,6 @@
     "sym": "M",
     "color": "yellow",
     "vision_levels": "large_city_building"
-  }
+  },
+  {"type": "overmap_terrain", "id": ["mw_reserve", "mw_reserve_b1", "mw_reserve_b2", "mw_reserve_b3"], "copy-from": "generic_city_building_no_sidewalk", "name": "Meridian Reserve Vault", "sym": "V", "color": "yellow"}
 ]

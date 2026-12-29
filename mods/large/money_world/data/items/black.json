@@ -116,5 +116,6 @@
     "copy-from": "1st_aid_box",
     "name": {"str_sp": "Meridian Lifeline"},
     "description": "A field medical case supplied with dressings, disinfectant and antibiotics."
-  }
+  },
+  {"id": "mw_reserve_pack", "type": "ITEM", "subtypes": ["ARMOR"], "copy-from": "mw_titan", "weight": "950 g", "name": {"str_sp": "Meridian Reserve courier pack"}, "description": "A reinforced 100 L courier pack with a lightweight frame, issued only to Reserve Vault staff."}
 ]

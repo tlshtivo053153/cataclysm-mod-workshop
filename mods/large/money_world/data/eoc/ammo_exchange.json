@@ -1,0 +1,286 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_AMMO_EXCHANGE",
+    "effect": [
+      {
+        "run_eoc_selector": [
+          "EOC_MW_EXCHANGE_9MM",
+          "EOC_MW_EXCHANGE_223",
+          "EOC_MW_EXCHANGE_556",
+          "EOC_MW_EXCHANGE_SHOT_00",
+          "EOC_MW_EXCHANGE_SHOT_SLUG",
+          "EOC_MW_EXCHANGE_22_LR"
+        ],
+        "names": [
+          "9mm -> Meridian 9mm",
+          ".223 -> Meridian .223",
+          "5.56 -> Meridian 5.56",
+          "Buckshot -> Meridian Buckshot",
+          "Slug -> Meridian Slug",
+          ".22 LR -> Meridian .22 LR"
+        ],
+        "title": "Meridian Ammo Exchange (ground within 1 tile)",
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_9MM",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select 9mm stacks on the ground",
+        "search_data": [
+          {
+            "id": [
+              "9mm"
+            ],
+            "excluded_flags": [
+              "MISSION_ITEM",
+              "NO_UNWIELD"
+            ]
+          }
+        ],
+        "true_eocs": [
+          "EOC_MW_EXCHANGE_9MM_CONFIRM"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_9MM_CONFIRM",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Convert this entire stack to Meridian 9mm on the ground for free?  This cannot be reversed or sold back.",
+          "default": false
+        },
+        "then": [
+          {
+            "transform_item": "mw_ammo_9mm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_223",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .223 stacks on the ground",
+        "search_data": [
+          {
+            "id": [
+              "223"
+            ],
+            "excluded_flags": [
+              "MISSION_ITEM",
+              "NO_UNWIELD"
+            ]
+          }
+        ],
+        "true_eocs": [
+          "EOC_MW_EXCHANGE_223_CONFIRM"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_223_CONFIRM",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Convert this entire stack to Meridian .223 on the ground for free?  This cannot be reversed or sold back.",
+          "default": false
+        },
+        "then": [
+          {
+            "transform_item": "mw_ammo_223"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_556",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select 5.56 stacks on the ground",
+        "search_data": [
+          {
+            "id": [
+              "556"
+            ],
+            "excluded_flags": [
+              "MISSION_ITEM",
+              "NO_UNWIELD"
+            ]
+          }
+        ],
+        "true_eocs": [
+          "EOC_MW_EXCHANGE_556_CONFIRM"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_556_CONFIRM",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Convert this entire stack to Meridian 5.56 on the ground for free?  This cannot be reversed or sold back.",
+          "default": false
+        },
+        "then": [
+          {
+            "transform_item": "mw_ammo_556"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_SHOT_00",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select Buckshot stacks on the ground",
+        "search_data": [
+          {
+            "id": [
+              "shot_00"
+            ],
+            "excluded_flags": [
+              "MISSION_ITEM",
+              "NO_UNWIELD"
+            ]
+          }
+        ],
+        "true_eocs": [
+          "EOC_MW_EXCHANGE_SHOT_00_CONFIRM"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_SHOT_00_CONFIRM",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Convert this entire stack to Meridian Buckshot on the ground for free?  This cannot be reversed or sold back.",
+          "default": false
+        },
+        "then": [
+          {
+            "transform_item": "mw_ammo_shot_00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_SHOT_SLUG",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select Slug stacks on the ground",
+        "search_data": [
+          {
+            "id": [
+              "shot_slug"
+            ],
+            "excluded_flags": [
+              "MISSION_ITEM",
+              "NO_UNWIELD"
+            ]
+          }
+        ],
+        "true_eocs": [
+          "EOC_MW_EXCHANGE_SHOT_SLUG_CONFIRM"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_SHOT_SLUG_CONFIRM",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Convert this entire stack to Meridian Slug on the ground for free?  This cannot be reversed or sold back.",
+          "default": false
+        },
+        "then": [
+          {
+            "transform_item": "mw_ammo_shot_slug"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_22_LR",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .22 LR stacks on the ground",
+        "search_data": [
+          {
+            "id": [
+              "22_lr"
+            ],
+            "excluded_flags": [
+              "MISSION_ITEM",
+              "NO_UNWIELD"
+            ]
+          }
+        ],
+        "true_eocs": [
+          "EOC_MW_EXCHANGE_22_LR_CONFIRM"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_22_LR_CONFIRM",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Convert this entire stack to Meridian .22 LR on the ground for free?  This cannot be reversed or sold back.",
+          "default": false
+        },
+        "then": [
+          {
+            "transform_item": "mw_ammo_22_lr"
+          }
+        ]
+      }
+    ]
+  }
+]

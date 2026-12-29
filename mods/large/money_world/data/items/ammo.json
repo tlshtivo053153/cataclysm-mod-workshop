@@ -1,0 +1,110 @@
+[
+  {
+    "id": "mw_ammo_9mm",
+    "copy-from": "9mm",
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "name": {
+      "str_sp": "Meridian 9mm"
+    },
+    "description": "Meridian 9mm ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {
+      "flags": [
+        "TRADER_AVOID",
+        "NO_SALVAGE"
+      ]
+    }
+  },
+  {
+    "id": "mw_ammo_223",
+    "copy-from": "223",
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "name": {
+      "str_sp": "Meridian .223"
+    },
+    "description": "Meridian .223 ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {
+      "flags": [
+        "TRADER_AVOID",
+        "NO_SALVAGE"
+      ]
+    }
+  },
+  {
+    "id": "mw_ammo_556",
+    "copy-from": "556",
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "name": {
+      "str_sp": "Meridian 5.56"
+    },
+    "description": "Meridian 5.56 ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {
+      "flags": [
+        "TRADER_AVOID",
+        "NO_SALVAGE"
+      ]
+    }
+  },
+  {
+    "id": "mw_ammo_shot_00",
+    "copy-from": "shot_00",
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "name": {
+      "str_sp": "Meridian Buckshot"
+    },
+    "description": "Meridian Buckshot ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {
+      "flags": [
+        "TRADER_AVOID",
+        "NO_SALVAGE"
+      ]
+    }
+  },
+  {
+    "id": "mw_ammo_shot_slug",
+    "copy-from": "shot_slug",
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "name": {
+      "str_sp": "Meridian Slug"
+    },
+    "description": "Meridian Slug ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {
+      "flags": [
+        "TRADER_AVOID",
+        "NO_SALVAGE"
+      ]
+    }
+  },
+  {
+    "id": "mw_ammo_22_lr",
+    "copy-from": "22_lr",
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "name": {
+      "str_sp": "Meridian .22 LR"
+    },
+    "description": "Meridian .22 LR ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {
+      "flags": [
+        "TRADER_AVOID",
+        "NO_SALVAGE"
+      ]
+    }
+  }
+]

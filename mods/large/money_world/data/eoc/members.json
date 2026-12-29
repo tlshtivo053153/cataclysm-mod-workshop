@@ -4,6 +4,18 @@
     "id": "EOC_MW_HOME_WAREHOUSE",
     "effect": [
       {
+        "run_eoc_selector": ["EOC_MW_HOME_SUPPLIES", "EOC_MW_AMMO_EXCHANGE", "EOC_MW_BOX_HOME"],
+        "names": ["Buy building supplies", "Ammo exchange", "Safe deposit box"],
+        "title": "Meridian Home Warehouse",
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_HOME_SUPPLIES",
+    "effect": [
+      {
         "if": {"u_query": "Buy 20 planks and 200 nails for 6000c?  Balance: <u_val:mw_cents>c.", "default": false},
         "then": [
           {

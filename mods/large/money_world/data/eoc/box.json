@@ -1,0 +1,274 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FIND_RESERVE",
+    "effect": [
+      {"math": ["u_mw_fee = 0"]},
+      {"u_location_variable": {"context_val": "facility"}, "target_params": {"om_terrain": "mw_reserve", "random": true, "cant_see": true, "search_range": 180, "z": 0}, "true_eocs": ["EOC_MW_FOUND"], "false_eocs": ["EOC_MW_MISSING"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX",
+    "effect": [
+      {"math": ["u_mw_box_limit = u_mw_black == 1 ? 100000 : ( u_mw_rank == 4 ? 10000 : ( u_mw_rank == 3 ? 2000 : ( u_mw_rank == 2 ? 500 : u_mw_rank * 100 ) ) )"]},
+      {"if": {"math": ["u_mw_branch == 1"]}, "then": [{"run_eocs": "EOC_MW_BOX_OPEN"}], "else": [{"u_message": "Mobile access is read-only."}]},
+      {"run_eocs": "EOC_MW_BOX_SHOW"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_HOME",
+    "effect": [
+      {"run_eocs": "EOC_MW_REFRESH_RANK"},
+      {"math": ["u_mw_box_limit = u_mw_black == 1 ? 100000 : ( u_mw_rank == 4 ? 10000 : ( u_mw_rank == 3 ? 2000 : ( u_mw_rank == 2 ? 500 : u_mw_rank * 100 ) ) )"]},
+      {"run_eocs": "EOC_MW_BOX_OPEN"},
+      {"run_eocs": "EOC_MW_BOX_SHOW"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SHOW",
+    "effect": [
+      {"u_message": "Scrap metal: <u_val:mw_box_scrap> | Aluminum scrap: <u_val:mw_box_scrap_aluminum> | Copper scrap: <u_val:mw_box_scrap_copper> | Brass scrap: <u_val:mw_box_scrap_brass> | Steel chunk: <u_val:mw_box_steel_chunk>"},
+      {"u_message": "Small metal sheet: <u_val:mw_box_sheet_metal_small> | Electronic scrap: <u_val:mw_box_e_scrap> | Plank: <u_val:mw_box_2x4> | Nail: <u_val:mw_box_nail> | Hinge: <u_val:mw_box_hinge>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OPEN",
+    "effect": [
+      {"if": {"math": ["u_mw_box_limit > 0"]}, "then": [{"title": "Safe deposit box (withdrawals: 1c each)", "run_eoc_selector": ["EOC_MW_BOX_SHOW", "EOC_MW_BOX_IN", "EOC_MW_BOX_OUT"], "names": ["View contents", "Deposit ground stacks", "Withdraw"], "allow_cancel": true}], "else": [{"u_message": "Rank 1 required."}]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN",
+    "effect": [
+      {"title": "Deposit", "run_eoc_selector": ["EOC_MW_BOX_IN_SCRAP", "EOC_MW_BOX_IN_SCRAP_ALUMINUM", "EOC_MW_BOX_IN_SCRAP_COPPER", "EOC_MW_BOX_IN_SCRAP_BRASS", "EOC_MW_BOX_IN_STEEL_CHUNK", "EOC_MW_BOX_IN_SHEET_METAL_SMALL", "EOC_MW_BOX_IN_E_SCRAP", "EOC_MW_BOX_IN_2X4", "EOC_MW_BOX_IN_NAIL", "EOC_MW_BOX_IN_HINGE"], "names": ["Scrap metal", "Aluminum scrap", "Copper scrap", "Brass scrap", "Steel chunk", "Small metal sheet", "Electronic scrap", "Plank", "Nail", "Hinge"], "allow_cancel": true}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT",
+    "effect": [
+      {"title": "Withdraw", "run_eoc_selector": ["EOC_MW_BOX_OUT_SCRAP", "EOC_MW_BOX_OUT_SCRAP_ALUMINUM", "EOC_MW_BOX_OUT_SCRAP_COPPER", "EOC_MW_BOX_OUT_SCRAP_BRASS", "EOC_MW_BOX_OUT_STEEL_CHUNK", "EOC_MW_BOX_OUT_SHEET_METAL_SMALL", "EOC_MW_BOX_OUT_E_SCRAP", "EOC_MW_BOX_OUT_2X4", "EOC_MW_BOX_OUT_NAIL", "EOC_MW_BOX_OUT_HINGE"], "names": ["Scrap metal", "Aluminum scrap", "Copper scrap", "Brass scrap", "Steel chunk", "Small metal sheet", "Electronic scrap", "Plank", "Nail", "Hinge"], "allow_cancel": true}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_STORE",
+    "effect": [
+      {"math": ["_qty = max( 1, n_val( 'count' ) )"]},
+      {"if": {"and": [{"math": ["_qty > 0"]}, {"math": ["u_mw_box_work + _qty <= u_mw_box_limit"]}]}, "then": [{"npc_die": {"remove_corpse": true, "supress_message": true}}, {"math": ["u_mw_box_work += _qty"]}], "else": [{"u_message": "Stack skipped.  Check capacity."}]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_TAKE",
+    "effect": [
+      {"math": ["_qty = num_input('Quantity to withdraw (1c each)', 0)"]},
+      {"if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_work"]}, {"math": ["_qty <= u_mw_cents"]}]}, "then": [{"if": {"u_query": "Withdraw <context_val:qty> units for <context_val:qty> c?", "default": false}, "then": [{"u_spawn_item": {"context_val": "resource"}, "count": {"context_val": "qty"}}, {"math": ["u_mw_box_work -= _qty"]}, {"math": ["u_mw_cents -= _qty"]}, {"math": ["u_mw_services += _qty"]}]}], "else": [{"u_message": "No withdrawal.  Check quantity and funds."}]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_SCRAP",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_scrap"]},
+      {"title": "Scrap metal - deposit entire stacks (item condition is lost)", "u_map_run_item_eocs": "manual_mult", "min_radius": 0, "max_radius": 1, "search_data": [{"id": ["scrap"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}], "true_eocs": ["EOC_MW_BOX_STORE"]},
+      {"math": ["u_mw_box_scrap = u_mw_box_work"]},
+      {"u_message": "Scrap metal: <u_val:mw_box_scrap> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_SCRAP",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_scrap"]},
+      {"u_message": "Scrap metal: <u_val:mw_box_scrap> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "scrap"}},
+      {"math": ["u_mw_box_scrap = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_SCRAP_ALUMINUM",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_scrap_aluminum"]},
+      {"title": "Aluminum scrap - deposit entire stacks (item condition is lost)", "u_map_run_item_eocs": "manual_mult", "min_radius": 0, "max_radius": 1, "search_data": [{"id": ["scrap_aluminum"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}], "true_eocs": ["EOC_MW_BOX_STORE"]},
+      {"math": ["u_mw_box_scrap_aluminum = u_mw_box_work"]},
+      {"u_message": "Aluminum scrap: <u_val:mw_box_scrap_aluminum> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_SCRAP_ALUMINUM",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_scrap_aluminum"]},
+      {"u_message": "Aluminum scrap: <u_val:mw_box_scrap_aluminum> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "scrap_aluminum"}},
+      {"math": ["u_mw_box_scrap_aluminum = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_SCRAP_COPPER",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_scrap_copper"]},
+      {"title": "Copper scrap - deposit entire stacks (item condition is lost)", "u_map_run_item_eocs": "manual_mult", "min_radius": 0, "max_radius": 1, "search_data": [{"id": ["scrap_copper"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}], "true_eocs": ["EOC_MW_BOX_STORE"]},
+      {"math": ["u_mw_box_scrap_copper = u_mw_box_work"]},
+      {"u_message": "Copper scrap: <u_val:mw_box_scrap_copper> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_SCRAP_COPPER",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_scrap_copper"]},
+      {"u_message": "Copper scrap: <u_val:mw_box_scrap_copper> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "scrap_copper"}},
+      {"math": ["u_mw_box_scrap_copper = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_SCRAP_BRASS",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_scrap_brass"]},
+      {"title": "Brass scrap - deposit entire stacks (item condition is lost)", "u_map_run_item_eocs": "manual_mult", "min_radius": 0, "max_radius": 1, "search_data": [{"id": ["scrap_brass"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}], "true_eocs": ["EOC_MW_BOX_STORE"]},
+      {"math": ["u_mw_box_scrap_brass = u_mw_box_work"]},
+      {"u_message": "Brass scrap: <u_val:mw_box_scrap_brass> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_SCRAP_BRASS",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_scrap_brass"]},
+      {"u_message": "Brass scrap: <u_val:mw_box_scrap_brass> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "scrap_brass"}},
+      {"math": ["u_mw_box_scrap_brass = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_STEEL_CHUNK",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_steel_chunk"]},
+      {"title": "Steel chunk - deposit entire stacks (item condition is lost)", "u_map_run_item_eocs": "manual_mult", "min_radius": 0, "max_radius": 1, "search_data": [{"id": ["steel_chunk"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}], "true_eocs": ["EOC_MW_BOX_STORE"]},
+      {"math": ["u_mw_box_steel_chunk = u_mw_box_work"]},
+      {"u_message": "Steel chunk: <u_val:mw_box_steel_chunk> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_STEEL_CHUNK",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_steel_chunk"]},
+      {"u_message": "Steel chunk: <u_val:mw_box_steel_chunk> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "steel_chunk"}},
+      {"math": ["u_mw_box_steel_chunk = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_SHEET_METAL_SMALL",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_sheet_metal_small"]},
+      {"title": "Small metal sheet - deposit entire stacks (item condition is lost)", "u_map_run_item_eocs": "manual_mult", "min_radius": 0, "max_radius": 1, "search_data": [{"id": ["sheet_metal_small"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}], "true_eocs": ["EOC_MW_BOX_STORE"]},
+      {"math": ["u_mw_box_sheet_metal_small = u_mw_box_work"]},
+      {"u_message": "Small metal sheet: <u_val:mw_box_sheet_metal_small> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_SHEET_METAL_SMALL",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_sheet_metal_small"]},
+      {"u_message": "Small metal sheet: <u_val:mw_box_sheet_metal_small> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "sheet_metal_small"}},
+      {"math": ["u_mw_box_sheet_metal_small = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_E_SCRAP",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_e_scrap"]},
+      {"title": "Electronic scrap - deposit entire stacks (item condition is lost)", "u_map_run_item_eocs": "manual_mult", "min_radius": 0, "max_radius": 1, "search_data": [{"id": ["e_scrap"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}], "true_eocs": ["EOC_MW_BOX_STORE"]},
+      {"math": ["u_mw_box_e_scrap = u_mw_box_work"]},
+      {"u_message": "Electronic scrap: <u_val:mw_box_e_scrap> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_E_SCRAP",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_e_scrap"]},
+      {"u_message": "Electronic scrap: <u_val:mw_box_e_scrap> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "e_scrap"}},
+      {"math": ["u_mw_box_e_scrap = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_2X4",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_2x4"]},
+      {"title": "Plank - deposit entire stacks (item condition is lost)", "u_map_run_item_eocs": "manual_mult", "min_radius": 0, "max_radius": 1, "search_data": [{"id": ["2x4"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}], "true_eocs": ["EOC_MW_BOX_STORE"]},
+      {"math": ["u_mw_box_2x4 = u_mw_box_work"]},
+      {"u_message": "Plank: <u_val:mw_box_2x4> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_2X4",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_2x4"]},
+      {"u_message": "Plank: <u_val:mw_box_2x4> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "2x4"}},
+      {"math": ["u_mw_box_2x4 = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_NAIL",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_nail"]},
+      {"title": "Nail - deposit entire stacks (item condition is lost)", "u_map_run_item_eocs": "manual_mult", "min_radius": 0, "max_radius": 1, "search_data": [{"id": ["nail"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}], "true_eocs": ["EOC_MW_BOX_STORE"]},
+      {"math": ["u_mw_box_nail = u_mw_box_work"]},
+      {"u_message": "Nail: <u_val:mw_box_nail> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_NAIL",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_nail"]},
+      {"u_message": "Nail: <u_val:mw_box_nail> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "nail"}},
+      {"math": ["u_mw_box_nail = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_HINGE",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_hinge"]},
+      {"title": "Hinge - deposit entire stacks (item condition is lost)", "u_map_run_item_eocs": "manual_mult", "min_radius": 0, "max_radius": 1, "search_data": [{"id": ["hinge"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}], "true_eocs": ["EOC_MW_BOX_STORE"]},
+      {"math": ["u_mw_box_hinge = u_mw_box_work"]},
+      {"u_message": "Hinge: <u_val:mw_box_hinge> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_HINGE",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_hinge"]},
+      {"u_message": "Hinge: <u_val:mw_box_hinge> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "hinge"}},
+      {"math": ["u_mw_box_hinge = u_mw_box_work"]}
+    ]
+  }
+]

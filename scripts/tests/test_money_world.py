@@ -248,5 +248,102 @@ def test_passport_and_home_terminals():
         assert "u_mw_cents -=" not in json.dumps(members[site])
     for site in ("WAREHOUSE", "MEDICAL"):
         home = members["EOC_MW_HOME_" + site]["effect"]
+        if site == "WAREHOUSE":
+            assert home[0]["run_eoc_selector"] == [
+                "EOC_MW_HOME_SUPPLIES",
+                "EOC_MW_AMMO_EXCHANGE",
+                "EOC_MW_BOX_HOME",
+            ]
+            home = members["EOC_MW_HOME_SUPPLIES"]["effect"]
         assert home == terminals["EOC_MW_" + site]["effect"][-1:]
         assert "_visit" not in json.dumps(home)
+
+
+def test_ammo_exchange():
+    items = json.loads((DATA / "items/ammo.json").read_text())
+    actions = {
+        e["id"]: e["effect"][0] for e in json.loads((DATA / "eoc/ammo_exchange.json").read_text())
+    }
+    menu = actions["EOC_MW_AMMO_EXCHANGE"]
+    bases = ["9mm", "223", "556", "shot_00", "shot_slug", "22_lr"]
+    assert [item["copy-from"] for item in items] == bases
+    assert len(menu["run_eoc_selector"]) == len(menu["names"]) == len(bases)
+    sales = (DATA / "eoc/sell.json").read_text()
+    for item, entry in zip(items, menu["run_eoc_selector"], strict=True):
+        scan = actions[entry]
+        assert (scan["min_radius"], scan["max_radius"]) == (0, 1)
+        assert scan["u_map_run_item_eocs"] == "manual_mult"
+        assert scan["search_data"][0]["id"] == [item["copy-from"]]
+        assert "MISSION_ITEM" in scan["search_data"][0]["excluded_flags"]
+        confirm = actions[scan["true_eocs"][0]]
+        assert confirm["if"]["default"] is False
+        assert confirm["then"] == [{"transform_item": item["id"]}]
+        assert item["id"] == "mw_ammo_" + item["copy-from"]
+        assert item["id"] not in sales
+        assert {"TRADER_AVOID", "NO_SALVAGE"} <= set(item["extend"]["flags"])
+    shop = json.loads((DATA / "eoc/shop.json").read_text())
+    offers = {
+        offer["id"]: offer["effect"]["variables"]
+        for action in shop
+        for offer in action["effect"][0].get("run_eoc_selector", [])
+        if isinstance(offer, dict)
+    }
+    for base, price, count in [("9mm", "3000", "50"), ("223", "3600", "30")]:
+        offer = offers["EOC_MW_BUY_" + base]
+        assert (offer["item_id"], offer["price"], offer["count"]) == (
+            "mw_ammo_" + base,
+            price,
+            count,
+        )
+
+
+def test_resource_box():
+    actions = {e["id"]: e["effect"] for e in json.loads((DATA / "eoc/box.json").read_text())}
+    deposits = actions["EOC_MW_BOX_IN"][0]["run_eoc_selector"]
+    withdrawals = actions["EOC_MW_BOX_OUT"][0]["run_eoc_selector"]
+    assert len(deposits) == len(set(deposits)) == 10
+    for deposit, withdrawal in zip(deposits, withdrawals, strict=True):
+        before, scan, after, _ = actions[deposit]
+        source = scan["search_data"][0]
+        (item,) = source["id"]
+        assert {"MISSION_ITEM", "TRADER_AVOID", "NO_SALVAGE"} <= set(source["excluded_flags"])
+        assert scan["u_map_run_item_eocs"] == "manual_mult"
+        assert (scan["min_radius"], scan["max_radius"]) == (0, 1)
+        assert actions[withdrawal][0] == before == {"math": ["u_mw_box_work = u_mw_box_" + item]}
+        assert (
+            actions[withdrawal][-1] == after == {"math": ["u_mw_box_" + item + " = u_mw_box_work"]}
+        )
+        assert actions[withdrawal][2]["variables"]["resource"] == item
+    assert actions["EOC_MW_BOX"][1]["if"] == {"math": ["u_mw_branch == 1"]}
+
+
+def test_reserve_vault():
+    floors = json.loads((DATA / "mapgen/reserve.json").read_text())
+    buildings = json.loads((DATA / "overmap/city_building.json").read_text())
+    vault = next(b for b in buildings if b["id"] == "mw_meridian_reserve")
+    assert len(floors) == len(vault["overmaps"]) == 4
+    down = set()
+    for depth, floor in enumerate(floors):
+        assert vault["overmaps"][depth] == {
+            "point": [0, 0, -depth],
+            "overmap": floor["om_terrain"] + "_north",
+        }
+        layout = floor["object"]
+        rows = layout["rows"]
+        assert len(rows) == 24 and all(len(row) == 24 for row in rows)
+        tiles = {(x, y): c for y, row in enumerate(rows) for x, c in enumerate(row)}
+        assert {p for p, c in tiles.items() if c == "<"} == down
+        down = {p for p, c in tiles.items() if c == ">"}
+        assert len(down) == (1 if depth < 3 else 0)
+        reachable = set()
+        pending = [next(p for p, c in tiles.items() if c == ("<" if depth else "_"))]
+        while pending:
+            x, y = pending.pop()
+            if (x, y) in reachable or tiles.get((x, y)) not in set("_.+L<>"):
+                continue
+            reachable.add((x, y))
+            pending.extend([(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)])
+        assert down <= reachable
+        for spawn in layout.get("place_monster", []) + layout.get("place_item", []):
+            assert (spawn["x"], spawn["y"]) in reachable
+    assert "mw_reserve_pack" in {drop["item"] for drop in floors[-1]["object"]["place_item"]}

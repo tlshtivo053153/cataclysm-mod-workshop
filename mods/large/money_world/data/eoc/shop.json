@@ -76,12 +76,12 @@
             "id": "EOC_MW_BUY_aspirin"
           },
           {
-            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "9mm", "price": "3000", "rank": "0", "count": "50"}},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_9mm", "price": "3000", "rank": "0", "count": "50"}},
             "condition": {"and": [{"math": ["u_mw_cents >= floor( 3000 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
             "id": "EOC_MW_BUY_9mm"
           },
           {
-            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "223", "price": "3600", "rank": "0", "count": "30"}},
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_223", "price": "3600", "rank": "0", "count": "30"}},
             "condition": {"and": [{"math": ["u_mw_cents >= floor( 3600 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
             "id": "EOC_MW_BUY_223"
           },
@@ -92,8 +92,8 @@
           "disinfectant — 800c (720c member)",
           "antibiotics x5 — 1600c (1440c member)",
           "aspirin x10 — 600c (540c member)",
-          "9mm x50 — 3000c (2700c member)",
-          ".223 x30 — 3600c (3240c member)",
+          "Meridian 9mm x50 — 3000c (2700c member)",
+          "Meridian .223 x30 — 3600c (3240c member)",
           "Back"
         ],
         "keys": ["a", "b", "c", "d", "e", "f", "g"],
