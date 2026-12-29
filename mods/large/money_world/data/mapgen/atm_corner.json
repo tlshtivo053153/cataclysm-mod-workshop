@@ -12,7 +12,7 @@
         "gggggggggggggggggggggggg",
         "gg____________________gg",
         "gg____############____gg",
-        "gg____#p.A....A.p#____gg",
+        "gg____#p.AZ...A.p#____gg",
         "gg____#..........#____gg",
         "gg____#..........#____gg",
         "gg____#b........b#____gg",
@@ -33,6 +33,7 @@
         "________________________"
       ],
       "terrain": {
+        "Z": "t_floor",
         "#": "t_concrete_wall",
         ".": "t_floor",
         "-": "t_window",
@@ -42,6 +43,7 @@
         "g": "t_grass"
       },
       "furniture": {
+        "Z": "f_mw_atm_corner",
         "A": "f_mw_atm",
         "p": "f_indoor_plant",
         "b": "f_bench",

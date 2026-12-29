@@ -38,5 +38,21 @@
     "name": {"str": "pair of bolt cutters (lease)", "str_pl": "pairs of bolt cutters (lease)"},
     "description": "Meridian rental.  Dissolves after six hours.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_lease_halligan",
+    "copy-from": "halligan",
+    "name": {"str": "Halligan bar (lease)", "str_pl": "Halligan bars (lease)"},
+    "description": "Meridian rental.  Dissolves after six hours.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_lease_hammer_sledge",
+    "copy-from": "hammer_sledge",
+    "name": {"str": "sledgehammer (lease)", "str_pl": "sledgehammers (lease)"},
+    "description": "Meridian rental.  Dissolves after six hours.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   }
 ]

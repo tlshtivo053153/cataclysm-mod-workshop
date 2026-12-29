@@ -25,5 +25,77 @@
     "description": "Restore all body parts to full HP and clear pain for 20000c using your Meridian account.",
     "color": "yellow",
     "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_MEDICAL"]}
+  },
+  {
+    "type": "furniture",
+    "id": "f_mw_branch",
+    "copy-from": "f_mw_atm",
+    "name": "Meridian starter terminal",
+    "description": "Welcome to Meridian.  Our human staff are on indefinite leave.",
+    "color": "yellow",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_BRANCH"]}
+  },
+  {
+    "type": "furniture",
+    "id": "f_mw_atm_corner",
+    "copy-from": "f_mw_atm",
+    "name": "Meridian emergency ration terminal",
+    "description": "Emergency memo: keep the kiosks stocked even if the roads close.",
+    "color": "yellow",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_ATM_CORNER"]}
+  },
+  {
+    "type": "furniture",
+    "id": "f_mw_local_branch",
+    "copy-from": "f_mw_atm",
+    "name": "Meridian household terminal",
+    "description": "Maintenance request: the vault door still sticks.  Try the handle first.",
+    "color": "yellow",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_LOCAL_BRANCH"]}
+  },
+  {
+    "type": "furniture",
+    "id": "f_mw_drive_through",
+    "copy-from": "f_mw_atm",
+    "name": "Meridian roadside terminal",
+    "description": "Traffic advisory: abandoned vehicles may be repossessed.",
+    "color": "yellow",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_DRIVE_THROUGH"]}
+  },
+  {
+    "type": "furniture",
+    "id": "f_mw_datacenter",
+    "copy-from": "f_mw_atm",
+    "name": "Meridian electronics terminal",
+    "description": "Server log: government link lost.  Billing systems operational.",
+    "color": "yellow",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_DATACENTER"]}
+  },
+  {
+    "type": "furniture",
+    "id": "f_mw_exchange",
+    "copy-from": "f_mw_atm",
+    "name": "Meridian jewelry terminal",
+    "description": "Assay memo: plain gold and silver bracelets and necklaces accepted.  No stones.",
+    "color": "yellow",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_EXCHANGE"]}
+  },
+  {
+    "type": "furniture",
+    "id": "f_mw_central",
+    "copy-from": "f_mw_atm",
+    "name": "Meridian home banking terminal",
+    "description": "Private banking: bring the branch home.  Installation is permanent.",
+    "color": "yellow",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_CENTRAL"]}
+  },
+  {
+    "type": "furniture",
+    "id": "f_mw_hq",
+    "copy-from": "f_mw_atm",
+    "name": "Meridian executive terminal",
+    "description": "Board minutes: no quorum.  The employee discount remains active.  Installation is permanent.",
+    "color": "yellow",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_HQ"]}
   }
 ]

@@ -1,0 +1,53 @@
+[
+  {
+    "type": "ITEM",
+    "id": "mw_salvager",
+    "copy-from": "multitool",
+    "name": {"str": "Meridian Salvager"},
+    "description": "A folding salvage tool with a steel hammer head, hacksaw and adjustable wrench.",
+    "weight": "1150 g",
+    "volume": "1 L",
+    "qualities": [["CUT", 2], ["SAW_W", 1], ["SAW_M", 2], ["WRENCH", 2], ["SCREW", 1], ["HAMMER", 2], ["PRYING_NAIL", 1]]
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_hauler",
+    "copy-from": "duffelbag",
+    "name": {"str": "Meridian Hauler"},
+    "description": "A lightweight 70 L salvage bag for scrap up to 90 cm long.  A full load still limits movement.",
+    "weight": "850 g",
+    "pocket_data": [
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "70 L",
+        "max_contains_weight": "60 kg",
+        "max_item_length": "90 cm",
+        "magazine_well": "5 L",
+        "moves": 300
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_powercell",
+    "subtypes": ["MAGAZINE"],
+    "copy-from": "heavy_plus_battery_cell",
+    "name": {"str": "Meridian PowerCell"},
+    "description": "A rechargeable high-density tool battery with 750 units of capacity.  Charge before use.",
+    "capacity": 750,
+    "pocket_data": [{"pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": {"battery": 750}}]
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_home_atm",
+    "name": {"str": "Meridian home ATM kit"},
+    "description": "Activate to install a full-rate ATM permanently.  It cannot be packed up again.",
+    "weight": "25 kg",
+    "volume": "30 L",
+    "material": ["steel", "plastic"],
+    "symbol": "&",
+    "color": "cyan",
+    "flags": ["TRADER_AVOID", "NO_SALVAGE"],
+    "use_action": {"type": "deploy_furn", "furn_type": "f_mw_atm"}
+  }
+]

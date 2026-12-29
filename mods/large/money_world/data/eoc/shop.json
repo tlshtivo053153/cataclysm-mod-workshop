@@ -34,7 +34,7 @@
           "Hand tools and devices.",
           "Leather, helmet, boots.",
           "Time-limited Meridian hardware.",
-          "Rank 2 - endgame sinks.",
+          "Meridian equipment and advanced hardware.  Ranks 1-3.",
           "crackers, jerky, stethoscope, backpack, binoculars, sewing kit, thread, heavy battery cell.",
           "hammer, screwdriver, saw, shovel, pickaxe, ax, nail, rope 30.",
           "wrench, hacksaw, pliers, jack, multitool, soldering iron, welder, boltcutters.",
@@ -205,6 +205,8 @@
           "EOC_MW_BUY_PICKAXE",
           "EOC_MW_BUY_BINOCULARS",
           "EOC_MW_BUY_BOLTCUTTERS",
+          "EOC_MW_BUY_HALLIGAN",
+          "EOC_MW_BUY_HAMMER_SLEDGE",
           "EOC_MW_SHOP"
         ],
         "names": [
@@ -213,18 +215,22 @@
           "pickaxe — 2500c / 6h",
           "pair of binoculars — 2000c / 6h",
           "pair of bolt cutters — 3000c / 6h",
+          "Halligan bar — 3500c / 6h",
+          "sledgehammer — 2800c / 6h",
           "Back"
         ],
-        "keys": ["a", "b", "p", "v", "x", "c"],
+        "keys": ["a", "b", "p", "v", "x", "h", "s", "c"],
         "descriptions": [
           "Rank 1.  Dissolves on expiry.",
           "Rank 2.  Cannot be removed until expiry!",
           "Rank 1.  Dissolves on expiry.",
           "Rank 1.  Dissolves on expiry.",
           "Rank 1.  Dissolves on expiry.",
+          "Rank 1.  Dissolves on expiry.",
+          "Rank 1.  Dissolves on expiry.",
           "Back to catalog."
         ],
-        "title": "Leases (time-limited, one of each)",
+        "title": "Time-limited leases",
         "allow_cancel": true
       }
     ]
@@ -259,11 +265,51 @@
             "condition": {"and": [{"math": ["u_mw_cents >= 45000"]}, {"math": ["u_mw_rank >= 2"]}]},
             "id": "EOC_MW_BUY_purifier"
           },
+          {
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {"item_id": "mw_salvager", "price": "30000", "rank": "1", "count": "1", "ret": "high"}
+            },
+            "condition": {"and": [{"math": ["u_mw_cents >= 30000"]}, {"math": ["u_mw_rank >= 1"]}]},
+            "id": "EOC_MW_BUY_mw_salvager"
+          },
+          {
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {"item_id": "mw_hauler", "price": "50000", "rank": "2", "count": "1", "ret": "high"}
+            },
+            "condition": {"and": [{"math": ["u_mw_cents >= 50000"]}, {"math": ["u_mw_rank >= 2"]}]},
+            "id": "EOC_MW_BUY_mw_hauler"
+          },
+          {
+            "effect": {
+              "run_eocs": "EOC_MW_BUY",
+              "variables": {"item_id": "mw_powercell", "price": "75000", "rank": "3", "count": "1", "ret": "high"}
+            },
+            "condition": {"and": [{"math": ["u_mw_cents >= 75000"]}, {"math": ["u_mw_rank >= 3"]}]},
+            "id": "EOC_MW_BUY_mw_powercell"
+          },
           "EOC_MW_SHOP"
         ],
-        "names": ["autoclave — 32000c", "solar panel v2 — 38000c", "purifier — 45000c", "Back"],
-        "keys": ["a", "b", "c", "d"],
-        "descriptions": ["Rank 2 - endgame sink", "Rank 2 - endgame sink", "Rank 2 - endgame sink", "Back to catalog."],
+        "names": [
+          "autoclave — 32000c",
+          "solar panel v2 — 38000c",
+          "purifier — 45000c",
+          "Meridian Salvager — 30000c (rank 1)",
+          "Meridian Hauler — 50000c (rank 2)",
+          "Meridian PowerCell — 75000c (rank 3)",
+          "Back"
+        ],
+        "keys": ["a", "b", "c", "s", "h", "p", "d"],
+        "descriptions": [
+          "Rank 2 - endgame sink",
+          "Rank 2 - endgame sink",
+          "Rank 2 - endgame sink",
+          "A folding salvage tool with a steel hammer head, hacksaw and adjustable wrench.",
+          "A lightweight 70 L salvage bag for scrap up to 90 cm long.  A full load still limits movement.",
+          "A rechargeable high-density tool battery with 750 units of capacity.  Charge before use.",
+          "Back to catalog."
+        ],
         "title": "High-End",
         "allow_cancel": true
       }
@@ -664,13 +710,24 @@
     "id": "EOC_MW_SHOP_KITS",
     "effect": [
       {
-        "run_eoc_selector": ["EOC_MW_KIT_FOOD", "EOC_MW_KIT_AID", "EOC_MW_KIT_SEW", "EOC_MW_KIT_CELL", "EOC_MW_KIT_BUILD", "EOC_MW_SHOP"],
+        "run_eoc_selector": [
+          "EOC_MW_KIT_FOOD",
+          "EOC_MW_KIT_AID",
+          "EOC_MW_KIT_SEW",
+          "EOC_MW_KIT_CELL",
+          "EOC_MW_KIT_BUILD",
+          "EOC_MW_KIT_GARAGE",
+          "EOC_MW_KIT_EXPEDITION",
+          "EOC_MW_SHOP"
+        ],
         "names": [
           "Trail food — 900c (rank 0)",
           "First aid — 1100c (rank 0)",
           "Sewing — 2500c (rank 0)",
           "Battery pair — 11000c (rank 1)",
           "Carpentry — 5000c (rank 0)",
+          "Roadside repairs — 14000c (rank 2)",
+          "Expedition — 15000c (rank 2)",
           "Back"
         ],
         "descriptions": [
@@ -679,9 +736,11 @@
           "sewing kit x1, thread x100",
           "small tool battery x2",
           "hammer x1, wood saw x1, nail x100",
+          "jack x1, wrench x1, hacksaw x1, pliers x1",
+          "backpack x1, binoculars x1, bandages x5, jerky x8, crackers x8",
           "Return."
         ],
-        "keys": ["a", "b", "c", "d", "e", "f"],
+        "keys": ["a", "b", "c", "d", "e", "g", "x", "f"],
         "title": "Supply kits",
         "allow_cancel": true
       }
@@ -779,6 +838,101 @@
     "id": "EOC_MW_BUY_BOLTCUTTERS_FAIL",
     "effect": [
       {"math": ["u_mw_cents = u_mw_cents + 3000"]},
+      {"u_message": "Rental materialization failed; refunded.", "type": "bad"},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_KIT_GARAGE",
+    "effect": [
+      {"math": ["u_mw_cents -= 14000"]},
+      {"u_spawn_item": "jack", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_spawn_item": "wrench", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_spawn_item": "hacksaw", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_spawn_item": "pliers", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_message": "Kit purchased."},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ],
+    "condition": {"and": [{"math": ["u_mw_cents >= 14000"]}, {"math": ["u_mw_rank >= 2"]}]},
+    "false_effect": [{"u_message": "Insufficient funds or tier."}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_KIT_EXPEDITION",
+    "effect": [
+      {"math": ["u_mw_cents -= 15000"]},
+      {"u_spawn_item": "backpack", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_spawn_item": "binoculars", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_spawn_item": "bandages", "count": 5, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_spawn_item": "jerky", "count": 8, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_spawn_item": "crackers", "count": 8, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+      {"u_message": "Kit purchased."},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ],
+    "condition": {"and": [{"math": ["u_mw_cents >= 15000"]}, {"math": ["u_mw_rank >= 2"]}]},
+    "false_effect": [{"u_message": "Insufficient funds or tier."}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_HALLIGAN",
+    "condition": {"and": [{"math": ["u_mw_cents >= 3500"]}, {"math": ["u_mw_rank >= 1"]}]},
+    "effect": [
+      {"math": ["u_mw_cents = u_mw_cents - 3500"]},
+      {
+        "u_cast_spell": {"id": "mw_conjure_lease_halligan"},
+        "true_eocs": ["EOC_MW_BUY_HALLIGAN_OK"],
+        "false_eocs": ["EOC_MW_BUY_HALLIGAN_FAIL"]
+      }
+    ],
+    "false_effect": [{"u_message": "Insufficient balance or tier.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_HALLIGAN_OK",
+    "effect": [
+      {"u_message": "Lease active: Halligan bar (6 hours).", "type": "good"},
+      {"run_eocs": "EOC_MW_LEASE_WARNING", "time_in_future": "330 minutes", "variables": {"lease_name": "Halligan bar"}},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_HALLIGAN_FAIL",
+    "effect": [
+      {"math": ["u_mw_cents = u_mw_cents + 3500"]},
+      {"u_message": "Rental materialization failed; refunded.", "type": "bad"},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_HAMMER_SLEDGE",
+    "condition": {"and": [{"math": ["u_mw_cents >= 2800"]}, {"math": ["u_mw_rank >= 1"]}]},
+    "effect": [
+      {"math": ["u_mw_cents = u_mw_cents - 2800"]},
+      {
+        "u_cast_spell": {"id": "mw_conjure_lease_hammer_sledge"},
+        "true_eocs": ["EOC_MW_BUY_HAMMER_SLEDGE_OK"],
+        "false_eocs": ["EOC_MW_BUY_HAMMER_SLEDGE_FAIL"]
+      }
+    ],
+    "false_effect": [{"u_message": "Insufficient balance or tier.", "type": "bad"}, {"run_eocs": "EOC_MW_SHOP"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_HAMMER_SLEDGE_OK",
+    "effect": [
+      {"u_message": "Lease active: sledgehammer (6 hours).", "type": "good"},
+      {"run_eocs": "EOC_MW_LEASE_WARNING", "time_in_future": "330 minutes", "variables": {"lease_name": "sledgehammer"}},
+      {"run_eocs": "EOC_MW_SHOP"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_HAMMER_SLEDGE_FAIL",
+    "effect": [
+      {"math": ["u_mw_cents = u_mw_cents + 2800"]},
       {"u_message": "Rental materialization failed; refunded.", "type": "bad"},
       {"run_eocs": "EOC_MW_SHOP"}
     ]

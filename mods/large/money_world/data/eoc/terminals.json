@@ -81,5 +81,224 @@
         ]
       }
     ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BRANCH",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Welcome to Meridian.  Our human staff are on indefinite leave.  Buy 5 x bandages, 4 x crackers, 4 x jerky for 1200c?  Balance: <u_val:mw_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_mw_cents >= 1200"]}]},
+            "then": [
+              {"math": ["u_mw_cents -= 1200"]},
+              {"u_spawn_item": "bandages", "count": 5, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "crackers", "count": 4, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "jerky", "count": 4, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Paid 1200c.  Balance: <u_val:mw_cents>c."}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_ATM_CORNER",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Emergency memo: keep the kiosks stocked even if the roads close.  Buy 2 x jerky, 2 x crackers for 500c?  Balance: <u_val:mw_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_mw_cents >= 500"]}]},
+            "then": [
+              {"math": ["u_mw_cents -= 500"]},
+              {"u_spawn_item": "jerky", "count": 2, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "crackers", "count": 2, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Paid 500c.  Balance: <u_val:mw_cents>c."}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_LOCAL_BRANCH",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Maintenance request: the vault door still sticks.  Try the handle first.  Buy 1 x hammer, 1 x screwdriver, 1 x pliers for 3500c?  Balance: <u_val:mw_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_mw_cents >= 3500"]}]},
+            "then": [
+              {"math": ["u_mw_cents -= 3500"]},
+              {"u_spawn_item": "hammer", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "screwdriver", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "pliers", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Paid 3500c.  Balance: <u_val:mw_cents>c."}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_DRIVE_THROUGH",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Traffic advisory: abandoned vehicles may be repossessed.  Buy 1 x bottle jack, 1 x wrench for 9500c?  Balance: <u_val:mw_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_mw_cents >= 9500"]}]},
+            "then": [
+              {"math": ["u_mw_cents -= 9500"]},
+              {"u_spawn_item": "jack", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "wrench", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Paid 9500c.  Balance: <u_val:mw_cents>c."}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_DATACENTER",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Server log: government link lost.  Billing systems operational.  Buy 1 x multitool, 1 x soldering iron, 2 x small tool battery for 18000c?  Balance: <u_val:mw_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_mw_cents >= 18000"]}]},
+            "then": [
+              {"math": ["u_mw_cents -= 18000"]},
+              {"u_spawn_item": "multitool", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "soldering_iron", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "heavy_battery_cell", "count": 2, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Paid 18000c.  Balance: <u_val:mw_cents>c."}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_SALE",
+    "effect": [
+      {"math": ["_sold_before = u_mw_total_sold"]},
+      {
+        "title": "Ground: Sell plain gold and silver bracelets and necklaces",
+        "search_data": [
+          {
+            "id": ["gold_bracelet", "gold_necklace", "silver_bracelet", "silver_necklace"],
+            "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]
+          }
+        ],
+        "true_eocs": ["EOC_MW_EXCHANGE_PAY"],
+        "min_radius": 0,
+        "max_radius": 1,
+        "u_map_run_item_eocs": "manual_mult"
+      },
+      {"run_eocs": "EOC_MW_RECEIPT"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_PAY",
+    "effect": [
+      {"math": ["_count = max( 1, n_val( 'count' ) )"]},
+      {"math": ["_value = _count * 750"]},
+      {"math": ["_gross = _value"]},
+      {"if": {"math": ["u_mw_branch == 0"]}, "then": [{"math": ["_value = max( 1, floor( _value * 0.5 ) )"]}]},
+      {"if": {"math": ["_value > 0"]}, "then": [{"run_eocs": "EOC_MW_SETTLE"}]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE",
+    "effect": [
+      {"math": ["u_mw_branch = 1"]},
+      {"run_eocs": "EOC_MW_REFRESH_RANK"},
+      {
+        "if": {
+          "u_query": "Assay memo: plain gold and silver bracelets and necklaces accepted.  No stones.  Sell at 750c each from the ground nearby?",
+          "default": false
+        },
+        "then": [{"run_eocs": "EOC_MW_EXCHANGE_SALE"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_CENTRAL",
+    "effect": [
+      {"run_eocs": "EOC_MW_REFRESH_RANK"},
+      {
+        "if": {
+          "u_query": "Private banking: bring the branch home.  Installation is permanent.  Black tier required.  Buy 1 x home ATM kit for 250000c?  Balance: <u_val:mw_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_mw_cents >= 250000"]}, {"math": ["u_mw_rank >= 4"]}]},
+            "then": [
+              {"math": ["u_mw_cents -= 250000"]},
+              {"u_spawn_item": "mw_home_atm", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Paid 250000c.  Balance: <u_val:mw_cents>c."}
+            ],
+            "else": [{"u_message": "Requires Black tier and sufficient funds."}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_HQ",
+    "effect": [
+      {"math": ["u_mw_hq_visit = 1"]},
+      {"run_eocs": "EOC_MW_REFRESH_RANK"},
+      {
+        "if": {
+          "u_query": "Board minutes: no quorum.  The employee discount remains active.  Installation is permanent.  Black tier required.  Buy 1 x home ATM kit for 220000c?  Balance: <u_val:mw_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_mw_cents >= 220000"]}, {"math": ["u_mw_rank >= 4"]}]},
+            "then": [
+              {"math": ["u_mw_cents -= 220000"]},
+              {"u_spawn_item": "mw_home_atm", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Paid 220000c.  Balance: <u_val:mw_cents>c."}
+            ],
+            "else": [{"u_message": "Requires Black tier and sufficient funds."}]
+          }
+        ]
+      }
+    ]
   }
 ]

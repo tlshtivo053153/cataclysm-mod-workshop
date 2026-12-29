@@ -8,17 +8,27 @@ DATA = Path(__file__).parents[2] / "mods/large/money_world/data"
 def test_sale_scans_and_preview():
     sales = json.loads((DATA / "eoc/sell.json").read_text())
     assert "u_run_inv_eocs" not in json.dumps(sales)
-    scans = {"all": Counter(), "manual_mult": Counter()}
+    scans = {"all": Counter(), "manual_mult": Counter(), "quote": Counter()}
     for eoc in sales:
         for action in eoc["effect"]:
             if "search_data" not in action:
                 continue
             assert (action["min_radius"], action["max_radius"]) == (0, 1)
-            scans[action["u_map_run_item_eocs"]][
-                json.dumps(action["search_data"]), tuple(action["true_eocs"])
-            ] += 1
-    assert len(scans["all"]) == sum(scans["all"].values()) == 7
-    assert scans["all"] == scans["manual_mult"]
+            mode = action["u_map_run_item_eocs"]
+            if eoc["id"].startswith("EOC_MW_QUOTE_"):
+                assert mode == "manual_mult"
+                assert eoc["effect"] == [
+                    {"run_eocs": "EOC_MW_START_QUOTE"},
+                    action,
+                    {"run_eocs": "EOC_MW_SHOW_QUOTE"},
+                ]
+                mode = "quote"
+            scans[mode][json.dumps(action["search_data"]), tuple(action["true_eocs"])] += 1
+    assert len(scans["all"]) == sum(scans["all"].values()) == 8
+    assert scans["all"] == scans["manual_mult"] == scans["quote"]
+    by_id = {e["id"]: e["effect"] for e in sales}
+    assert by_id["EOC_MW_START_QUOTE"] == by_id["EOC_MW_ALL_MATS"][:4]
+    assert by_id["EOC_MW_SHOW_QUOTE"][0] == {"math": ["u_mw_preview = 0"]}
     settle = next(e for e in sales if e["id"] == "EOC_MW_SETTLE")["effect"][0]
     assert settle["if"] == {"math": ["u_mw_preview == 1"]}
     assert settle["then"] == [
@@ -43,7 +53,7 @@ def test_catalog_prices_and_resale():
                 {"math": [f"u_mw_cents >= {data['price']}"]},
                 {"math": [f"u_mw_rank >= {data['rank']}"]},
             ]
-    assert len(products) == 41
+    assert len(products) == 44
     assert not materials.intersection(products)
 
 
@@ -54,17 +64,36 @@ def test_facility_terminals():
         ("warehouse", 6000, {"2x4": 20, "nail": 200}),
         ("security", 30000, {"armor_riot": 1, "helmet_riot": 1}),
         ("medical", 20000, {}),
+        ("branch", 1200, {"bandages": 5, "crackers": 4, "jerky": 4}),
+        ("atm_corner", 500, {"jerky": 2, "crackers": 2}),
+        ("local_branch", 3500, {"hammer": 1, "screwdriver": 1, "pliers": 1}),
+        ("drive_through", 9500, {"jack": 1, "wrench": 1}),
+        ("datacenter", 18000, {"multitool": 1, "soldering_iron": 1, "heavy_battery_cell": 2}),
+        ("central", 250000, {"mw_home_atm": 1}),
+        ("hq", 220000, {"mw_home_atm": 1}),
     ]:
         layout = json.loads((DATA / f"mapgen/{site}.json").read_text())[0]["object"]
-        assert sum(row.count("S") for row in layout["rows"]) == 1
-        assert any("SA" in row or "AS" in row for row in layout["rows"])
-        terminal = next(f for f in furniture if f["id"] == layout["furniture"]["S"])
+        symbol = "Z" if "Z" in layout["furniture"] else "S"
+        (pos,) = [
+            (x, y) for y, row in enumerate(layout["rows"]) for x, c in enumerate(row) if c == symbol
+        ]
+        assert any(
+            abs(x - pos[0]) + abs(y - pos[1]) == 1
+            for y, row in enumerate(layout["rows"])
+            for x, c in enumerate(row)
+            if c == "A"
+        )
+        terminal = next(f for f in furniture if f["id"] == layout["furniture"][symbol])
         (eid,) = terminal["examine_action"]["effect_on_conditions"]
-        (prompt,) = next(a["effect"] for a in actions if a["id"] == eid)
+        effects = next(a["effect"] for a in actions if a["id"] == eid)
+        prompt = effects[-1]
         assert prompt["if"]["default"] is False
         assert f"{price}c" in prompt["if"]["u_query"]
         (sale,) = prompt["then"]
         assert {"math": [f"u_mw_cents >= {price}"]} in sale["if"]["and"]
+        if "mw_home_atm" in items:
+            assert {"run_eocs": "EOC_MW_REFRESH_RANK"} in effects
+            assert {"math": ["u_mw_rank >= 4"]} in sale["if"]["and"]
         effects = sale["then"]
         assert effects.count({"math": [f"u_mw_cents -= {price}"]}) == 1
         assert {e["u_spawn_item"]: e["count"] for e in effects if "u_spawn_item" in e} == items
@@ -78,7 +107,7 @@ def test_lease_conditions_and_warnings():
     spells = json.loads((DATA / "spells/leases.json").read_text())
     warning = "EOC_MW_LEASE_WARNING"
     assert "<context_val:lease_name>" in shop[warning]["effect"][0]["u_message"]
-    assert len(spells) == 5
+    assert len(spells) == 7
     for spell in spells:
         item = spell["effect_str"]
         buy = "EOC_MW_BUY_" + item.removeprefix("mw_lease_").upper()
@@ -94,3 +123,20 @@ def test_lease_conditions_and_warnings():
         assert spell["min_duration"] == spell["max_duration"]
         assert notice["time_in_future"] == f"{spell['min_duration'] // 6000 - 30} minutes"
         assert warning not in json.dumps(shop[cast["false_eocs"][0]])
+
+
+def test_exchange_and_home_atm():
+    layout = json.loads((DATA / "mapgen/exchange.json").read_text())[0]["object"]
+    assert layout["furniture"]["Z"] == "f_mw_exchange"
+    assert sum(row.count("Z") for row in layout["rows"]) == 1
+    actions = {
+        e["id"]: e["effect"]
+        for file in ("sell", "terminals")
+        for e in json.loads((DATA / f"eoc/{file}.json").read_text())
+    }
+    exchange = actions["EOC_MW_EXCHANGE_SALE"][1]
+    assert exchange["search_data"] == actions["EOC_MW_SELL_JEWELRY"][1]["search_data"]
+    assert actions[exchange["true_eocs"][0]][1] == {"math": ["_value = _count * 750"]}
+    items = json.loads((DATA / "items/meridian.json").read_text())
+    atm = next(i for i in items if i["id"] == "mw_home_atm")
+    assert atm["use_action"] == {"type": "deploy_furn", "furn_type": "f_mw_atm"}

@@ -117,14 +117,22 @@
     "id": "EOC_MW_SELL_VALUABLES",
     "effect": [
       {
-        "run_eoc_selector": ["EOC_MW_SELL_PLATINUM", "EOC_MW_SELL_GEM_DIAMOND", "EOC_MW_SELL_GEMS_OTHER", "EOC_MW_SELL_GOLD", "EOC_MW_MENU"],
-        "names": ["Platinum", "Diamond", "Gems", "Gold", "Back"],
-        "keys": ["t", "d", "g", "o", "x"],
+        "run_eoc_selector": [
+          "EOC_MW_SELL_PLATINUM",
+          "EOC_MW_SELL_GEM_DIAMOND",
+          "EOC_MW_SELL_GEMS_OTHER",
+          "EOC_MW_SELL_GOLD",
+          "EOC_MW_SELL_JEWELRY",
+          "EOC_MW_MENU"
+        ],
+        "names": ["Platinum", "Diamond", "Gems", "Gold", "Jewelry", "Back"],
+        "keys": ["t", "d", "g", "o", "j", "x"],
         "descriptions": [
           "Sell platinum at 1000 cents per charge.",
           "Sell diamond at 5000 cents each.",
           "Sell other gems at 1500 cents each.",
           "Sell gold at 100 cents per charge.",
+          "Plain gold or silver bracelets and necklaces: 500c at a branch.",
           "Back to main menu."
         ],
         "title": "Sell valuables",
@@ -271,7 +279,15 @@
       {"math": ["_proceeds = u_mw_total_sold - _sold_before"]},
       {
         "if": {"math": ["_proceeds > 0"]},
-        "then": [{"u_message": "Sold for <context_val:proceeds>c in total.", "type": "good"}, {"run_eocs": "EOC_MW_REFRESH_RANK"}]
+        "then": [
+          {"u_message": "Sold for <context_val:proceeds>c in total.", "type": "good"},
+          {"run_eocs": "EOC_MW_REFRESH_RANK"},
+          {
+            "if": {"math": ["u_mw_branch == 1"]},
+            "then": [{"math": ["u_mw_atm_sale = 1"]}],
+            "else": [{"math": ["u_mw_mobile_sale = 1"]}]
+          }
+        ]
       }
     ]
   },
@@ -437,6 +453,18 @@
         "min_radius": 0,
         "max_radius": 1,
         "u_map_run_item_eocs": "all"
+      },
+      {
+        "search_data": [
+          {
+            "id": ["gold_bracelet", "gold_necklace", "silver_bracelet", "silver_necklace"],
+            "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]
+          }
+        ],
+        "true_eocs": ["EOC_MW_SELL_DO_JEWELRY"],
+        "min_radius": 0,
+        "max_radius": 1,
+        "u_map_run_item_eocs": "all"
       }
     ]
   },
@@ -484,6 +512,236 @@
         "title": "Appraise and sell all",
         "allow_cancel": true
       }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SELL_JEWELRY",
+    "effect": [
+      {"math": ["_sold_before = u_mw_total_sold"]},
+      {
+        "title": "Ground: Sell plain gold and silver bracelets and necklaces",
+        "search_data": [
+          {
+            "id": ["gold_bracelet", "gold_necklace", "silver_bracelet", "silver_necklace"],
+            "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]
+          }
+        ],
+        "true_eocs": ["EOC_MW_SELL_DO_JEWELRY"],
+        "min_radius": 0,
+        "max_radius": 1,
+        "u_map_run_item_eocs": "manual_mult"
+      },
+      {"run_eocs": "EOC_MW_RECEIPT"},
+      {"run_eocs": "EOC_MW_SELL_VALUABLES"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SELL_DO_JEWELRY",
+    "effect": [
+      {"math": ["_count = max( 1, n_val( 'count' ) )"]},
+      {"math": ["_value = _count * 500"]},
+      {"math": ["_gross = _value"]},
+      {"if": {"math": ["u_mw_branch == 0"]}, "then": [{"math": ["_value = max( 1, floor( _value * 0.5 ) )"]}]},
+      {"if": {"math": ["_value > 0"]}, "then": [{"run_eocs": "EOC_MW_SETTLE"}]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_QUOTE_MATS",
+    "effect": [
+      {"run_eocs": "EOC_MW_START_QUOTE"},
+      {
+        "title": "Price check only: Materials",
+        "search_data": [
+          {"flags": ["MW_SELL_BULK"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]},
+          {"flags": ["MW_SELL_ALLOY"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]},
+          {"flags": ["MW_SELL_EXOTIC"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}
+        ],
+        "true_eocs": ["EOC_MW_SELL_DO_WEIGHT"],
+        "min_radius": 0,
+        "max_radius": 1,
+        "u_map_run_item_eocs": "manual_mult"
+      },
+      {"run_eocs": "EOC_MW_SHOW_QUOTE"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_QUOTE_AMMO",
+    "effect": [
+      {"run_eocs": "EOC_MW_START_QUOTE"},
+      {
+        "title": "Price check only: Ammo",
+        "search_data": [
+          {
+            "id": ["9mm", "223", "556", "shot_00", "shot_slug", "22_lr"],
+            "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID"]
+          }
+        ],
+        "true_eocs": ["EOC_MW_SELL_DO"],
+        "min_radius": 0,
+        "max_radius": 1,
+        "u_map_run_item_eocs": "manual_mult"
+      },
+      {"run_eocs": "EOC_MW_SHOW_QUOTE"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_QUOTE_CHEAP",
+    "effect": [
+      {"run_eocs": "EOC_MW_START_QUOTE"},
+      {
+        "title": "Price check only: Sand and paper",
+        "search_data": [{"id": ["material_sand", "paper"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_MW_SELL_DO_CHEAP"],
+        "min_radius": 0,
+        "max_radius": 1,
+        "u_map_run_item_eocs": "manual_mult"
+      },
+      {"run_eocs": "EOC_MW_SHOW_QUOTE"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_QUOTE_PLATINUM",
+    "effect": [
+      {"run_eocs": "EOC_MW_START_QUOTE"},
+      {
+        "title": "Price check only: Platinum",
+        "search_data": [{"id": ["platinum_small"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_MW_SELL_DO_PLATINUM"],
+        "min_radius": 0,
+        "max_radius": 1,
+        "u_map_run_item_eocs": "manual_mult"
+      },
+      {"run_eocs": "EOC_MW_SHOW_QUOTE"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_QUOTE_GEM_DIAMOND",
+    "effect": [
+      {"run_eocs": "EOC_MW_START_QUOTE"},
+      {
+        "title": "Price check only: Diamonds",
+        "search_data": [{"id": ["diamond"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_MW_SELL_DO_GEM_DIAMOND"],
+        "min_radius": 0,
+        "max_radius": 1,
+        "u_map_run_item_eocs": "manual_mult"
+      },
+      {"run_eocs": "EOC_MW_SHOW_QUOTE"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_QUOTE_GEMS_OTHER",
+    "effect": [
+      {"run_eocs": "EOC_MW_START_QUOTE"},
+      {
+        "title": "Price check only: Other gems",
+        "search_data": [
+          {
+            "id": ["garnet", "amethyst", "aquamarine", "emerald", "ruby", "sapphire", "opal", "peridot", "pearl"],
+            "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]
+          }
+        ],
+        "true_eocs": ["EOC_MW_SELL_DO_GEMS_OTHER"],
+        "min_radius": 0,
+        "max_radius": 1,
+        "u_map_run_item_eocs": "manual_mult"
+      },
+      {"run_eocs": "EOC_MW_SHOW_QUOTE"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_QUOTE_GOLD",
+    "effect": [
+      {"run_eocs": "EOC_MW_START_QUOTE"},
+      {
+        "title": "Price check only: Gold",
+        "search_data": [{"id": ["gold_small"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_MW_SELL_DO_GOLD"],
+        "min_radius": 0,
+        "max_radius": 1,
+        "u_map_run_item_eocs": "manual_mult"
+      },
+      {"run_eocs": "EOC_MW_SHOW_QUOTE"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_QUOTE_JEWELRY",
+    "effect": [
+      {"run_eocs": "EOC_MW_START_QUOTE"},
+      {
+        "title": "Price check only: Jewelry",
+        "search_data": [
+          {
+            "id": ["gold_bracelet", "gold_necklace", "silver_bracelet", "silver_necklace"],
+            "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]
+          }
+        ],
+        "true_eocs": ["EOC_MW_SELL_DO_JEWELRY"],
+        "min_radius": 0,
+        "max_radius": 1,
+        "u_map_run_item_eocs": "manual_mult"
+      },
+      {"run_eocs": "EOC_MW_SHOW_QUOTE"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_QUOTE",
+    "effect": [
+      {
+        "run_eoc_selector": [
+          "EOC_MW_QUOTE_MATS",
+          "EOC_MW_QUOTE_AMMO",
+          "EOC_MW_QUOTE_CHEAP",
+          "EOC_MW_QUOTE_PLATINUM",
+          "EOC_MW_QUOTE_GEM_DIAMOND",
+          "EOC_MW_QUOTE_GEMS_OTHER",
+          "EOC_MW_QUOTE_GOLD",
+          "EOC_MW_QUOTE_JEWELRY",
+          "EOC_MW_MENU"
+        ],
+        "names": ["Materials", "Ammo", "Sand and paper", "Platinum", "Diamonds", "Other gems", "Gold", "Jewelry", "Back"],
+        "keys": ["m", "a", "c", "p", "d", "g", "o", "j", "x"],
+        "descriptions": [
+          "Select items without selling.",
+          "Select items without selling.",
+          "Select items without selling.",
+          "Select items without selling.",
+          "Select items without selling.",
+          "Select items without selling.",
+          "Select items without selling.",
+          "Select items without selling.",
+          "Back to main menu."
+        ],
+        "title": "Price check only.  Select ground items to see their combined value.",
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_START_QUOTE",
+    "effect": [{"math": ["u_mw_preview = 1"]}, {"math": ["u_mw_quote = 0"]}, {"math": ["u_mw_fee = 0"]}, {"math": ["u_mw_loss = 0"]}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SHOW_QUOTE",
+    "effect": [
+      {"math": ["u_mw_preview = 0"]},
+      {
+        "u_message": "Quote: <u_val:mw_quote>c net.  Fee: <u_val:mw_fee>c.  Sand/paper charges lost if sold: <u_val:mw_loss>.  All items kept."
+      },
+      {"run_eocs": "EOC_MW_MENU"}
     ]
   }
 ]

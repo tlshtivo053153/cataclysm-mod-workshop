@@ -68,3 +68,7 @@ JSON構文とCDDAロードは確認済み。従来のLevel3記録と今回の追
 1. 編集ごとに `bash scripts/validate.sh mods/large/money_world`。
 2. テスト環境に未配置なら `bash scripts/place_mod_for_test.sh mods/large/money_world`。続いて `bash scripts/check_mods.sh --isolated --check-errors money_world`。
 3. ゲーム内で各段階の完了条件と既存機能を確認する。価格・商品・報酬の変更時は30日間の経済テストで反復収益とランク進行を評価する。確認済みの機能を[README](README.md)に反映する。
+
+## 会員向け拡張（段階1〜4の後続）
+
+S・A・Bの10項目を実装。通常商品44品、セット7種、リース7品、ランク0〜4、全11施設に専用端末。個別査定は売却と独立し、品物の選択結果は持ち越さない。実装範囲は[README](README.md)、確認手順は[設計書](design.md)末尾を参照。Level3と30日間の経済テストは未実施。
