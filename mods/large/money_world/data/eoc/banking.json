@@ -26,7 +26,12 @@
         "if": {"and": [{"math": ["u_mw_d3 > 0"]}, {"math": ["u_mw_due3 <= time('now')"]}]},
         "then": [{"math": ["u_mw_late += 1"]}]
       },
-      {"if": {"math": ["u_mw_late == 0"]}, "then": [{"math": ["u_mw_raid = 0"]}]},
+      {
+        "math": [
+          "u_mw_stage = u_mw_hours1 <= -312 ? 3 : ( u_mw_hours1 <= -144 ? 2 : ( u_mw_hours1 <= -48 ? 1 : 0 ) )"
+        ]
+      },
+      {"math": ["u_mw_notified = min( u_mw_notified, u_mw_stage )"]},
       {"if": {"math": ["u_mw_debt == 0"]}, "then": [{"math": ["u_mw_carry = 0"]}]},
       {
         "if": {"and": [{"math": ["u_mw_deposit > 0"]}, {"math": ["u_mw_maturity <= time('now')"]}]},
@@ -124,6 +129,35 @@
         ]
       },
       {
+        "if": {"math": ["u_mw_stage > u_mw_notified"]},
+        "then": [
+          {"math": ["u_mw_notified = u_mw_stage"]},
+          {
+            "if": {"math": ["u_mw_stage == 1"]},
+            "then": [{"u_message": "Meridian: Fast collectors authorized on overdue day 4.", "type": "warning"}]
+          },
+          {
+            "if": {"math": ["u_mw_stage == 2"]},
+            "then": [{"u_message": "Meridian: Armored collectors authorized on overdue day 8.", "type": "warning"}]
+          },
+          {
+            "if": {"math": ["u_mw_stage == 3"]},
+            "then": [
+              {"math": ["u_mw_armed_after = time('now') + 86400"]},
+              {
+                "u_message": "Meridian: Rifle escorts authorized in 24 hours.  Pay overdue debt to stop raids.",
+                "type": "warning"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "math": [
+          "_armed = u_mw_hours1 <= -336 ? ( time('now') >= u_mw_armed_after ? 1 : 0 ) : 0"
+        ]
+      },
+      {
         "if": {
           "and": [
             {
@@ -134,12 +168,55 @@
         },
         "then": [
           {
-            "u_spawn_monster": "mon_mw_collector",
-            "real_count": {"u_val": "mw_late"},
-            "min_radius": 15,
-            "max_radius": 25,
-            "outdoor_only": true,
-            "true_eocs": ["EOC_MW_RAID"]
+            "if": {"math": ["_armed == 1"]},
+            "then": [
+              {
+                "u_spawn_monster": "mon_mw_guard",
+                "real_count": 1,
+                "min_radius": 35,
+                "max_radius": 45,
+                "outdoor_only": true,
+                "true_eocs": ["EOC_MW_RAID"]
+              }
+            ]
+          },
+          {
+            "if": {"math": ["u_mw_hours1 <= -168"]},
+            "then": [
+              {
+                "u_spawn_monster": "mon_mw_collector_heavy",
+                "real_count": {"math": ["_armed == 1 ? max( 1, u_mw_late - 1 ) : u_mw_late"]},
+                "min_radius": 15,
+                "max_radius": 25,
+                "outdoor_only": true,
+                "true_eocs": ["EOC_MW_RAID"]
+              }
+            ],
+            "else": [
+              {
+                "if": {"math": ["u_mw_hours1 <= -72"]},
+                "then": [
+                  {
+                    "u_spawn_monster": "mon_mw_collector",
+                    "real_count": {"u_val": "mw_late"},
+                    "min_radius": 15,
+                    "max_radius": 25,
+                    "outdoor_only": true,
+                    "true_eocs": ["EOC_MW_RAID"]
+                  }
+                ],
+                "else": [
+                  {
+                    "u_spawn_monster": "mon_mw_collector_light",
+                    "real_count": {"u_val": "mw_late"},
+                    "min_radius": 15,
+                    "max_radius": 25,
+                    "outdoor_only": true,
+                    "true_eocs": ["EOC_MW_RAID"]
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
@@ -150,6 +227,7 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_MW_RAID",
+    "condition": {"math": ["u_mw_raid <= time('now')"]},
     "effect": [
       {"math": ["u_mw_raids += 1"]},
       {"math": ["u_mw_raid = time('now') + 86400"]},
@@ -292,7 +370,7 @@
           {"math": ["u_mw_bill = u_mw_loan * 6 / 5"]},
           {
             "if": {
-              "u_query": "Borrow <u_val:mw_loan> c?  Repay <u_val:mw_bill> c within 14 days (20% fee).  30% of sales withheld.  Overdue contracts bring 1-3 hostile robots every 24 hours outdoors until arrears are paid.",
+              "u_query": "Borrow <u_val:mw_loan> c?  Repay <u_val:mw_bill> c within 14 days (20% fee).  30% of sales withheld.  Overdue contracts bring 1-3 hostile robots every 24 hours outdoors until arrears are paid.  Armored units arrive on overdue day 8 and armed escorts on day 15.",
               "default": false
             },
             "then": [

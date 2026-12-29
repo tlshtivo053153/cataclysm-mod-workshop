@@ -8,5 +8,36 @@
     "revert_to_itype": "null",
     "death_drops": {"entries": []},
     "death_function": {"corpse_type": "NO_CORPSE"}
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_mw_collector_light",
+    "copy-from": "mon_mw_collector",
+    "name": {"str": "Meridian light collector"},
+    "description": "A lightly plated collection robot with twin tasers.",
+    "hp": 25,
+    "speed": 90,
+    "armor": {"bash": 4, "cut": 4, "bullet": 3, "electric": 2}
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_mw_collector_heavy",
+    "copy-from": "mon_mw_collector",
+    "name": {"str": "Meridian armored collector"},
+    "description": "Thick steel plates protect this heavy-duty collection robot and its tasers.",
+    "hp": 80,
+    "speed": 110,
+    "armor": {"bash": 18, "cut": 20, "bullet": 15, "electric": 8}
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_mw_guard",
+    "copy-from": "mon_secubot",
+    "delete": {"flags": ["DROPS_AMMO"]},
+    "name": {"str": "Meridian armed escort"},
+    "description": "A tracked security robot armed with an M16A4 guarding the collection team.",
+    "revert_to_itype": "null",
+    "death_drops": {"entries": []},
+    "death_function": {"corpse_type": "NO_CORPSE"}
   }
 ]

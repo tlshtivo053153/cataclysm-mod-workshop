@@ -1,4 +1,6 @@
 import json
+import math
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -148,10 +150,35 @@ def test_banking_and_collections():
     assert clock["recurrence"] == 600
     raid = clock["effect"][-1]
     assert "u_is_outside" in raid["if"]["and"]
-    (spawn,) = raid["then"]
-    assert spawn["real_count"] == {"u_val": "mw_late"}
-    assert spawn["outdoor_only"] and "false_eocs" not in spawn
-    assert {"math": ["u_mw_raid = time('now') + 86400"]} in bank[spawn["true_eocs"][0]]["effect"]
+    guard, heavy = raid["then"]
+    (standard,) = heavy["else"]
+    assert guard["if"] == {"math": ["_armed == 1"]}
+    assert clock["effect"][-2]["math"] == [
+        "_armed = u_mw_hours1 <= -336 ? ( time('now') >= u_mw_armed_after ? 1 : 0 ) : 0"
+    ]
+    assert heavy["if"] == {"math": ["u_mw_hours1 <= -168"]}
+    assert standard["if"] == {"math": ["u_mw_hours1 <= -72"]}
+    for spawn, robot in [
+        (standard["else"][0], "collector_light"),
+        (standard["then"][0], "collector"),
+        (heavy["then"][0], "collector_heavy"),
+        (guard["then"][0], "guard"),
+    ]:
+        assert spawn["u_spawn_monster"] == "mon_mw_" + robot
+        assert (spawn["min_radius"], spawn["max_radius"]) == (
+            (35, 45) if robot == "guard" else (15, 25)
+        )
+        assert spawn["outdoor_only"] and "false_eocs" not in spawn
+        assert spawn["true_eocs"] == ["EOC_MW_RAID"]
+    assert guard["then"][0]["real_count"] == 1
+    assert standard["else"][0]["real_count"] == {"u_val": "mw_late"}
+    assert standard["then"][0]["real_count"] == {"u_val": "mw_late"}
+    assert heavy["then"][0]["real_count"] == {
+        "math": ["_armed == 1 ? max( 1, u_mw_late - 1 ) : u_mw_late"]
+    }
+    success = bank["EOC_MW_RAID"]
+    assert success["condition"] == {"math": ["u_mw_raid <= time('now')"]}
+    assert {"math": ["u_mw_raid = time('now') + 86400"]} in success["effect"]
     sign = json.dumps(bank["EOC_MW_SIGN"])
     pay = json.dumps(bank["EOC_MW_PAY"])
     for slot in range(1, 4):
@@ -159,6 +186,55 @@ def test_banking_and_collections():
         assert f"u_mw_d{slot} -= _part" in pay
     assert pay.index("d1 -=") < pay.index("d2 -=") < pay.index("d3 -=")
     assert "u_mw_total_sold" not in json.dumps(bank)
+
+
+def test_collection_time_boundaries():
+    bank = {e["id"]: e for e in json.loads((DATA / "eoc/banking.json").read_text())}
+    clock = bank["EOC_MW_CLOCK"]["effect"]
+    guard, heavy = clock[-1]["then"]
+    expressions = [
+        heavy["else"][0]["if"]["math"][0],
+        heavy["if"]["math"][0],
+        clock[-2]["math"][0],
+    ]
+    thresholds = []
+    for expression in expressions:
+        match = re.search(r"u_mw_hours1 <= (-[0-9]+)", expression)
+        assert match
+        thresholds.append(int(match[1]))
+    assert guard["if"] == {"math": ["_armed == 1"]}
+    for stage, days in enumerate((3, 7, 14), start=1):
+        for offset in (-1, 0, 1):
+            remaining = math.ceil(-(days * 86400 + offset) / 3600)
+            assert sum(remaining <= limit for limit in thresholds) == stage - (offset < 0)
+
+
+def test_collection_warnings_and_cooldown():
+    bank = {e["id"]: e for e in json.loads((DATA / "eoc/banking.json").read_text())}
+    ledger = bank["EOC_MW_LEDGER"]["effect"]
+    assert {
+        "math": ["u_mw_hours1 = u_mw_d1 > 0 ? ceil( ( u_mw_due1 - time('now') ) / 3600 ) : 0"]
+    } in ledger
+    assert {
+        "math": [
+            "u_mw_stage = u_mw_hours1 <= -312 ? 3 : ( u_mw_hours1 <= -144 ? 2 : ( u_mw_hours1 <= -48 ? 1 : 0 ) )"
+        ]
+    } in ledger
+    assert {"math": ["u_mw_notified = min( u_mw_notified, u_mw_stage )"]} in ledger
+    clock = bank["EOC_MW_CLOCK"]["effect"]
+    notice = clock[-3]
+    assert notice["if"] == {"math": ["u_mw_stage > u_mw_notified"]}
+    assert notice["then"][0] == {"math": ["u_mw_notified = u_mw_stage"]}
+    assert notice["then"][-1]["then"][0] == {"math": ["u_mw_armed_after = time('now') + 86400"]}
+    # Clearing arrears between two due dates must preserve the previous raid's cooldown.
+    assert json.dumps(bank).count("u_mw_raid = ") == 1
+    assert "u_mw_raid <= time('now')" in json.dumps(clock[-1]["if"])
+    pay = bank["EOC_MW_PAY"]["effect"]
+    shift = next(a for a in pay if a.get("if") == {"math": ["u_mw_d1 == 0"]})
+    assert {"math": ["u_mw_due1 = u_mw_due2"]} in shift["then"]
+    assert pay[-1] == {"run_eocs": "EOC_MW_LEDGER"}
+    robots = {r["id"]: r for r in json.loads((DATA / "collectors.json").read_text())}
+    assert "DROPS_AMMO" in robots["mon_mw_guard"]["delete"]["flags"]
 
 
 def test_passport_and_home_terminals():
