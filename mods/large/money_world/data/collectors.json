@@ -1,0 +1,12 @@
+[
+  {
+    "type": "MONSTER",
+    "id": "mon_mw_collector",
+    "copy-from": "mon_skitterbot",
+    "name": {"str": "Meridian collector"},
+    "description": "A fast debt collection robot armed with twin tasers.",
+    "revert_to_itype": "null",
+    "death_drops": {"entries": []},
+    "death_function": {"corpse_type": "NO_CORPSE"}
+  }
+]

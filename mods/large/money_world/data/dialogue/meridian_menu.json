@@ -21,6 +21,10 @@
       {"text": "Services", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_SERVICE"}},
       {"text": "Check ground prices (no sale)", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_QUOTE"}},
       {"text": "Member achievements", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_BADGES"}},
+      {"text": "Banking", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_BANK"}},
+      {"text": "Meridian Passport", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_PASSPORT"}},
+      {"text": "Locate facility", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_FIND"}},
+      {"text": "Account statistics", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_STATS"}},
       {"text": "Close", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_CLOSE"}}
     ]
   }

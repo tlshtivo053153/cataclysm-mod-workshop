@@ -1,0 +1,848 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_LEDGER",
+    "effect": [
+      {"math": ["u_mw_debt = u_mw_d1 + u_mw_d2 + u_mw_d3"]},
+      {"math": ["u_mw_late = 0"]},
+      {
+        "math": [
+          "u_mw_limit = u_mw_rank == 4 ?  200000 : ( u_mw_rank == 3 ?  100000 : ( u_mw_rank == 2 ?  50000 : ( u_mw_rank == 1 ?  15000 : 5000 ) ) )"
+        ]
+      },
+      {"math": ["u_mw_room = floor( ( u_mw_limit * 6 - u_mw_debt * 5 ) / 600 ) * 100"]},
+      {"math": ["u_mw_hours1 = u_mw_d1 > 0 ? ceil( ( u_mw_due1 - time('now') ) / 3600 ) : 0"]},
+      {
+        "if": {"and": [{"math": ["u_mw_d1 > 0"]}, {"math": ["u_mw_due1 <= time('now')"]}]},
+        "then": [{"math": ["u_mw_late += 1"]}]
+      },
+      {"math": ["u_mw_hours2 = u_mw_d2 > 0 ? ceil( ( u_mw_due2 - time('now') ) / 3600 ) : 0"]},
+      {
+        "if": {"and": [{"math": ["u_mw_d2 > 0"]}, {"math": ["u_mw_due2 <= time('now')"]}]},
+        "then": [{"math": ["u_mw_late += 1"]}]
+      },
+      {"math": ["u_mw_hours3 = u_mw_d3 > 0 ? ceil( ( u_mw_due3 - time('now') ) / 3600 ) : 0"]},
+      {
+        "if": {"and": [{"math": ["u_mw_d3 > 0"]}, {"math": ["u_mw_due3 <= time('now')"]}]},
+        "then": [{"math": ["u_mw_late += 1"]}]
+      },
+      {"if": {"math": ["u_mw_late == 0"]}, "then": [{"math": ["u_mw_raid = 0"]}]},
+      {"if": {"math": ["u_mw_debt == 0"]}, "then": [{"math": ["u_mw_carry = 0"]}]},
+      {
+        "if": {"and": [{"math": ["u_mw_deposit > 0"]}, {"math": ["u_mw_maturity <= time('now')"]}]},
+        "then": [
+          {"math": ["u_mw_cents += u_mw_deposit + u_mw_yield"]},
+          {"math": ["u_mw_interest += u_mw_yield"]},
+          {"u_message": "Deposit matured.  Interest: <u_val:mw_yield> c."},
+          {"math": ["u_mw_deposit = 0"]},
+          {"math": ["u_mw_yield = 0"]}
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_CLOCK",
+    "effect": [
+      {"run_eocs": "EOC_MW_LEDGER"},
+      {
+        "if": {"and": [{"math": ["u_mw_d1 > 0"]}, {"math": ["u_mw_hours1 > 0"]}]},
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_mw_hours1 <= 6"]}, {"math": ["u_mw_warn1 > 6"]}]},
+            "then": [
+              {"math": ["u_mw_warn1 = 6"]},
+              {"u_message": "Meridian: <u_val:mw_d1>c due within <u_val:mw_hours1> hours.  Pay before collections begin."}
+            ]
+          },
+          {
+            "if": {"and": [{"math": ["u_mw_hours1 <= 24"]}, {"math": ["u_mw_warn1 > 24"]}]},
+            "then": [
+              {"math": ["u_mw_warn1 = 24"]},
+              {"u_message": "Meridian: <u_val:mw_d1>c due within <u_val:mw_hours1> hours.  Pay before collections begin."}
+            ]
+          },
+          {
+            "if": {"and": [{"math": ["u_mw_hours1 <= 72"]}, {"math": ["u_mw_warn1 > 72"]}]},
+            "then": [
+              {"math": ["u_mw_warn1 = 72"]},
+              {"u_message": "Meridian: <u_val:mw_d1>c due within <u_val:mw_hours1> hours.  Pay before collections begin."}
+            ]
+          }
+        ]
+      },
+      {
+        "if": {"and": [{"math": ["u_mw_d2 > 0"]}, {"math": ["u_mw_hours2 > 0"]}]},
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_mw_hours2 <= 6"]}, {"math": ["u_mw_warn2 > 6"]}]},
+            "then": [
+              {"math": ["u_mw_warn2 = 6"]},
+              {"u_message": "Meridian: <u_val:mw_d2>c due within <u_val:mw_hours2> hours.  Pay before collections begin."}
+            ]
+          },
+          {
+            "if": {"and": [{"math": ["u_mw_hours2 <= 24"]}, {"math": ["u_mw_warn2 > 24"]}]},
+            "then": [
+              {"math": ["u_mw_warn2 = 24"]},
+              {"u_message": "Meridian: <u_val:mw_d2>c due within <u_val:mw_hours2> hours.  Pay before collections begin."}
+            ]
+          },
+          {
+            "if": {"and": [{"math": ["u_mw_hours2 <= 72"]}, {"math": ["u_mw_warn2 > 72"]}]},
+            "then": [
+              {"math": ["u_mw_warn2 = 72"]},
+              {"u_message": "Meridian: <u_val:mw_d2>c due within <u_val:mw_hours2> hours.  Pay before collections begin."}
+            ]
+          }
+        ]
+      },
+      {
+        "if": {"and": [{"math": ["u_mw_d3 > 0"]}, {"math": ["u_mw_hours3 > 0"]}]},
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_mw_hours3 <= 6"]}, {"math": ["u_mw_warn3 > 6"]}]},
+            "then": [
+              {"math": ["u_mw_warn3 = 6"]},
+              {"u_message": "Meridian: <u_val:mw_d3>c due within <u_val:mw_hours3> hours.  Pay before collections begin."}
+            ]
+          },
+          {
+            "if": {"and": [{"math": ["u_mw_hours3 <= 24"]}, {"math": ["u_mw_warn3 > 24"]}]},
+            "then": [
+              {"math": ["u_mw_warn3 = 24"]},
+              {"u_message": "Meridian: <u_val:mw_d3>c due within <u_val:mw_hours3> hours.  Pay before collections begin."}
+            ]
+          },
+          {
+            "if": {"and": [{"math": ["u_mw_hours3 <= 72"]}, {"math": ["u_mw_warn3 > 72"]}]},
+            "then": [
+              {"math": ["u_mw_warn3 = 72"]},
+              {"u_message": "Meridian: <u_val:mw_d3>c due within <u_val:mw_hours3> hours.  Pay before collections begin."}
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "and": [{"math": ["u_mw_late > 0"]}, {"math": ["u_mw_raid <= time('now')"]}, {"math": ["u_val( 'pos_z' ) == 0"]}]
+            },
+            "u_is_outside"
+          ]
+        },
+        "then": [
+          {
+            "u_spawn_monster": "mon_mw_collector",
+            "real_count": {"u_val": "mw_late"},
+            "min_radius": 15,
+            "max_radius": 25,
+            "outdoor_only": true,
+            "true_eocs": ["EOC_MW_RAID"]
+          }
+        ]
+      }
+    ],
+    "recurrence": 600,
+    "condition": {"and": ["u_is_avatar", {"math": ["u_mw_deposit + u_mw_d1 + u_mw_d2 + u_mw_d3 > 0"]}]}
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_RAID",
+    "effect": [
+      {"math": ["u_mw_raids += 1"]},
+      {"math": ["u_mw_raid = time('now') + 86400"]},
+      {"u_message": "Mister Money: Our collection department has arrived.  Pay overdue debt to stop daily raids."}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_PAY",
+    "effect": [
+      {"math": ["u_mw_payment = min( u_mw_payment, u_mw_debt, u_mw_cents )"]},
+      {"math": ["u_mw_cents -= u_mw_payment"]},
+      {"math": ["u_mw_paid += u_mw_payment"]},
+      {"u_message": "Debt payment: <u_val:mw_payment> c.  Balance: <u_val:mw_cents> c."},
+      {"math": ["_part = min( u_mw_payment, u_mw_d1 )"]},
+      {"math": ["u_mw_d1 -= _part"]},
+      {"math": ["u_mw_payment -= _part"]},
+      {"math": ["_part = min( u_mw_payment, u_mw_d2 )"]},
+      {"math": ["u_mw_d2 -= _part"]},
+      {"math": ["u_mw_payment -= _part"]},
+      {"math": ["_part = min( u_mw_payment, u_mw_d3 )"]},
+      {"math": ["u_mw_d3 -= _part"]},
+      {"math": ["u_mw_payment -= _part"]},
+      {
+        "if": {"math": ["u_mw_d2 == 0"]},
+        "then": [
+          {"math": ["u_mw_d2 = u_mw_d3"]},
+          {"math": ["u_mw_due2 = u_mw_due3"]},
+          {"math": ["u_mw_warn2 = u_mw_warn3"]},
+          {"math": ["u_mw_d3 = 0"]}
+        ]
+      },
+      {
+        "if": {"math": ["u_mw_d1 == 0"]},
+        "then": [
+          {"math": ["u_mw_d1 = u_mw_d2"]},
+          {"math": ["u_mw_due1 = u_mw_due2"]},
+          {"math": ["u_mw_warn1 = u_mw_warn2"]},
+          {"math": ["u_mw_d2 = 0"]}
+        ]
+      },
+      {
+        "if": {"math": ["u_mw_d2 == 0"]},
+        "then": [
+          {"math": ["u_mw_d2 = u_mw_d3"]},
+          {"math": ["u_mw_due2 = u_mw_due3"]},
+          {"math": ["u_mw_warn2 = u_mw_warn3"]},
+          {"math": ["u_mw_d3 = 0"]}
+        ]
+      },
+      {"run_eocs": "EOC_MW_LEDGER"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_CREDIT10",
+    "effect": [{"math": ["u_mw_loan = 1000"]}, {"run_eocs": "EOC_MW_SIGN"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_CREDIT25",
+    "effect": [{"math": ["u_mw_loan = 2500"]}, {"run_eocs": "EOC_MW_SIGN"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_CREDIT50",
+    "effect": [{"math": ["u_mw_loan = 5000"]}, {"run_eocs": "EOC_MW_SIGN"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_CREDIT100",
+    "effect": [{"math": ["u_mw_loan = 10000"]}, {"run_eocs": "EOC_MW_SIGN"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_CREDIT250",
+    "effect": [{"math": ["u_mw_loan = 25000"]}, {"run_eocs": "EOC_MW_SIGN"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_CREDIT500",
+    "effect": [{"math": ["u_mw_loan = 50000"]}, {"run_eocs": "EOC_MW_SIGN"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_CREDIT1000",
+    "effect": [{"math": ["u_mw_loan = 100000"]}, {"run_eocs": "EOC_MW_SIGN"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_CREDIT0",
+    "effect": [{"math": ["u_mw_loan = u_mw_room"]}, {"run_eocs": "EOC_MW_SIGN"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_CREDIT",
+    "effect": [
+      {
+        "run_eoc_selector": [
+          "EOC_MW_CREDIT10",
+          "EOC_MW_CREDIT25",
+          "EOC_MW_CREDIT50",
+          "EOC_MW_CREDIT100",
+          "EOC_MW_CREDIT250",
+          "EOC_MW_CREDIT500",
+          "EOC_MW_CREDIT1000",
+          "EOC_MW_CREDIT0"
+        ],
+        "names": [
+          "Borrow $10",
+          "Borrow $25",
+          "Borrow $50",
+          "Borrow $100",
+          "Borrow $250",
+          "Borrow $500",
+          "Borrow $1000",
+          "Borrow maximum"
+        ],
+        "title": "Meridian Credit",
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SIGN",
+    "effect": [
+      {"run_eocs": "EOC_MW_LEDGER"},
+      {
+        "if": {
+          "and": [
+            {"math": ["u_mw_deposit == 0"]},
+            {"math": ["u_mw_late == 0"]},
+            {"math": ["u_mw_d3 == 0"]},
+            {"math": ["u_mw_loan > 0"]},
+            {"math": ["u_mw_loan <= u_mw_room"]}
+          ]
+        },
+        "then": [
+          {"math": ["u_mw_bill = u_mw_loan * 6 / 5"]},
+          {
+            "if": {
+              "u_query": "Borrow <u_val:mw_loan> c?  Repay <u_val:mw_bill> c within 14 days (20% fee).  30% of sales withheld.  Overdue contracts bring 1-3 hostile robots every 24 hours outdoors until arrears are paid.",
+              "default": false
+            },
+            "then": [
+              {"math": ["u_mw_borrowed += u_mw_loan"]},
+              {"math": ["u_mw_cents += u_mw_loan"]},
+              {
+                "if": {"and": [{"math": ["u_mw_d1 == 0"]}, {"math": ["u_mw_bill > 0"]}]},
+                "then": [
+                  {"math": ["u_mw_d1 = u_mw_bill"]},
+                  {"math": ["u_mw_due1 = time('now') + 1209600"]},
+                  {"math": ["u_mw_warn1 = 100"]},
+                  {"math": ["u_mw_bill = 0"]}
+                ]
+              },
+              {
+                "if": {"and": [{"math": ["u_mw_d2 == 0"]}, {"math": ["u_mw_bill > 0"]}]},
+                "then": [
+                  {"math": ["u_mw_d2 = u_mw_bill"]},
+                  {"math": ["u_mw_due2 = time('now') + 1209600"]},
+                  {"math": ["u_mw_warn2 = 100"]},
+                  {"math": ["u_mw_bill = 0"]}
+                ]
+              },
+              {
+                "if": {"and": [{"math": ["u_mw_d3 == 0"]}, {"math": ["u_mw_bill > 0"]}]},
+                "then": [
+                  {"math": ["u_mw_d3 = u_mw_bill"]},
+                  {"math": ["u_mw_due3 = time('now') + 1209600"]},
+                  {"math": ["u_mw_warn3 = 100"]},
+                  {"math": ["u_mw_bill = 0"]}
+                ]
+              },
+              {"u_message": "Credit issued.  Balance: <u_val:mw_cents> c."},
+              {"run_eocs": "EOC_MW_LEDGER"}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Credit denied.  Check deposit, arrears, contract count and available credit."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_REPAY10",
+    "effect": [
+      {"math": ["u_mw_payment = min( u_mw_debt, u_mw_cents, 1000 )"]},
+      {
+        "if": {"math": ["u_mw_payment > 0"]},
+        "then": [
+          {
+            "if": {"u_query": "Pay <u_val:mw_payment> c toward oldest debt first?", "default": false},
+            "then": [{"run_eocs": "EOC_MW_PAY"}]
+          }
+        ],
+        "else": [{"u_message": "No debt or funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_REPAY50",
+    "effect": [
+      {"math": ["u_mw_payment = min( u_mw_debt, u_mw_cents, 5000 )"]},
+      {
+        "if": {"math": ["u_mw_payment > 0"]},
+        "then": [
+          {
+            "if": {"u_query": "Pay <u_val:mw_payment> c toward oldest debt first?", "default": false},
+            "then": [{"run_eocs": "EOC_MW_PAY"}]
+          }
+        ],
+        "else": [{"u_message": "No debt or funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_REPAY100",
+    "effect": [
+      {"math": ["u_mw_payment = min( u_mw_debt, u_mw_cents, 10000 )"]},
+      {
+        "if": {"math": ["u_mw_payment > 0"]},
+        "then": [
+          {
+            "if": {"u_query": "Pay <u_val:mw_payment> c toward oldest debt first?", "default": false},
+            "then": [{"run_eocs": "EOC_MW_PAY"}]
+          }
+        ],
+        "else": [{"u_message": "No debt or funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_REPAY0",
+    "effect": [
+      {"math": ["u_mw_payment = min( u_mw_debt, u_mw_cents )"]},
+      {
+        "if": {"math": ["u_mw_payment > 0"]},
+        "then": [
+          {
+            "if": {"u_query": "Pay <u_val:mw_payment> c toward oldest debt first?", "default": false},
+            "then": [{"run_eocs": "EOC_MW_PAY"}]
+          }
+        ],
+        "else": [{"u_message": "No debt or funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_REPAY",
+    "effect": [
+      {
+        "run_eoc_selector": ["EOC_MW_REPAY10", "EOC_MW_REPAY50", "EOC_MW_REPAY100", "EOC_MW_REPAY0"],
+        "names": ["Pay up to $10", "Pay up to $50", "Pay up to $100", "Pay as much as possible"],
+        "title": "Repay oldest first",
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SAVE_7_100",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_debt + u_mw_deposit == 0"]}, {"math": ["u_mw_cents >= 10000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Lock $100 / 7 days / 2%?  Early withdrawal costs 5%.  No borrowing during term.", "default": false},
+            "then": [
+              {"math": ["u_mw_deposit = 10000"]},
+              {"math": ["u_mw_cents -= u_mw_deposit"]},
+              {"math": ["u_mw_yield = 200"]},
+              {"math": ["u_mw_maturity = time('now') + 604800"]},
+              {"u_message": "Deposit accepted."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check balance, outstanding loans and existing deposit."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SAVE_7_500",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_debt + u_mw_deposit == 0"]}, {"math": ["u_mw_cents >= 50000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Lock $500 / 7 days / 2%?  Early withdrawal costs 5%.  No borrowing during term.", "default": false},
+            "then": [
+              {"math": ["u_mw_deposit = 50000"]},
+              {"math": ["u_mw_cents -= u_mw_deposit"]},
+              {"math": ["u_mw_yield = 1000"]},
+              {"math": ["u_mw_maturity = time('now') + 604800"]},
+              {"u_message": "Deposit accepted."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check balance, outstanding loans and existing deposit."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SAVE_7_1000",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_debt + u_mw_deposit == 0"]}, {"math": ["u_mw_cents >= 100000"]}]},
+        "then": [
+          {
+            "if": {
+              "u_query": "Lock $1000 / 7 days / 2%?  Early withdrawal costs 5%.  No borrowing during term.",
+              "default": false
+            },
+            "then": [
+              {"math": ["u_mw_deposit = 100000"]},
+              {"math": ["u_mw_cents -= u_mw_deposit"]},
+              {"math": ["u_mw_yield = 2000"]},
+              {"math": ["u_mw_maturity = time('now') + 604800"]},
+              {"u_message": "Deposit accepted."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check balance, outstanding loans and existing deposit."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SAVE_7_5000",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_debt + u_mw_deposit == 0"]}, {"math": ["u_mw_cents >= 500000"]}]},
+        "then": [
+          {
+            "if": {
+              "u_query": "Lock $5000 / 7 days / 2%?  Early withdrawal costs 5%.  No borrowing during term.",
+              "default": false
+            },
+            "then": [
+              {"math": ["u_mw_deposit = 500000"]},
+              {"math": ["u_mw_cents -= u_mw_deposit"]},
+              {"math": ["u_mw_yield = 10000"]},
+              {"math": ["u_mw_maturity = time('now') + 604800"]},
+              {"u_message": "Deposit accepted."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check balance, outstanding loans and existing deposit."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SAVE_14_100",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_debt + u_mw_deposit == 0"]}, {"math": ["u_mw_cents >= 10000"]}]},
+        "then": [
+          {
+            "if": {
+              "u_query": "Lock $100 / 14 days / 5%?  Early withdrawal costs 5%.  No borrowing during term.",
+              "default": false
+            },
+            "then": [
+              {"math": ["u_mw_deposit = 10000"]},
+              {"math": ["u_mw_cents -= u_mw_deposit"]},
+              {"math": ["u_mw_yield = 500"]},
+              {"math": ["u_mw_maturity = time('now') + 1209600"]},
+              {"u_message": "Deposit accepted."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check balance, outstanding loans and existing deposit."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SAVE_14_500",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_debt + u_mw_deposit == 0"]}, {"math": ["u_mw_cents >= 50000"]}]},
+        "then": [
+          {
+            "if": {
+              "u_query": "Lock $500 / 14 days / 5%?  Early withdrawal costs 5%.  No borrowing during term.",
+              "default": false
+            },
+            "then": [
+              {"math": ["u_mw_deposit = 50000"]},
+              {"math": ["u_mw_cents -= u_mw_deposit"]},
+              {"math": ["u_mw_yield = 2500"]},
+              {"math": ["u_mw_maturity = time('now') + 1209600"]},
+              {"u_message": "Deposit accepted."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check balance, outstanding loans and existing deposit."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SAVE_14_1000",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_debt + u_mw_deposit == 0"]}, {"math": ["u_mw_cents >= 100000"]}]},
+        "then": [
+          {
+            "if": {
+              "u_query": "Lock $1000 / 14 days / 5%?  Early withdrawal costs 5%.  No borrowing during term.",
+              "default": false
+            },
+            "then": [
+              {"math": ["u_mw_deposit = 100000"]},
+              {"math": ["u_mw_cents -= u_mw_deposit"]},
+              {"math": ["u_mw_yield = 5000"]},
+              {"math": ["u_mw_maturity = time('now') + 1209600"]},
+              {"u_message": "Deposit accepted."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check balance, outstanding loans and existing deposit."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SAVE_14_5000",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_debt + u_mw_deposit == 0"]}, {"math": ["u_mw_cents >= 500000"]}]},
+        "then": [
+          {
+            "if": {
+              "u_query": "Lock $5000 / 14 days / 5%?  Early withdrawal costs 5%.  No borrowing during term.",
+              "default": false
+            },
+            "then": [
+              {"math": ["u_mw_deposit = 500000"]},
+              {"math": ["u_mw_cents -= u_mw_deposit"]},
+              {"math": ["u_mw_yield = 25000"]},
+              {"math": ["u_mw_maturity = time('now') + 1209600"]},
+              {"u_message": "Deposit accepted."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check balance, outstanding loans and existing deposit."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SAVE_30_100",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_debt + u_mw_deposit == 0"]}, {"math": ["u_mw_cents >= 10000"]}]},
+        "then": [
+          {
+            "if": {
+              "u_query": "Lock $100 / 30 days / 12%?  Early withdrawal costs 5%.  No borrowing during term.",
+              "default": false
+            },
+            "then": [
+              {"math": ["u_mw_deposit = 10000"]},
+              {"math": ["u_mw_cents -= u_mw_deposit"]},
+              {"math": ["u_mw_yield = 1200"]},
+              {"math": ["u_mw_maturity = time('now') + 2592000"]},
+              {"u_message": "Deposit accepted."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check balance, outstanding loans and existing deposit."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SAVE_30_500",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_debt + u_mw_deposit == 0"]}, {"math": ["u_mw_cents >= 50000"]}]},
+        "then": [
+          {
+            "if": {
+              "u_query": "Lock $500 / 30 days / 12%?  Early withdrawal costs 5%.  No borrowing during term.",
+              "default": false
+            },
+            "then": [
+              {"math": ["u_mw_deposit = 50000"]},
+              {"math": ["u_mw_cents -= u_mw_deposit"]},
+              {"math": ["u_mw_yield = 6000"]},
+              {"math": ["u_mw_maturity = time('now') + 2592000"]},
+              {"u_message": "Deposit accepted."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check balance, outstanding loans and existing deposit."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SAVE_30_1000",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_debt + u_mw_deposit == 0"]}, {"math": ["u_mw_cents >= 100000"]}]},
+        "then": [
+          {
+            "if": {
+              "u_query": "Lock $1000 / 30 days / 12%?  Early withdrawal costs 5%.  No borrowing during term.",
+              "default": false
+            },
+            "then": [
+              {"math": ["u_mw_deposit = 100000"]},
+              {"math": ["u_mw_cents -= u_mw_deposit"]},
+              {"math": ["u_mw_yield = 12000"]},
+              {"math": ["u_mw_maturity = time('now') + 2592000"]},
+              {"u_message": "Deposit accepted."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check balance, outstanding loans and existing deposit."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SAVE_30_5000",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_debt + u_mw_deposit == 0"]}, {"math": ["u_mw_cents >= 500000"]}]},
+        "then": [
+          {
+            "if": {
+              "u_query": "Lock $5000 / 30 days / 12%?  Early withdrawal costs 5%.  No borrowing during term.",
+              "default": false
+            },
+            "then": [
+              {"math": ["u_mw_deposit = 500000"]},
+              {"math": ["u_mw_cents -= u_mw_deposit"]},
+              {"math": ["u_mw_yield = 60000"]},
+              {"math": ["u_mw_maturity = time('now') + 2592000"]},
+              {"u_message": "Deposit accepted."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check balance, outstanding loans and existing deposit."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SAVE",
+    "effect": [
+      {
+        "run_eoc_selector": [
+          "EOC_MW_SAVE_7_100",
+          "EOC_MW_SAVE_7_500",
+          "EOC_MW_SAVE_7_1000",
+          "EOC_MW_SAVE_7_5000",
+          "EOC_MW_SAVE_14_100",
+          "EOC_MW_SAVE_14_500",
+          "EOC_MW_SAVE_14_1000",
+          "EOC_MW_SAVE_14_5000",
+          "EOC_MW_SAVE_30_100",
+          "EOC_MW_SAVE_30_500",
+          "EOC_MW_SAVE_30_1000",
+          "EOC_MW_SAVE_30_5000"
+        ],
+        "names": [
+          "$100 / 7 days / 2%",
+          "$500 / 7 days / 2%",
+          "$1000 / 7 days / 2%",
+          "$5000 / 7 days / 2%",
+          "$100 / 14 days / 5%",
+          "$500 / 14 days / 5%",
+          "$1000 / 14 days / 5%",
+          "$5000 / 14 days / 5%",
+          "$100 / 30 days / 12%",
+          "$500 / 30 days / 12%",
+          "$1000 / 30 days / 12%",
+          "$5000 / 30 days / 12%"
+        ],
+        "title": "Fixed deposits",
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BREAK",
+    "effect": [
+      {
+        "if": {"math": ["u_mw_deposit > 0"]},
+        "then": [
+          {
+            "if": {"u_query": "Withdraw early for 95% of principal?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents += u_mw_deposit * 95 / 100"]},
+              {"math": ["u_mw_deposit = 0"]},
+              {"math": ["u_mw_yield = 0"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "No active deposit."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_INSURE",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_cents >= 15000"]}, {"math": ["u_mw_cover <= time('now')"]}]},
+        "then": [
+          {
+            "if": {
+              "u_query": "Pay 15000c for seven days of single-use emergency care?  At 30% head or torso HP, restore both to at least 60%.  No resurrection.",
+              "default": false
+            },
+            "then": [
+              {"math": ["u_mw_cents -= 15000"]},
+              {"math": ["u_mw_services += 15000"]},
+              {"math": ["u_mw_cover = time('now') + 604800"]},
+              {"u_message": "Policy active."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Already insured or insufficient balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_CLAIM",
+    "effect": [
+      {"math": ["u_mw_cover = 0"]},
+      {"math": ["u_mw_claims += 1"]},
+      {"math": ["u_hp( 'head' ) = max( u_hp( 'head' ), ceil( u_hp_max( 'head' ) * 0.6 ) )"]},
+      {"math": ["u_hp( 'torso' ) = max( u_hp( 'torso' ), ceil( u_hp_max( 'torso' ) * 0.6 ) )"]},
+      {"u_message": "Emergency policy used."}
+    ],
+    "eoc_type": "EVENT",
+    "required_event": "character_takes_damage",
+    "condition": {
+      "and": [
+        "u_is_avatar",
+        {
+          "and": [{"math": ["u_mw_cover > time('now')"]}, {"math": ["u_hp( 'head' ) > 0"]}, {"math": ["u_hp( 'torso' ) > 0"]}]
+        },
+        {
+          "or": [
+            {"math": ["u_hp( 'head' ) <= 0.3 * u_hp_max( 'head' )"]},
+            {"math": ["u_hp( 'torso' ) <= 0.3 * u_hp_max( 'torso' )"]}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BANK",
+    "effect": [
+      {"run_eocs": "EOC_MW_LEDGER"},
+      {"math": ["u_mw_term = u_mw_deposit > 0 ? ceil( ( u_mw_maturity - time('now') ) / 3600 ) : 0"]},
+      {"math": ["u_mw_policy = max( 0, ceil( ( u_mw_cover - time('now') ) / 3600 ) )"]},
+      {
+        "u_message": "Debt <u_val:mw_debt> c.  Overdue: <u_val:mw_late>.  Credit room <u_val:mw_room> c.  Deposit <u_val:mw_deposit> c (+<u_val:mw_yield> c, <u_val:mw_term> h).  Insurance <u_val:mw_policy> h."
+      },
+      {"if": {"math": ["u_mw_d1 > 0"]}, "then": [{"u_message": "Loan 1: <u_val:mw_d1> c, <u_val:mw_hours1> h remaining."}]},
+      {"if": {"math": ["u_mw_d2 > 0"]}, "then": [{"u_message": "Loan 2: <u_val:mw_d2> c, <u_val:mw_hours2> h remaining."}]},
+      {"if": {"math": ["u_mw_d3 > 0"]}, "then": [{"u_message": "Loan 3: <u_val:mw_d3> c, <u_val:mw_hours3> h remaining."}]},
+      {"run_eocs": "EOC_MW_FINANCE"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FINANCE",
+    "effect": [
+      {
+        "run_eoc_selector": ["EOC_MW_CREDIT", "EOC_MW_REPAY", "EOC_MW_SAVE", "EOC_MW_BREAK", "EOC_MW_INSURE"],
+        "names": ["Borrow", "Repay", "Fixed deposit", "Withdraw early", "Emergency insurance"],
+        "title": "Meridian Banking (see message log for balances)",
+        "allow_cancel": true
+      }
+    ]
+  }
+]

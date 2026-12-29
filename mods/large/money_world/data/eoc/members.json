@@ -1,0 +1,742 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_HOME_WAREHOUSE",
+    "effect": [
+      {
+        "if": {"u_query": "Buy 20 planks and 200 nails for 6000c?  Balance: <u_val:mw_cents>c.", "default": false},
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_mw_cents >= 6000"]}]},
+            "then": [
+              {"math": ["u_mw_cents -= 6000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 6000"]},
+              {"u_spawn_item": "2x4", "count": 20, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "nail", "count": 200, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Meridian building supplies: 6000c paid.  Balance: <u_val:mw_cents>c.", "type": "good"}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FIND_WAREHOUSE",
+    "effect": [
+      {"math": ["u_mw_fee = 5000 * ( 1 - u_mw_black )"]},
+      {
+        "if": {"math": ["u_mw_cents >= u_mw_fee"]},
+        "then": [
+          {
+            "if": {"u_query": "Search for warehouse for <u_val:mw_fee> c on success?", "default": false},
+            "then": [
+              {
+                "u_location_variable": {"context_val": "facility"},
+                "target_params": {"om_terrain": "mw_warehouse", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+                "true_eocs": ["EOC_MW_FOUND"],
+                "false_eocs": ["EOC_MW_MISSING"]
+              }
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FIND_SECURITY",
+    "effect": [
+      {"math": ["u_mw_fee = 5000 * ( 1 - u_mw_black )"]},
+      {
+        "if": {"math": ["u_mw_cents >= u_mw_fee"]},
+        "then": [
+          {
+            "if": {"u_query": "Search for security for <u_val:mw_fee> c on success?", "default": false},
+            "then": [
+              {
+                "u_location_variable": {"context_val": "facility"},
+                "target_params": {"om_terrain": "mw_security", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+                "true_eocs": ["EOC_MW_FOUND"],
+                "false_eocs": ["EOC_MW_MISSING"]
+              }
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_HOME_MEDICAL",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Restore all body parts to full HP and clear pain for 20000c?  Balance: <u_val:mw_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {"math": ["u_mw_cents >= 20000"]},
+                {
+                  "or": [
+                    {"math": ["u_hp( 'head' ) < u_hp_max( 'head' )"]},
+                    {"math": ["u_hp( 'torso' ) < u_hp_max( 'torso' )"]},
+                    {"math": ["u_hp( 'arm_l' ) < u_hp_max( 'arm_l' )"]},
+                    {"math": ["u_hp( 'arm_r' ) < u_hp_max( 'arm_r' )"]},
+                    {"math": ["u_hp( 'leg_l' ) < u_hp_max( 'leg_l' )"]},
+                    {"math": ["u_hp( 'leg_r' ) < u_hp_max( 'leg_r' )"]},
+                    {"math": ["u_pain() > 0"]}
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {"math": ["u_mw_cents -= 20000"]},
+              {"math": ["u_mw_services += 20000"]},
+              {"math": ["u_hp( 'head' ) = u_hp_max( 'head' )"]},
+              {"math": ["u_hp( 'torso' ) = u_hp_max( 'torso' )"]},
+              {"math": ["u_hp( 'arm_l' ) = u_hp_max( 'arm_l' )"]},
+              {"math": ["u_hp( 'arm_r' ) = u_hp_max( 'arm_r' )"]},
+              {"math": ["u_hp( 'leg_l' ) = u_hp_max( 'leg_l' )"]},
+              {"math": ["u_hp( 'leg_r' ) = u_hp_max( 'leg_r' )"]},
+              {"math": ["u_pain() = 0"]},
+              {"u_message": "Meridian advanced clinic: 20000c paid.  Balance: <u_val:mw_cents>c.", "type": "good"}
+            ],
+            "else": [{"u_message": "No injuries or pain, or insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FIND_MEDICAL",
+    "effect": [
+      {"math": ["u_mw_fee = 5000 * ( 1 - u_mw_black )"]},
+      {
+        "if": {"math": ["u_mw_cents >= u_mw_fee"]},
+        "then": [
+          {
+            "if": {"u_query": "Search for medical for <u_val:mw_fee> c on success?", "default": false},
+            "then": [
+              {
+                "u_location_variable": {"context_val": "facility"},
+                "target_params": {"om_terrain": "mw_medical", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+                "true_eocs": ["EOC_MW_FOUND"],
+                "false_eocs": ["EOC_MW_MISSING"]
+              }
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FIND_BRANCH",
+    "effect": [
+      {"math": ["u_mw_fee = 5000 * ( 1 - u_mw_black )"]},
+      {
+        "if": {"math": ["u_mw_cents >= u_mw_fee"]},
+        "then": [
+          {
+            "if": {"u_query": "Search for branch for <u_val:mw_fee> c on success?", "default": false},
+            "then": [
+              {
+                "u_location_variable": {"context_val": "facility"},
+                "target_params": {"om_terrain": "mw_branch_1", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+                "true_eocs": ["EOC_MW_FOUND"],
+                "false_eocs": ["EOC_MW_MISSING"]
+              }
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FIND_ATM_CORNER",
+    "effect": [
+      {"math": ["u_mw_fee = 5000 * ( 1 - u_mw_black )"]},
+      {
+        "if": {"math": ["u_mw_cents >= u_mw_fee"]},
+        "then": [
+          {
+            "if": {"u_query": "Search for atm corner for <u_val:mw_fee> c on success?", "default": false},
+            "then": [
+              {
+                "u_location_variable": {"context_val": "facility"},
+                "target_params": {"om_terrain": "mw_atm_corner", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+                "true_eocs": ["EOC_MW_FOUND"],
+                "false_eocs": ["EOC_MW_MISSING"]
+              }
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FIND_LOCAL_BRANCH",
+    "effect": [
+      {"math": ["u_mw_fee = 5000 * ( 1 - u_mw_black )"]},
+      {
+        "if": {"math": ["u_mw_cents >= u_mw_fee"]},
+        "then": [
+          {
+            "if": {"u_query": "Search for local branch for <u_val:mw_fee> c on success?", "default": false},
+            "then": [
+              {
+                "u_location_variable": {"context_val": "facility"},
+                "target_params": {"om_terrain": "mw_local_branch", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+                "true_eocs": ["EOC_MW_FOUND"],
+                "false_eocs": ["EOC_MW_MISSING"]
+              }
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FIND_DRIVE_THROUGH",
+    "effect": [
+      {"math": ["u_mw_fee = 5000 * ( 1 - u_mw_black )"]},
+      {
+        "if": {"math": ["u_mw_cents >= u_mw_fee"]},
+        "then": [
+          {
+            "if": {"u_query": "Search for drive through for <u_val:mw_fee> c on success?", "default": false},
+            "then": [
+              {
+                "u_location_variable": {"context_val": "facility"},
+                "target_params": {"om_terrain": "mw_drive_through", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+                "true_eocs": ["EOC_MW_FOUND"],
+                "false_eocs": ["EOC_MW_MISSING"]
+              }
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FIND_DATACENTER",
+    "effect": [
+      {"math": ["u_mw_fee = 5000 * ( 1 - u_mw_black )"]},
+      {
+        "if": {"math": ["u_mw_cents >= u_mw_fee"]},
+        "then": [
+          {
+            "if": {"u_query": "Search for datacenter for <u_val:mw_fee> c on success?", "default": false},
+            "then": [
+              {
+                "u_location_variable": {"context_val": "facility"},
+                "target_params": {"om_terrain": "mw_datacenter_f1_0_0", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+                "true_eocs": ["EOC_MW_FOUND"],
+                "false_eocs": ["EOC_MW_MISSING"]
+              }
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FIND_EXCHANGE",
+    "effect": [
+      {"math": ["u_mw_fee = 5000 * ( 1 - u_mw_black )"]},
+      {
+        "if": {"math": ["u_mw_cents >= u_mw_fee"]},
+        "then": [
+          {
+            "if": {"u_query": "Search for exchange for <u_val:mw_fee> c on success?", "default": false},
+            "then": [
+              {
+                "u_location_variable": {"context_val": "facility"},
+                "target_params": {"om_terrain": "mw_exchange", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+                "true_eocs": ["EOC_MW_FOUND"],
+                "false_eocs": ["EOC_MW_MISSING"]
+              }
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FIND_CENTRAL",
+    "effect": [
+      {"math": ["u_mw_fee = 5000 * ( 1 - u_mw_black )"]},
+      {
+        "if": {"math": ["u_mw_cents >= u_mw_fee"]},
+        "then": [
+          {
+            "if": {"u_query": "Search for central for <u_val:mw_fee> c on success?", "default": false},
+            "then": [
+              {
+                "u_location_variable": {"context_val": "facility"},
+                "target_params": {"om_terrain": "mw_central_f1_0_0", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+                "true_eocs": ["EOC_MW_FOUND"],
+                "false_eocs": ["EOC_MW_MISSING"]
+              }
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FIND_HQ",
+    "effect": [
+      {"math": ["u_mw_fee = 5000 * ( 1 - u_mw_black )"]},
+      {
+        "if": {"math": ["u_mw_cents >= u_mw_fee"]},
+        "then": [
+          {
+            "if": {"u_query": "Search for hq for <u_val:mw_fee> c on success?", "default": false},
+            "then": [
+              {
+                "u_location_variable": {"context_val": "facility"},
+                "target_params": {"om_terrain": "mw_hq_f1_1_1", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+                "true_eocs": ["EOC_MW_FOUND"],
+                "false_eocs": ["EOC_MW_MISSING"]
+              }
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FOUND",
+    "effect": [
+      {"reveal_map": {"context_val": "facility"}, "radius": 2},
+      {"math": ["u_mw_cents -= u_mw_fee"]},
+      {"math": ["u_mw_services += u_mw_fee"]},
+      {"u_message": "Location revealed.  Paid <u_val:mw_fee> c."}
+    ]
+  },
+  {"type": "effect_on_condition", "id": "EOC_MW_MISSING", "effect": [{"u_message": "No new location found.  No charge."}]},
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_FIND",
+    "effect": [
+      {
+        "run_eoc_selector": [
+          "EOC_MW_FIND_WAREHOUSE",
+          "EOC_MW_FIND_SECURITY",
+          "EOC_MW_FIND_MEDICAL",
+          "EOC_MW_FIND_BRANCH",
+          "EOC_MW_FIND_ATM_CORNER",
+          "EOC_MW_FIND_LOCAL_BRANCH",
+          "EOC_MW_FIND_DRIVE_THROUGH",
+          "EOC_MW_FIND_DATACENTER",
+          "EOC_MW_FIND_EXCHANGE",
+          "EOC_MW_FIND_CENTRAL",
+          "EOC_MW_FIND_HQ"
+        ],
+        "names": [
+          "Warehouse",
+          "Security",
+          "Medical",
+          "Branch",
+          "Atm Corner",
+          "Local Branch",
+          "Drive Through",
+          "Datacenter",
+          "Exchange",
+          "Central",
+          "Hq"
+        ],
+        "title": "Unseen facilities within 180 tiles",
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_PASSPORT",
+    "effect": [
+      {
+        "math": [
+          "u_mw_visits = u_mw_warehouse_visit + u_mw_security_visit + u_mw_medical_visit + u_mw_branch_visit + u_mw_atm_corner_visit + u_mw_local_branch_visit + u_mw_drive_through_visit + u_mw_datacenter_visit + u_mw_exchange_visit + u_mw_central_visit + u_mw_hq_visit"
+        ]
+      },
+      {"u_message": "Passport: <u_val:mw_visits> / 11.  Rewards at 1, 3, 5, 8 and 11 sites."},
+      {"if": {"math": ["u_mw_warehouse_visit == 0"]}, "then": [{"u_message": "Missing: warehouse"}]},
+      {"if": {"math": ["u_mw_security_visit == 0"]}, "then": [{"u_message": "Missing: security"}]},
+      {"if": {"math": ["u_mw_medical_visit == 0"]}, "then": [{"u_message": "Missing: medical"}]},
+      {"if": {"math": ["u_mw_branch_visit == 0"]}, "then": [{"u_message": "Missing: branch"}]},
+      {"if": {"math": ["u_mw_atm_corner_visit == 0"]}, "then": [{"u_message": "Missing: atm corner"}]},
+      {"if": {"math": ["u_mw_local_branch_visit == 0"]}, "then": [{"u_message": "Missing: local branch"}]},
+      {"if": {"math": ["u_mw_drive_through_visit == 0"]}, "then": [{"u_message": "Missing: drive through"}]},
+      {"if": {"math": ["u_mw_datacenter_visit == 0"]}, "then": [{"u_message": "Missing: datacenter"}]},
+      {"if": {"math": ["u_mw_exchange_visit == 0"]}, "then": [{"u_message": "Missing: exchange"}]},
+      {"if": {"math": ["u_mw_central_visit == 0"]}, "then": [{"u_message": "Missing: central"}]},
+      {"if": {"math": ["u_mw_hq_visit == 0"]}, "then": [{"u_message": "Missing: hq"}]},
+      {
+        "if": {
+          "or": [
+            {"and": [{"math": ["u_mw_visits >= 1"]}, {"math": ["u_mw_reward1 == 0"]}]},
+            {"and": [{"math": ["u_mw_visits >= 3"]}, {"math": ["u_mw_reward3 == 0"]}]},
+            {"and": [{"math": ["u_mw_visits >= 5"]}, {"math": ["u_mw_reward5 == 0"]}]},
+            {"and": [{"math": ["u_mw_visits >= 8"]}, {"math": ["u_mw_reward8 == 0"]}]},
+            {"and": [{"math": ["u_mw_visits >= 11"]}, {"math": ["u_mw_reward11 == 0"]}]}
+          ]
+        },
+        "then": [
+          {
+            "if": {"u_query": "Claim all available rewards?", "default": false},
+            "then": [
+              {
+                "if": {"and": [{"math": ["u_mw_visits >= 1"]}, {"math": ["u_mw_reward1 == 0"]}]},
+                "then": [{"u_message": "Passport: Visitor"}, {"math": ["u_mw_reward1 = 1"]}]
+              },
+              {
+                "if": {"and": [{"math": ["u_mw_visits >= 3"]}, {"math": ["u_mw_reward3 == 0"]}]},
+                "then": [
+                  {"u_message": "Passport: Traveler"},
+                  {"math": ["u_mw_reward3 = 1"]},
+                  {"u_spawn_item": "backpack", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+                  {"u_spawn_item": "binoculars", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+                  {"u_spawn_item": "bandages", "count": 5, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+                  {"u_spawn_item": "jerky", "count": 8, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+                  {"u_spawn_item": "crackers", "count": 8, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+                ]
+              },
+              {
+                "if": {"and": [{"math": ["u_mw_visits >= 5"]}, {"math": ["u_mw_reward5 == 0"]}]},
+                "then": [
+                  {"u_message": "Passport: Explorer"},
+                  {"math": ["u_mw_reward5 = 1"]},
+                  {"u_spawn_item": "mw_explorer", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+                ]
+              },
+              {
+                "if": {"and": [{"math": ["u_mw_visits >= 8"]}, {"math": ["u_mw_reward8 == 0"]}]},
+                "then": [
+                  {"u_message": "Passport: Pioneer"},
+                  {"math": ["u_mw_reward8 = 1"]},
+                  {"math": ["u_mw_voucher = 1"]},
+                  {"u_message": "Your next sledgehammer lease is free."}
+                ]
+              },
+              {
+                "if": {"and": [{"math": ["u_mw_visits >= 11"]}, {"math": ["u_mw_reward11 == 0"]}]},
+                "then": [
+                  {"u_message": "Passport: Meridian Ambassador"},
+                  {"math": ["u_mw_reward11 = 1"]},
+                  {"u_spawn_item": "mw_ambassador", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+                ]
+              }
+            ]
+          }
+        ],
+        "else": [{"u_message": "No pending rewards."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_STATS",
+    "effect": [
+      {
+        "math": [
+          "u_mw_visits = u_mw_warehouse_visit + u_mw_security_visit + u_mw_medical_visit + u_mw_branch_visit + u_mw_atm_corner_visit + u_mw_local_branch_visit + u_mw_drive_through_visit + u_mw_datacenter_visit + u_mw_exchange_visit + u_mw_central_visit + u_mw_hq_visit"
+        ]
+      },
+      {"run_eocs": "EOC_MW_LEDGER"},
+      {"math": ["u_mw_total_sold += 0"]},
+      {"math": ["u_mw_branch_sales += 0"]},
+      {"math": ["u_mw_mobile_sales += 0"]},
+      {"math": ["u_mw_purchases += 0"]},
+      {"math": ["u_mw_spent += 0"]},
+      {"math": ["u_mw_leases += 0"]},
+      {"math": ["u_mw_services += 0"]},
+      {"math": ["u_mw_borrowed += 0"]},
+      {"math": ["u_mw_paid += 0"]},
+      {"math": ["u_mw_debt += 0"]},
+      {"math": ["u_mw_interest += 0"]},
+      {"math": ["u_mw_claims += 0"]},
+      {"math": ["u_mw_raids += 0"]},
+      {"math": ["u_mw_visits += 0"]},
+      {"u_message": "Total Sold: <u_val:mw_total_sold>"},
+      {"u_message": "Branch Sales: <u_val:mw_branch_sales>"},
+      {"u_message": "Mobile Sales: <u_val:mw_mobile_sales>"},
+      {"u_message": "Purchases: <u_val:mw_purchases>"},
+      {"u_message": "Spent: <u_val:mw_spent>"},
+      {"u_message": "Leases: <u_val:mw_leases>"},
+      {"u_message": "Services: <u_val:mw_services>"},
+      {"u_message": "Borrowed: <u_val:mw_borrowed>"},
+      {"u_message": "Paid: <u_val:mw_paid>"},
+      {"u_message": "Debt: <u_val:mw_debt>"},
+      {"u_message": "Interest: <u_val:mw_interest>"},
+      {"u_message": "Claims: <u_val:mw_claims>"},
+      {"u_message": "Raids: <u_val:mw_raids>"},
+      {"u_message": "Visits: <u_val:mw_visits>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_PATHFINDER",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 150000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Pathfinder / 150000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 150000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 150000"]},
+              {"u_spawn_item": "mw_pathfinder", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_TITAN",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 250000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Titan / 250000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 250000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 250000"]},
+              {"u_spawn_item": "mw_titan", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_LIFELINE",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 100000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Lifeline / 100000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 100000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 100000"]},
+              {"u_spawn_item": "mw_lifeline", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "bandages", "count": 30, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "disinfectant", "count": 5, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "antibiotics", "count": 20, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_FORTRESS",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 350000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Fortress / 350000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 350000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 350000"]},
+              {"u_spawn_item": "mw_fortress", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_OVERDRIVE",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 150000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Overdrive / 150000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 150000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 150000"]},
+              {"u_spawn_item": "mw_overdrive", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_WORKSHOP",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 500000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Workshop / 500000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 500000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 500000"]},
+              {"u_spawn_item": "mw_workshop", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "mw_salvager", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "multitool", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_BLACK_CARD",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 1000000"]}, {"math": ["u_mw_black == 0"]}]},
+        "then": [
+          {
+            "if": {
+              "u_query": "Buy Black Card / 1000000c?  Permanent 10% off regular products and free location searches.",
+              "default": false
+            },
+            "then": [
+              {"math": ["u_mw_cents -= 1000000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 1000000"]},
+              {"math": ["u_mw_black = 1"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_HOME_MEDICAL",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 300000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Home Medical / 300000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 300000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 300000"]},
+              {"u_spawn_item": "mw_home_medical", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_HOME_WAREHOUSE",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 250000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Home Warehouse / 250000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 250000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 250000"]},
+              {"u_spawn_item": "mw_home_warehouse", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK",
+    "effect": [
+      {
+        "run_eoc_selector": [
+          "EOC_MW_BLACK_PATHFINDER",
+          "EOC_MW_BLACK_TITAN",
+          "EOC_MW_BLACK_LIFELINE",
+          "EOC_MW_BLACK_FORTRESS",
+          "EOC_MW_BLACK_OVERDRIVE",
+          "EOC_MW_BLACK_WORKSHOP",
+          "EOC_MW_BLACK_BLACK_CARD",
+          "EOC_MW_BLACK_HOME_MEDICAL",
+          "EOC_MW_BLACK_HOME_WAREHOUSE"
+        ],
+        "names": [
+          "Pathfinder / 150000c",
+          "Titan / 250000c",
+          "Lifeline / 100000c",
+          "Fortress / 350000c",
+          "Overdrive / 150000c",
+          "Workshop / 500000c",
+          "Black Card / 1000000c",
+          "Home Medical / 300000c",
+          "Home Warehouse / 250000c"
+        ],
+        "title": "Black Series / Tier 4",
+        "allow_cancel": true
+      }
+    ]
+  }
+]

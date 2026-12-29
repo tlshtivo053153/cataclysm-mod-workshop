@@ -24,7 +24,7 @@ def test_sale_scans_and_preview():
                 ]
                 mode = "quote"
             scans[mode][json.dumps(action["search_data"]), tuple(action["true_eocs"])] += 1
-    assert len(scans["all"]) == sum(scans["all"].values()) == 8
+    assert len(scans["all"]) == sum(scans["all"].values()) == 13
     assert scans["all"] == scans["manual_mult"] == scans["quote"]
     by_id = {e["id"]: e["effect"] for e in sales}
     assert by_id["EOC_MW_START_QUOTE"] == by_id["EOC_MW_ALL_MATS"][:4]
@@ -50,7 +50,7 @@ def test_catalog_prices_and_resale():
             products.add(data["item_id"])
             assert f"{data['price']}c" in menu["names"][index]
             assert entry["condition"]["and"] == [
-                {"math": [f"u_mw_cents >= {data['price']}"]},
+                {"math": [f"u_mw_cents >= floor( {data['price']} * ( 10 - u_mw_black ) / 10 )"]},
                 {"math": [f"u_mw_rank >= {data['rank']}"]},
             ]
     assert len(products) == 44
@@ -140,3 +140,37 @@ def test_exchange_and_home_atm():
     items = json.loads((DATA / "items/meridian.json").read_text())
     atm = next(i for i in items if i["id"] == "mw_home_atm")
     assert atm["use_action"] == {"type": "deploy_furn", "furn_type": "f_mw_atm"}
+
+
+def test_banking_and_collections():
+    bank = {e["id"]: e for e in json.loads((DATA / "eoc/banking.json").read_text())}
+    clock = bank["EOC_MW_CLOCK"]
+    assert clock["recurrence"] == 600
+    raid = clock["effect"][-1]
+    assert "u_is_outside" in raid["if"]["and"]
+    (spawn,) = raid["then"]
+    assert spawn["real_count"] == {"u_val": "mw_late"}
+    assert spawn["outdoor_only"] and "false_eocs" not in spawn
+    assert {"math": ["u_mw_raid = time('now') + 86400"]} in bank[spawn["true_eocs"][0]]["effect"]
+    sign = json.dumps(bank["EOC_MW_SIGN"])
+    pay = json.dumps(bank["EOC_MW_PAY"])
+    for slot in range(1, 4):
+        assert f"u_mw_due{slot} = time('now') + 1209600" in sign
+        assert f"u_mw_d{slot} -= _part" in pay
+    assert pay.index("d1 -=") < pay.index("d2 -=") < pay.index("d3 -=")
+    assert "u_mw_total_sold" not in json.dumps(bank)
+
+
+def test_passport_and_home_terminals():
+    members = {e["id"]: e for e in json.loads((DATA / "eoc/members.json").read_text())}
+    terminals = {e["id"]: e for e in json.loads((DATA / "eoc/terminals.json").read_text())}
+    sites = members["EOC_MW_FIND"]["effect"][0]["run_eoc_selector"]
+    assert len(set(sites)) == 11
+    for site in sites:
+        terminal = terminals[site.replace("FIND_", "")]
+        assert "_visit = 1" in json.dumps(terminal)
+        assert "u_mw_cents -=" not in json.dumps(members[site])
+    for site in ("WAREHOUSE", "MEDICAL"):
+        home = members["EOC_MW_HOME_" + site]["effect"]
+        assert home == terminals["EOC_MW_" + site]["effect"][-1:]
+        assert "_visit" not in json.dumps(home)

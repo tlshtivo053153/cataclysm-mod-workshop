@@ -3,6 +3,7 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_WAREHOUSE",
     "effect": [
+      {"math": ["u_mw_warehouse_visit = 1"]},
       {
         "if": {"u_query": "Buy 20 planks and 200 nails for 6000c?  Balance: <u_val:mw_cents>c.", "default": false},
         "then": [
@@ -10,6 +11,8 @@
             "if": {"and": [{"math": ["u_mw_cents >= 6000"]}]},
             "then": [
               {"math": ["u_mw_cents -= 6000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 6000"]},
               {"u_spawn_item": "2x4", "count": 20, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_spawn_item": "nail", "count": 200, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_message": "Meridian building supplies: 6000c paid.  Balance: <u_val:mw_cents>c.", "type": "good"}
@@ -24,6 +27,7 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_SECURITY",
     "effect": [
+      {"math": ["u_mw_security_visit = 1"]},
       {
         "if": {"u_query": "Buy a riot armor suit and a riot helmet for 30000c?  Balance: <u_val:mw_cents>c.", "default": false},
         "then": [
@@ -31,6 +35,8 @@
             "if": {"and": [{"math": ["u_mw_cents >= 30000"]}]},
             "then": [
               {"math": ["u_mw_cents -= 30000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 30000"]},
               {"u_spawn_item": "armor_riot", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_spawn_item": "helmet_riot", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_message": "Meridian security equipment: 30000c paid.  Balance: <u_val:mw_cents>c.", "type": "good"}
@@ -45,8 +51,12 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_MEDICAL",
     "effect": [
+      {"math": ["u_mw_medical_visit = 1"]},
       {
-        "if": {"u_query": "Restore all body parts to full HP and clear pain for 20000c?  Balance: <u_val:mw_cents>c.", "default": false},
+        "if": {
+          "u_query": "Restore all body parts to full HP and clear pain for 20000c?  Balance: <u_val:mw_cents>c.",
+          "default": false
+        },
         "then": [
           {
             "if": {
@@ -67,6 +77,7 @@
             },
             "then": [
               {"math": ["u_mw_cents -= 20000"]},
+              {"math": ["u_mw_services += 20000"]},
               {"math": ["u_hp( 'head' ) = u_hp_max( 'head' )"]},
               {"math": ["u_hp( 'torso' ) = u_hp_max( 'torso' )"]},
               {"math": ["u_hp( 'arm_l' ) = u_hp_max( 'arm_l' )"]},
@@ -86,6 +97,7 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BRANCH",
     "effect": [
+      {"math": ["u_mw_branch_visit = 1"]},
       {
         "if": {
           "u_query": "Welcome to Meridian.  Our human staff are on indefinite leave.  Buy 5 x bandages, 4 x crackers, 4 x jerky for 1200c?  Balance: <u_val:mw_cents>c.",
@@ -96,6 +108,8 @@
             "if": {"and": [{"math": ["u_mw_cents >= 1200"]}]},
             "then": [
               {"math": ["u_mw_cents -= 1200"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 1200"]},
               {"u_spawn_item": "bandages", "count": 5, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_spawn_item": "crackers", "count": 4, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_spawn_item": "jerky", "count": 4, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
@@ -111,6 +125,7 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_ATM_CORNER",
     "effect": [
+      {"math": ["u_mw_atm_corner_visit = 1"]},
       {
         "if": {
           "u_query": "Emergency memo: keep the kiosks stocked even if the roads close.  Buy 2 x jerky, 2 x crackers for 500c?  Balance: <u_val:mw_cents>c.",
@@ -121,6 +136,8 @@
             "if": {"and": [{"math": ["u_mw_cents >= 500"]}]},
             "then": [
               {"math": ["u_mw_cents -= 500"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 500"]},
               {"u_spawn_item": "jerky", "count": 2, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_spawn_item": "crackers", "count": 2, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_message": "Paid 500c.  Balance: <u_val:mw_cents>c."}
@@ -135,6 +152,7 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_LOCAL_BRANCH",
     "effect": [
+      {"math": ["u_mw_local_branch_visit = 1"]},
       {
         "if": {
           "u_query": "Maintenance request: the vault door still sticks.  Try the handle first.  Buy 1 x hammer, 1 x screwdriver, 1 x pliers for 3500c?  Balance: <u_val:mw_cents>c.",
@@ -145,6 +163,8 @@
             "if": {"and": [{"math": ["u_mw_cents >= 3500"]}]},
             "then": [
               {"math": ["u_mw_cents -= 3500"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 3500"]},
               {"u_spawn_item": "hammer", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_spawn_item": "screwdriver", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_spawn_item": "pliers", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
@@ -160,6 +180,7 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_DRIVE_THROUGH",
     "effect": [
+      {"math": ["u_mw_drive_through_visit = 1"]},
       {
         "if": {
           "u_query": "Traffic advisory: abandoned vehicles may be repossessed.  Buy 1 x bottle jack, 1 x wrench for 9500c?  Balance: <u_val:mw_cents>c.",
@@ -170,6 +191,8 @@
             "if": {"and": [{"math": ["u_mw_cents >= 9500"]}]},
             "then": [
               {"math": ["u_mw_cents -= 9500"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 9500"]},
               {"u_spawn_item": "jack", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_spawn_item": "wrench", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_message": "Paid 9500c.  Balance: <u_val:mw_cents>c."}
@@ -184,6 +207,7 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_DATACENTER",
     "effect": [
+      {"math": ["u_mw_datacenter_visit = 1"]},
       {
         "if": {
           "u_query": "Server log: government link lost.  Billing systems operational.  Buy 1 x multitool, 1 x soldering iron, 2 x small tool battery for 18000c?  Balance: <u_val:mw_cents>c.",
@@ -194,6 +218,8 @@
             "if": {"and": [{"math": ["u_mw_cents >= 18000"]}]},
             "then": [
               {"math": ["u_mw_cents -= 18000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 18000"]},
               {"u_spawn_item": "multitool", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_spawn_item": "soldering_iron", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_spawn_item": "heavy_battery_cell", "count": 2, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
@@ -241,6 +267,7 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_EXCHANGE",
     "effect": [
+      {"math": ["u_mw_exchange_visit = 1"]},
       {"math": ["u_mw_branch = 1"]},
       {"run_eocs": "EOC_MW_REFRESH_RANK"},
       {
@@ -256,6 +283,7 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_CENTRAL",
     "effect": [
+      {"math": ["u_mw_central_visit = 1"]},
       {"run_eocs": "EOC_MW_REFRESH_RANK"},
       {
         "if": {
@@ -267,6 +295,8 @@
             "if": {"and": [{"math": ["u_mw_cents >= 250000"]}, {"math": ["u_mw_rank >= 4"]}]},
             "then": [
               {"math": ["u_mw_cents -= 250000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 250000"]},
               {"u_spawn_item": "mw_home_atm", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_message": "Paid 250000c.  Balance: <u_val:mw_cents>c."}
             ],
@@ -292,6 +322,8 @@
             "if": {"and": [{"math": ["u_mw_cents >= 220000"]}, {"math": ["u_mw_rank >= 4"]}]},
             "then": [
               {"math": ["u_mw_cents -= 220000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 220000"]},
               {"u_spawn_item": "mw_home_atm", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
               {"u_message": "Paid 220000c.  Balance: <u_val:mw_cents>c."}
             ],
