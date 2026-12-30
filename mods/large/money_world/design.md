@@ -35,7 +35,7 @@
 | EOC | `EOC_MW_REFRESH_RANK` | ランク更新 |
 | EOC | `EOC_MW_OPEN_MOBILE` / `EOC_MW_OPEN_BRANCH` | 入口（携帯/支店） |
 | EOC | `EOC_MW_MENU` / `EOC_MW_SHOP` / 系 | メニュー・ショップ・カテゴリ |
-| EOC | `EOC_MW_SELL_MATS` / `EOC_MW_SELL_AMMO` / `EOC_MW_SELL_DO_WEIGHT` / `EOC_MW_SELL_DO` | 換金4系統のうちMATS/AMMO＋単価DO（MATSは素材80品をrate flag 3種で絞り込み。単価DOは重量式 `_value = max(1, floor(n_weight()/1000 × K))`、KはEXOTIC 4.0 / ALLOY 0.12 / 既定BULK 0.04。旧 `EOC_MW_SELL_DO` はAMMO専用として `_value=_count*2` 固定で存続。個別・一括ともに地面のみを `u_map_run_item_eocs` で検索し同一DOを流用） |
+| EOC | `EOC_MW_SELL_MATS` / `EOC_MW_SELL_AMMO` / `EOC_MW_SELL_DO_WEIGHT` / `EOC_MW_SELL_DO` | 換金4系統のうちMATS/AMMO＋単価DO（MATSは素材120品をrate flag 3種で絞り込み。単価DOは重量式 `_value = max(1, floor(n_weight()/1000 × K))`、KはEXOTIC 4.0 / ALLOY 0.12 / 既定BULK 0.04。旧 `EOC_MW_SELL_DO` はAMMO専用として `_value=_count*2` 固定で存続。個別・一括ともに地面のみを `u_map_run_item_eocs` で検索し同一DOを流用） |
 | EOC | `EOC_MW_SELL_CHEAP` / `EOC_MW_SELL_DO_CHEAP` | 砂・紙の換金wrapper＋DO（50 charges = 1c、不足時は保持） |
 | EOC | `EOC_MW_SELL_VALUABLES` | 貴重品の親セレクタ（Platinum / Diamond / Gems / Gold / Back、単一effectのみ） |
 | EOC | `EOC_MW_SELL_PLATINUM` / `EOC_MW_SELL_DO_PLATINUM` | プラチナ換金wrapper＋DO（1000c/charge） |
@@ -95,7 +95,7 @@
 - [x] `external/cdda/data/json/recipes/recipe_others.json` — `activity_level` 記法確認
 - [x] `external/cdda/doc/JSON/EFFECT_ON_CONDITION.md` — `u_spawn_item` flags / `u_cast_spell` true/false / `run_eoc_selector` variables / `recurrence` 秒 / `reveal_map` location変数 / `u_query` 条件 / `npc_die` アイテム削除を確認
 - [x] `external/cdda/doc/JSON/NPCs.md` — `u_spawn_item` の `flags` 配列、`u_remove_item_with` の全削除を確認
-- 換金ホワイトリストから `pipe` を除外（バニラ `pipe` 製作→分解で `scrap`×12の自己増殖ループになるため。現行は素材80＋Ammo 6体制。削除7品: `plastic_sheet`・`wire`・`lump_cast_iron`・`denim_patch`＋`sheet_denim_patchwork`・`scrap_cotton`・`scrap_leather`。`bottle_glass` は容器の中身消滅・重量水増しリスクのため対象外（空判定EOCなし））
+- 換金ホワイトリストから `pipe` を除外（バニラ `pipe` 製作→分解で `scrap`×12の自己増殖ループになるため。現在の買取対象は重量制素材120品と通常弾6種。削除7品: `plastic_sheet`・`wire`・`lump_cast_iron`・`denim_patch`＋`sheet_denim_patchwork`・`scrap_cotton`・`scrap_leather`。`bottle_glass` は容器の中身消滅・重量水増しリスクのため対象外（空判定EOCなし））
 - AMMO以外の売却処理（MATS・CHEAP・貴重品4種）の `excluded_flags` は意図的に `[MISSION_ITEM, NO_UNWIELD]` のみ（`TRADER_AVOID` 追加禁止＝`splinter` が売れなくなる。AMMOは `TRADER_AVOID` 維持。購入品は `EOC_MW_BUY` の `TRADER_AVOID` 刻印＋AMMO側除外で再売不可。AMMO以外のリストはショップ品とID重なりなし）
 - 新規5DOは複製（高額4DOは単価式のみ相違、CHEAPは `floor(_count/50)` のゼロガード分岐付きで別形のため共通化不可。高額4DOも `variables` 伝播がtalker境界で未検証のため暫定複製。携帯半額の `max(1,...)` は0c消去の防止ガードとして維持）
 - 呪文 `flags: [NO_LEGS, NO_HANDS, SILENT]` の `SILENT` は詠唱メッセージ抑制（自販機演出）のため意図的に追加
@@ -144,13 +144,16 @@
    - 大型3施設: 未生成の街で地形の向きと境界を確認。各階の階段を往復し、ATM、施錠区画、戦利品、案内板を確認する。
    - 追加6施設: 各方角で道路からATMに到達し、再発行と支店料率を確認。ドライブスルーの折り返し、各施錠区画と戦利品の配置も確認。
    - 物流倉庫: 未生成の市街地で道路と入口の向きを確認。車両を左右のATMに横付けし、地面に降ろした素材の満額入金と事務室・保管棚への徒歩動線を確認する。
-   - 支店: デバッグreveal/テレポートでATM存在確認。死亡で残高消失、通常商品44品とリース7品の再売却不可、uncraft→換金の利益なしを確認。特に `9mm` と `223` は拾った弾を売却でき、購入分は `TRADER_AVOID` で除外されることを比較する
+   - 支店: デバッグreveal/テレポートでATM存在確認。死亡で残高消失、通常商品95品と通常リース15品の再売却不可、uncraft→換金の利益なしを確認。特に `9mm` と `223` は拾った弾を売却でき、購入分は `TRADER_AVOID` で除外されることを比較する
 
 ### 完了条件
 
-- [x] Level1: JSON構文OK
-- [x] Level2: 起動OK（エラーなし）
-- [x] Level3: 意図通り動作（従来の検証記録。Level定義の正本は `rules/verification.md`）
+2026-12-30 にリポジトリ直下で次の検証を実施。旧版のLevel3合格記録は現行版の判定に含めない。検証レベルの定義は[検証ガイド](../../../rules/verification.md)を参照。
+
+- [x] Level1 — `bash scripts/validate.sh mods/large/money_world` でJSON全53ファイルが合格。
+- [x] Level2 — `bash scripts/check_mods.sh --check-errors money_world` でCDDA 0.I-2026-04-15-1311（`46730b6`）にロード成功。debug.logのERRORは0件。
+- [x] 自動テスト — `.venv/bin/pytest -q scripts/tests/test_money_world.py` で17件合格。JSONの定義・条件式を検査する。
+- [ ] Level3 — 第5期までの追加機能と強化弾15種を含め、以下の各節の手順で実機確認する。
 - [ ] Level3再確認: 地面限定の個別・一括売却、金・プラチナの単価、ランク制限、購入弾薬の再売却防止を上記手順で確認する。
 
 
