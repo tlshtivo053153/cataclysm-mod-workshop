@@ -2,7 +2,7 @@
   {
     "type": "SPELL",
     "id": "mw_conjure_lease_blade",
-    "name": { "str": "Meridian fabrication: monomolecular blade" },
+    "name": { "str": "Meridian rental: monomolecular blade" },
     "description": "Materializes a leased Meridian weapon.",
     "valid_targets": [ "self" ],
     "flags": [ "NO_LEGS", "NO_HANDS", "SILENT" ],
@@ -23,7 +23,7 @@
   {
     "type": "SPELL",
     "id": "mw_conjure_lease_plate",
-    "name": { "str": "Meridian fabrication: hardlight plate" },
+    "name": { "str": "Meridian rental: alloy plate" },
     "description": "Materializes leased Meridian armor.",
     "valid_targets": [ "self" ],
     "flags": [ "NO_LEGS", "NO_HANDS", "SILENT" ],

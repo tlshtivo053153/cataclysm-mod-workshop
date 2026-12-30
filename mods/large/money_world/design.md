@@ -25,7 +25,7 @@
 |---|---|---|
 | item | `mw_card` | Meridianカード（copy-from `card_plastic_abstract`） |
 | item | `mw_lease_blade` | 単分子ブレード・リース品（copy-from `katana`） |
-| item | `mw_lease_plate` | ハードライト・プレート・リース品（copy-from `cuirass_lightplate`） |
+| item | `mw_lease_plate` | 合金製プレート・リース品（copy-from `cuirass_lightplate`） |
 | spell | `mw_conjure_lease_blade` | ブレード実体化（`spawn_item`、6時間） |
 | spell | `mw_conjure_lease_plate` | プレート実体化（`spawn_item`、12時間） |
 | furniture | `f_mw_atm` | Meridian ATM（`examine_action` EOC） |
@@ -36,7 +36,6 @@
 | city_building | `mw_meridian_warehouse` | `mw_warehouse_north` を全regionのshopsに重み300で追加 |
 | mapgen | `mw_branch_1` | 支店1x1（24x24、中央はATMへの搬入路、左右に窓口・待合席・相談室・職員休憩室） |
 | item_group | `homebooks`（extend） | カード配布（`copy-from`＋`extend`） |
-| recipe | `mw_card` | カード再作成 |
 | EOC | `EOC_MW_REFRESH_RANK` | ランク更新 |
 | EOC | `EOC_MW_OPEN_MOBILE` / `EOC_MW_OPEN_BRANCH` | 入口（携帯/支店） |
 | EOC | `EOC_MW_MENU` / `EOC_MW_SHOP` / 系 | メニュー・ショップ・カテゴリ |
@@ -119,7 +118,6 @@
 - data/mapgen/branch.json、warehouse.json、上表の各識別子に対応するJSON
 - data/overmap/terrain.json / city_building.json / region_overlay.json
 - data/furniture/atm.json
-- data/recipes/card.json
 
 ### 実装順序
 
@@ -128,7 +126,7 @@
 3. data/eoc/sell.json（換金4系統）
 4. data/eoc/shop.json＋service_eocs.json（購入・サービス）
 5. data/spells/leases.json＋data/items/leases.json（リース）
-6. data/itemgroups/meridian.json、data/recipes/card.json、data/furniture/atm.json
+6. data/itemgroups/meridian.json、data/furniture/atm.json
 7. data/overmap/terrain.json＋city_building.json＋region_overlay.json、data/mapgen/branch.json、data/mapgen/warehouse.json
 
 ### テスト手順
@@ -137,13 +135,13 @@
 2. place_mod_for_test.shでCDDAに配置
 3. check_mods.shでmod読み込み確認（Level2）
 4. Level3（手動。機能・悪用テスト12項目＋30日経済テストに準拠。要点のみ以下）:
-   - 入手: いずれか1経路（homebooks出現/ATM再発行/レシピ作成）でカード入手→メニュー開放
+   - 入手: いずれか1経路（Meridian Memberの初期装備/homebooks出現/ATM発行）でカード入手→メニュー開放。製作レシピがないことも確認
    - 換金: `scrap` 100チャージ→スタック消滅・残高200c（重量式）一致・二重支払いなし。ammo代表1種（例 `9mm`）でも換金。同一品を携帯・支店で換金し料率差（50%/100%）確認。`tin`/`lead`系が選択肢に出ないこと
    - 地面売却: 車両から足元・隣接マスへ素材を降ろし、携帯と支店の両方で複数選択する。個別・一括ともに `EOC_MW_SELL_DO_WEIGHT` を使い、`u_mw_branch` は買取率を切り替える。地面選択を支店限定にしない。
    - 料率: `felt_patch` を所持品と地面に各1個用意し、個別・一括ともに地面の1個だけで支店12c・携帯6cになること。所持品・装備品・車両カーゴ内・範囲外・壁越し・容器内の品は残り、地面が空なら入金されないこと。
    - 購入: ランク0のbandagesで正常購入と残高不足を確認。十分な残高のあるランク1でランク2商品を購入できないことを確認
    - ランク2・高額品の確認はデバッグで `u_mw_total_sold` = 50000（ランク2閾値）に設定してプレート購入で実施
-   - リース: 期限後に消失（装備中・所持・地面・セーブ跨ぎ）。プレートは装着のまま期限を迎えるケースを含む。つるはしを2時間差で2本借り、各2500cの引き落とし、個別の残り時間、各期限30分前の品名通知と消失を確認する。着用中のプレート再契約は課金なしで拒否されること。期限操作はデバッグ時刻送りで実施
+   - リース: 期限に転送回収（装備中・所持・地面・セーブ跨ぎ）。プレートは装着のまま期限を迎えるケースを含む。つるはしを2時間差で2本借り、各2500cの引き落とし、個別の残り時間、各期限30分前の品名通知と消失を確認する。着用中のプレート再契約は課金なしで拒否されること。期限操作はデバッグ時刻送りで実施
    - `_FAIL`系返金分岐は到達不能な防御のため未実行として記録する
    - セーブ→ロード後に `u_mw_cents` / `u_mw_total_sold` / `u_mw_rank` が維持されること
    - 大型3施設: 未生成の街で地形の向きと境界を確認。各階の階段を往復し、ATM、施錠区画、戦利品、案内板を確認する。

@@ -353,7 +353,7 @@
         ],
         "names": [
           "monomolecular blade — 30000c (27000c member) / 6h",
-          "hardlight plate — 40000c (36000c member) / 12h",
+          "alloy plate — 40000c (36000c member) / 12h",
           "pickaxe — 2500c (2250c member) / 6h",
           "pair of binoculars — 2000c (1800c member) / 6h",
           "pair of bolt cutters — 3000c (2700c member) / 6h",
@@ -371,13 +371,13 @@
         ],
         "keys": ["a", "b", "p", "v", "x", "h", "s", "d", "e", "f", "g", "i", "j", "k", "m", "c"],
         "descriptions": [
-          "Rank 1.  Dissolves on expiry.",
+          "Rank 1.  Returned by portal on expiry.",
           "Rank 2.  Cannot be removed until expiry!",
-          "Rank 1.  Dissolves on expiry.",
-          "Rank 1.  Dissolves on expiry.",
-          "Rank 1.  Dissolves on expiry.",
-          "Rank 1.  Dissolves on expiry.",
-          "Rank 1.  Dissolves on expiry.  Free with Pioneer voucher.",
+          "Rank 1.  Returned by portal on expiry.",
+          "Rank 1.  Returned by portal on expiry.",
+          "Rank 1.  Returned by portal on expiry.",
+          "Rank 1.  Returned by portal on expiry.",
+          "Rank 1.  Returned by portal on expiry.  Free with Pioneer voucher.",
           "Expires in six hours.",
           "Expires in six hours.",
           "Expires in six hours.",
@@ -578,9 +578,9 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BUY_PLATE_OK",
     "effect": [
-      {"u_message": "Lease active: hardlight plate (12 hours).", "type": "good"},
+      {"u_message": "Lease active: alloy plate (12 hours).", "type": "good"},
       {"math": ["u_mw_leases += 1"]},
-      {"run_eocs": "EOC_MW_LEASE_WARNING", "time_in_future": "690 minutes", "variables": {"lease_name": "hardlight plate"}},
+      {"run_eocs": "EOC_MW_LEASE_WARNING", "time_in_future": "690 minutes", "variables": {"lease_name": "alloy plate"}},
       {"run_eocs": "EOC_MW_SHOP"}
     ]
   },
