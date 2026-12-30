@@ -1,0 +1,189 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "fsc_branch_1",
+    "copy-from": "generic_city_building",
+    "name": "Fiscadris branch",
+    "sym": "F",
+    "color": "light_cyan"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fsc_warehouse",
+    "copy-from": "generic_city_building",
+    "name": "Fiscadris logistics warehouse",
+    "sym": "F",
+    "color": "cyan"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fsc_atm_corner",
+    "copy-from": "generic_city_building",
+    "name": "Fiscadris ATM corner",
+    "sym": "F",
+    "color": "light_cyan"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fsc_drive_through",
+    "copy-from": "generic_city_building",
+    "name": "Fiscadris drive-through",
+    "sym": "F",
+    "color": "light_cyan"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fsc_local_branch",
+    "copy-from": "generic_city_building",
+    "name": "Fiscadris local branch",
+    "sym": "F",
+    "color": "cyan"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fsc_exchange",
+    "copy-from": "generic_city_building",
+    "name": "Fiscadris precious metals exchange",
+    "sym": "F",
+    "color": "yellow"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fsc_medical",
+    "copy-from": "generic_city_building",
+    "name": "Fiscadris medical center",
+    "sym": "F",
+    "color": "light_red"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fsc_security",
+    "copy-from": "generic_city_building",
+    "name": "Fiscadris security center",
+    "sym": "F",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["fsc_central_f1_0_0", "fsc_central_f1_0_1", "fsc_central_f1_1_0", "fsc_central_f1_1_1"],
+    "copy-from": "generic_city_building",
+    "name": "Fiscadris central branch",
+    "sym": "F",
+    "color": "light_cyan",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["fsc_central_b1_0_0", "fsc_central_b1_0_1", "fsc_central_b1_1_0", "fsc_central_b1_1_1"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Fiscadris central branch",
+    "sym": "F",
+    "color": "light_cyan",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["fsc_datacenter_f1_0_0", "fsc_datacenter_f1_0_1"],
+    "copy-from": "generic_city_building",
+    "name": "Fiscadris data center",
+    "sym": "F",
+    "color": "cyan",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["fsc_datacenter_b1_0_0", "fsc_datacenter_b1_0_1"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Fiscadris data center",
+    "sym": "F",
+    "color": "cyan",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["fsc_hq_f1_0_0", "fsc_hq_f1_0_1", "fsc_hq_f1_0_2", "fsc_hq_f1_1_0", "fsc_hq_f1_1_1", "fsc_hq_f1_1_2", "fsc_hq_f1_2_0", "fsc_hq_f1_2_1", "fsc_hq_f1_2_2"],
+    "copy-from": "generic_city_building",
+    "name": "Fiscadris headquarters",
+    "sym": "F",
+    "color": "yellow",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["fsc_hq_f2_0_0", "fsc_hq_f2_0_1", "fsc_hq_f2_0_2", "fsc_hq_f2_1_0", "fsc_hq_f2_1_1", "fsc_hq_f2_1_2", "fsc_hq_f2_2_0", "fsc_hq_f2_2_1", "fsc_hq_f2_2_2"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Fiscadris headquarters",
+    "sym": "F",
+    "color": "yellow",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["fsc_hq_f3_0_0", "fsc_hq_f3_0_1", "fsc_hq_f3_0_2", "fsc_hq_f3_1_0", "fsc_hq_f3_1_1", "fsc_hq_f3_1_2", "fsc_hq_f3_2_0", "fsc_hq_f3_2_1", "fsc_hq_f3_2_2"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Fiscadris headquarters",
+    "sym": "F",
+    "color": "yellow",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["fsc_hq_b1_0_0", "fsc_hq_b1_0_1", "fsc_hq_b1_0_2", "fsc_hq_b1_1_0", "fsc_hq_b1_1_1", "fsc_hq_b1_1_2", "fsc_hq_b1_2_0", "fsc_hq_b1_2_1", "fsc_hq_b1_2_2"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Fiscadris headquarters",
+    "sym": "F",
+    "color": "yellow",
+    "vision_levels": "large_city_building"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["fsc_hq_b2_0_0", "fsc_hq_b2_0_1", "fsc_hq_b2_0_2", "fsc_hq_b2_1_0", "fsc_hq_b2_1_1", "fsc_hq_b2_1_2", "fsc_hq_b2_2_0", "fsc_hq_b2_2_1", "fsc_hq_b2_2_2"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Fiscadris headquarters",
+    "sym": "F",
+    "color": "yellow",
+    "vision_levels": "large_city_building"
+  },
+  {"type": "overmap_terrain", "id": ["fsc_reserve", "fsc_reserve_b1", "fsc_reserve_b2", "fsc_reserve_b3"], "copy-from": "generic_city_building_no_sidewalk", "name": "Fiscadris Reserve Vault", "sym": "V", "color": "yellow"},
+  {
+    "type": "overmap_terrain",
+    "id": ["fsc_vault_military", "fsc_vault_military_b1", "fsc_vault_military_b2", "fsc_vault_military_b3"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Fiscadris Military Vault",
+    "sym": "V",
+    "color": "red"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["fsc_vault_hospital", "fsc_vault_hospital_b1", "fsc_vault_hospital_b2"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Fiscadris Medical Vault",
+    "sym": "V",
+    "color": "light_green"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["fsc_vault_factory", "fsc_vault_factory_b1", "fsc_vault_factory_b2"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Fiscadris Industrial Vault",
+    "sym": "V",
+    "color": "light_gray"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": [
+      "fsc_vault_treasury_up2",
+      "fsc_vault_treasury_up1",
+      "fsc_vault_treasury",
+      "fsc_vault_treasury_b1",
+      "fsc_vault_treasury_b2",
+      "fsc_vault_treasury_b3",
+      "fsc_vault_treasury_b4",
+      "fsc_vault_treasury_b5"
+    ],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Fiscadris Underground Central Bank",
+    "sym": "B",
+    "color": "light_blue"
+  }
+]

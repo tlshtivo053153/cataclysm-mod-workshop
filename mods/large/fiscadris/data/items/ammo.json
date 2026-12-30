@@ -1,0 +1,191 @@
+[
+  {
+    "id": "fsc_ammo_9mm",
+    "copy-from": "9mm",
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "name": {
+      "str_sp": "Fiscadris 9mm"
+    },
+    "description": "Fiscadris 9mm ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  The familiar blue box once sat beside the gum at every branch checkout.",
+    "extend": {
+      "flags": [
+        "TRADER_AVOID",
+        "NO_SALVAGE"
+      ]
+    }
+  },
+  {
+    "id": "fsc_ammo_223",
+    "copy-from": "223",
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "name": {
+      "str_sp": "Fiscadris .223"
+    },
+    "description": "Fiscadris .223 ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  A paper band advertises the annual Fiscadris prairie dog derby.",
+    "extend": {
+      "flags": [
+        "TRADER_AVOID",
+        "NO_SALVAGE"
+      ]
+    }
+  },
+  {
+    "id": "fsc_ammo_556",
+    "copy-from": "556",
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "name": {
+      "str_sp": "Fiscadris 5.56"
+    },
+    "description": "Fiscadris 5.56 ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  The olive drab label has a bank barcode pasted over the requisition number.",
+    "extend": {
+      "flags": [
+        "TRADER_AVOID",
+        "NO_SALVAGE"
+      ]
+    }
+  },
+  {
+    "id": "fsc_ammo_shot_00",
+    "copy-from": "shot_00",
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "name": {
+      "str_sp": "Fiscadris Buckshot"
+    },
+    "description": "Fiscadris Buckshot ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  The box rattles like a teller's drawer full of loose change.",
+    "extend": {
+      "flags": [
+        "TRADER_AVOID",
+        "NO_SALVAGE"
+      ]
+    }
+  },
+  {
+    "id": "fsc_ammo_shot_slug",
+    "copy-from": "shot_slug",
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "name": {
+      "str_sp": "Fiscadris Slug"
+    },
+    "description": "Fiscadris Slug ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  Only a black dot sets this carton apart from Fiscadris's buckshot packaging.",
+    "extend": {
+      "flags": [
+        "TRADER_AVOID",
+        "NO_SALVAGE"
+      ]
+    }
+  },
+  {
+    "id": "fsc_ammo_22_lr",
+    "copy-from": "22_lr",
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "name": {
+      "str_sp": "Fiscadris .22 LR"
+    },
+    "description": "Fiscadris .22 LR ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  The price printed on the flap has been crossed out six times.",
+    "extend": {
+      "flags": [
+        "TRADER_AVOID",
+        "NO_SALVAGE"
+      ]
+    }
+  },
+  {
+    "id": "fsc_ammo_357mag_fmj",
+    "copy-from": "357mag_fmj",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Fiscadris .357 Magnum FMJ"},
+    "description": "Fiscadris .357 Magnum FMJ ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  A cartoon sheriff tips his hat to the local branch manager.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "fsc_ammo_10mm_fmj",
+    "copy-from": "10mm_fmj",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Fiscadris 10mm Auto FMJ"},
+    "description": "Fiscadris 10mm Auto FMJ ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  The label still carries the old highway patrol credit union crest.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "fsc_ammo_57mm",
+    "copy-from": "57mm",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Fiscadris 5.7x28mm SS190"},
+    "description": "Fiscadris 5.7x28mm SS190 ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  Someone stamped the narrow carton 'Stationery' to fit the expense form.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "fsc_ammo_3006",
+    "copy-from": "3006",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Fiscadris .30-06 FMJ"},
+    "description": "Fiscadris .30-06 FMJ ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  The buck on the label has been the same eight-pointer for forty years.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "fsc_ammo_308",
+    "copy-from": "308",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Fiscadris .308 Winchester"},
+    "description": "Fiscadris .308 Winchester ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  A coupon inside offers coffee at the opening of deer season.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "fsc_ammo_45_acp",
+    "copy-from": "45_acp",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Fiscadris .45 ACP FMJ"},
+    "description": "Fiscadris .45 ACP FMJ ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  The box art shows a bank truck with running boards and whitewall tires.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "fsc_ammo_38_special",
+    "copy-from": "38_special",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Fiscadris .38 Special JHP"},
+    "description": "Fiscadris .38 Special JHP ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  A faded photograph shows the first graduating class of Fiscadris night guards.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "fsc_ammo_40sw",
+    "copy-from": "40sw",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Fiscadris .40 S&W JHP"},
+    "description": "Fiscadris .40 S&W JHP ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  The municipal payroll office bought these by the pallet.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "fsc_ammo_50bmg",
+    "copy-from": "50bmg",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Fiscadris .50 BMG M33 Ball"},
+    "description": "Fiscadris .50 BMG M33 Ball ammunition.  Same performance as the original load.  Fiscadris does not buy it back.  The freight invoice has a separate line for the pallet.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  }
+]

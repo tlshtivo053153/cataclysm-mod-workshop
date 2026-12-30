@@ -1,0 +1,137 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_SERVICE",
+    "effect": [
+      {
+        "run_eoc_selector": ["EOC_FSC_CLINIC", "EOC_FSC_SURVEY", "EOC_FSC_LIMBS", "EOC_FSC_VITAL", "EOC_FSC_WIDE", "EOC_FSC_MENU"],
+        "names": [
+          "Clinic — 5000c (4000c member)",
+          "Map survey — 10000c (8000c member)",
+          "Limb care — 2000c (1600c member)",
+          "Head and torso care — 3500c (2800c member)",
+          "Regional survey — 25000c",
+          "Back"
+        ],
+        "keys": ["c", "m", "l", "v", "w", "b"],
+        "descriptions": [
+          "Restore all body parts to full HP.  Member price from tier 3.  Clinic plan: 2500c.",
+          "Rank 1.  Radius 15.  Charged even on known terrain.  Member price from tier 1.",
+          "Restore HP in the selected region.  Member price from tier 3.  Clinic plan: 1000c.",
+          "Restore HP in the selected region.  Member price from tier 3.  Clinic plan: 1750c.",
+          "Tier 2.  Radius 35.  Charged even on known terrain.",
+          "Back to main menu."
+        ],
+        "title": "Fiscadris services",
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_CLINIC",
+    "condition": {
+      "and": [
+        {"math": ["u_fsc_cents >= ( u_fsc_visit > time('now') ? 2500 : u_fsc_rank >= 3 ? 4000 : 5000 )"]},
+        {
+          "or": [
+            {"math": ["u_hp( 'head' ) < u_hp_max( 'head' )"]},
+            {"math": ["u_hp( 'torso' ) < u_hp_max( 'torso' )"]},
+            {"math": ["u_hp( 'arm_l' ) < u_hp_max( 'arm_l' )"]},
+            {"math": ["u_hp( 'arm_r' ) < u_hp_max( 'arm_r' )"]},
+            {"math": ["u_hp( 'leg_l' ) < u_hp_max( 'leg_l' )"]},
+            {"math": ["u_hp( 'leg_r' ) < u_hp_max( 'leg_r' )"]}
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {"math": ["u_fsc_cents -= ( u_fsc_visit > time('now') ? 2500 : u_fsc_rank >= 3 ? 4000 : 5000 )"]},
+      {"math": ["u_fsc_services += ( u_fsc_visit > time('now') ? 2500 : u_fsc_rank >= 3 ? 4000 : 5000 )"]},
+      {"math": ["u_hp( 'head' ) = u_hp_max( 'head' )"]},
+      {"math": ["u_hp( 'torso' ) = u_hp_max( 'torso' )"]},
+      {"math": ["u_hp( 'arm_l' ) = u_hp_max( 'arm_l' )"]},
+      {"math": ["u_hp( 'arm_r' ) = u_hp_max( 'arm_r' )"]},
+      {"math": ["u_hp( 'leg_l' ) = u_hp_max( 'leg_l' )"]},
+      {"math": ["u_hp( 'leg_r' ) = u_hp_max( 'leg_r' )"]},
+      {"u_message": "Fiscadris clinic complete.  You feel billable.", "type": "good"},
+      {"run_eocs": "EOC_FSC_MENU"}
+    ],
+    "false_effect": [{"u_message": "No injuries in this region or insufficient balance.", "type": "bad"}, {"run_eocs": "EOC_FSC_MENU"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_SURVEY",
+    "condition": {"and": [{"math": ["u_fsc_cents >= ( u_fsc_rank >= 1 ? 8000 : 10000 )"]}, {"math": ["u_fsc_rank >= 1"]}]},
+    "effect": [
+      {"math": ["u_fsc_cents -= ( u_fsc_rank >= 1 ? 8000 : 10000 )"]},
+      {"math": ["u_fsc_services += ( u_fsc_rank >= 1 ? 8000 : 10000 )"]},
+      {"u_location_variable": {"context_val": "fsc_loc"}},
+      {"reveal_map": {"context_val": "fsc_loc"}, "radius": 15},
+      {"u_message": "Survey complete.  Fiscadris knows where you are.  It always did.", "type": "good"},
+      {"run_eocs": "EOC_FSC_MENU"}
+    ],
+    "false_effect": [{"u_message": "Insufficient balance or account tier for survey.", "type": "bad"}, {"run_eocs": "EOC_FSC_MENU"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_LIMBS",
+    "condition": {
+      "and": [
+        {"math": ["u_fsc_cents >= ( u_fsc_visit > time('now') ? 1000 : u_fsc_rank >= 3 ? 1600 : 2000 )"]},
+        {
+          "or": [
+            {"math": ["u_hp( 'arm_l' ) < u_hp_max( 'arm_l' )"]},
+            {"math": ["u_hp( 'arm_r' ) < u_hp_max( 'arm_r' )"]},
+            {"math": ["u_hp( 'leg_l' ) < u_hp_max( 'leg_l' )"]},
+            {"math": ["u_hp( 'leg_r' ) < u_hp_max( 'leg_r' )"]}
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {"math": ["u_fsc_cents -= ( u_fsc_visit > time('now') ? 1000 : u_fsc_rank >= 3 ? 1600 : 2000 )"]},
+      {"math": ["u_fsc_services += ( u_fsc_visit > time('now') ? 1000 : u_fsc_rank >= 3 ? 1600 : 2000 )"]},
+      {"math": ["u_hp( 'arm_l' ) = u_hp_max( 'arm_l' )"]},
+      {"math": ["u_hp( 'arm_r' ) = u_hp_max( 'arm_r' )"]},
+      {"math": ["u_hp( 'leg_l' ) = u_hp_max( 'leg_l' )"]},
+      {"math": ["u_hp( 'leg_r' ) = u_hp_max( 'leg_r' )"]},
+      {"u_message": "Fiscadris clinic complete.  You feel billable.", "type": "good"},
+      {"run_eocs": "EOC_FSC_MENU"}
+    ],
+    "false_effect": [{"u_message": "No injuries in this region or insufficient balance.", "type": "bad"}, {"run_eocs": "EOC_FSC_MENU"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_VITAL",
+    "condition": {
+      "and": [
+        {"math": ["u_fsc_cents >= ( u_fsc_visit > time('now') ? 1750 : u_fsc_rank >= 3 ? 2800 : 3500 )"]},
+        {"or": [{"math": ["u_hp( 'head' ) < u_hp_max( 'head' )"]}, {"math": ["u_hp( 'torso' ) < u_hp_max( 'torso' )"]}]}
+      ]
+    },
+    "effect": [
+      {"math": ["u_fsc_cents -= ( u_fsc_visit > time('now') ? 1750 : u_fsc_rank >= 3 ? 2800 : 3500 )"]},
+      {"math": ["u_fsc_services += ( u_fsc_visit > time('now') ? 1750 : u_fsc_rank >= 3 ? 2800 : 3500 )"]},
+      {"math": ["u_hp( 'head' ) = u_hp_max( 'head' )"]},
+      {"math": ["u_hp( 'torso' ) = u_hp_max( 'torso' )"]},
+      {"u_message": "Fiscadris clinic complete.  You feel billable.", "type": "good"},
+      {"run_eocs": "EOC_FSC_MENU"}
+    ],
+    "false_effect": [{"u_message": "No injuries in this region or insufficient balance.", "type": "bad"}, {"run_eocs": "EOC_FSC_MENU"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_WIDE",
+    "condition": {"and": [{"math": ["u_fsc_cents >= 25000"]}, {"math": ["u_fsc_rank >= 2"]}]},
+    "effect": [
+      {"math": ["u_fsc_cents -= 25000"]},
+      {"math": ["u_fsc_services += 25000"]},
+      {"u_location_variable": {"context_val": "fsc_loc"}},
+      {"reveal_map": {"context_val": "fsc_loc"}, "radius": 35},
+      {"u_message": "Survey complete.  Fiscadris knows where you are.  It always did.", "type": "good"},
+      {"run_eocs": "EOC_FSC_MENU"}
+    ],
+    "false_effect": [{"u_message": "Insufficient balance or account tier for survey.", "type": "bad"}, {"run_eocs": "EOC_FSC_MENU"}]
+  }
+]

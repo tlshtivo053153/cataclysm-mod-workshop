@@ -1,0 +1,190 @@
+[
+  {
+    "type": "city_building",
+    "id": "fsc_site_branch",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "fsc_branch_1_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "fsc_site_warehouse",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "fsc_warehouse_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "fsc_site_atm_corner",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "fsc_atm_corner_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "fsc_site_drive_through",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "fsc_drive_through_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "fsc_site_local_branch",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "fsc_local_branch_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "fsc_site_exchange",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "fsc_exchange_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "fsc_site_medical",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "fsc_medical_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "fsc_site_security",
+    "locations": [ "land" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "fsc_security_north" } ],
+    "flags": [ "MAN_MADE", "CLASSIC" ]
+  },
+  {
+    "type": "city_building",
+    "id": "fsc_site_central",
+    "locations": ["land"],
+    "overmaps": [
+      { "point": [ 0, 0, 0 ], "overmap": "fsc_central_f1_0_0_north" },
+      { "point": [ 1, 0, 0 ], "overmap": "fsc_central_f1_0_1_north" },
+      { "point": [ 0, 1, 0 ], "overmap": "fsc_central_f1_1_0_north" },
+      { "point": [ 1, 1, 0 ], "overmap": "fsc_central_f1_1_1_north" },
+      { "point": [ 0, 0, -1 ], "overmap": "fsc_central_b1_0_0_north" },
+      { "point": [ 1, 0, -1 ], "overmap": "fsc_central_b1_0_1_north" },
+      { "point": [ 0, 1, -1 ], "overmap": "fsc_central_b1_1_0_north" },
+      { "point": [ 1, 1, -1 ], "overmap": "fsc_central_b1_1_1_north" }
+    ],
+    "flags": ["MAN_MADE", "CLASSIC"]
+  },
+  {
+    "type": "city_building",
+    "id": "fsc_site_datacenter",
+    "locations": ["land"],
+    "overmaps": [
+      { "point": [ 0, 0, 0 ], "overmap": "fsc_datacenter_f1_0_0_north" },
+      { "point": [ 1, 0, 0 ], "overmap": "fsc_datacenter_f1_0_1_north" },
+      { "point": [ 0, 0, -1 ], "overmap": "fsc_datacenter_b1_0_0_north" },
+      { "point": [ 1, 0, -1 ], "overmap": "fsc_datacenter_b1_0_1_north" }
+    ],
+    "flags": ["MAN_MADE", "CLASSIC"]
+  },
+  {
+    "type": "city_building",
+    "id": "fsc_site_hq",
+    "locations": ["land"],
+    "overmaps": [
+      { "point": [ 0, 0, 0 ], "overmap": "fsc_hq_f1_0_0_north" },
+      { "point": [ 1, 0, 0 ], "overmap": "fsc_hq_f1_0_1_north" },
+      { "point": [ 2, 0, 0 ], "overmap": "fsc_hq_f1_0_2_north" },
+      { "point": [ 0, 1, 0 ], "overmap": "fsc_hq_f1_1_0_north" },
+      { "point": [ 1, 1, 0 ], "overmap": "fsc_hq_f1_1_1_north" },
+      { "point": [ 2, 1, 0 ], "overmap": "fsc_hq_f1_1_2_north" },
+      { "point": [ 0, 2, 0 ], "overmap": "fsc_hq_f1_2_0_north" },
+      { "point": [ 1, 2, 0 ], "overmap": "fsc_hq_f1_2_1_north" },
+      { "point": [ 2, 2, 0 ], "overmap": "fsc_hq_f1_2_2_north" },
+      { "point": [ 0, 0, 1 ], "overmap": "fsc_hq_f2_0_0_north" },
+      { "point": [ 1, 0, 1 ], "overmap": "fsc_hq_f2_0_1_north" },
+      { "point": [ 2, 0, 1 ], "overmap": "fsc_hq_f2_0_2_north" },
+      { "point": [ 0, 1, 1 ], "overmap": "fsc_hq_f2_1_0_north" },
+      { "point": [ 1, 1, 1 ], "overmap": "fsc_hq_f2_1_1_north" },
+      { "point": [ 2, 1, 1 ], "overmap": "fsc_hq_f2_1_2_north" },
+      { "point": [ 0, 2, 1 ], "overmap": "fsc_hq_f2_2_0_north" },
+      { "point": [ 1, 2, 1 ], "overmap": "fsc_hq_f2_2_1_north" },
+      { "point": [ 2, 2, 1 ], "overmap": "fsc_hq_f2_2_2_north" },
+      { "point": [ 0, 0, 2 ], "overmap": "fsc_hq_f3_0_0_north" },
+      { "point": [ 1, 0, 2 ], "overmap": "fsc_hq_f3_0_1_north" },
+      { "point": [ 2, 0, 2 ], "overmap": "fsc_hq_f3_0_2_north" },
+      { "point": [ 0, 1, 2 ], "overmap": "fsc_hq_f3_1_0_north" },
+      { "point": [ 1, 1, 2 ], "overmap": "fsc_hq_f3_1_1_north" },
+      { "point": [ 2, 1, 2 ], "overmap": "fsc_hq_f3_1_2_north" },
+      { "point": [ 0, 2, 2 ], "overmap": "fsc_hq_f3_2_0_north" },
+      { "point": [ 1, 2, 2 ], "overmap": "fsc_hq_f3_2_1_north" },
+      { "point": [ 2, 2, 2 ], "overmap": "fsc_hq_f3_2_2_north" },
+      { "point": [ 0, 0, -1 ], "overmap": "fsc_hq_b1_0_0_north" },
+      { "point": [ 1, 0, -1 ], "overmap": "fsc_hq_b1_0_1_north" },
+      { "point": [ 2, 0, -1 ], "overmap": "fsc_hq_b1_0_2_north" },
+      { "point": [ 0, 1, -1 ], "overmap": "fsc_hq_b1_1_0_north" },
+      { "point": [ 1, 1, -1 ], "overmap": "fsc_hq_b1_1_1_north" },
+      { "point": [ 2, 1, -1 ], "overmap": "fsc_hq_b1_1_2_north" },
+      { "point": [ 0, 2, -1 ], "overmap": "fsc_hq_b1_2_0_north" },
+      { "point": [ 1, 2, -1 ], "overmap": "fsc_hq_b1_2_1_north" },
+      { "point": [ 2, 2, -1 ], "overmap": "fsc_hq_b1_2_2_north" },
+      { "point": [ 0, 0, -2 ], "overmap": "fsc_hq_b2_0_0_north" },
+      { "point": [ 1, 0, -2 ], "overmap": "fsc_hq_b2_0_1_north" },
+      { "point": [ 2, 0, -2 ], "overmap": "fsc_hq_b2_0_2_north" },
+      { "point": [ 0, 1, -2 ], "overmap": "fsc_hq_b2_1_0_north" },
+      { "point": [ 1, 1, -2 ], "overmap": "fsc_hq_b2_1_1_north" },
+      { "point": [ 2, 1, -2 ], "overmap": "fsc_hq_b2_1_2_north" },
+      { "point": [ 0, 2, -2 ], "overmap": "fsc_hq_b2_2_0_north" },
+      { "point": [ 1, 2, -2 ], "overmap": "fsc_hq_b2_2_1_north" },
+      { "point": [ 2, 2, -2 ], "overmap": "fsc_hq_b2_2_2_north" }
+    ],
+    "flags": ["MAN_MADE", "CLASSIC"]
+  },
+  {"type": "city_building", "id": "fsc_site_reserve", "locations": ["land"], "flags": ["MAN_MADE", "CLASSIC"], "overmaps": [{"point": [0, 0, 0], "overmap": "fsc_reserve_north"}, {"point": [0, 0, -1], "overmap": "fsc_reserve_b1_north"}, {"point": [0, 0, -2], "overmap": "fsc_reserve_b2_north"}, {"point": [0, 0, -3], "overmap": "fsc_reserve_b3_north"}]},
+  {
+    "type": "city_building",
+    "id": "fsc_site_military",
+    "locations": ["land"],
+    "flags": ["MAN_MADE", "CLASSIC"],
+    "overmaps": [
+      {"point": [0, 0, 0], "overmap": "fsc_vault_military_north"},
+      {"point": [0, 0, -1], "overmap": "fsc_vault_military_b1_north"},
+      {"point": [0, 0, -2], "overmap": "fsc_vault_military_b2_north"},
+      {"point": [0, 0, -3], "overmap": "fsc_vault_military_b3_north"}
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "fsc_site_hospital",
+    "locations": ["land"],
+    "flags": ["MAN_MADE", "CLASSIC"],
+    "overmaps": [
+      {"point": [0, 0, 0], "overmap": "fsc_vault_hospital_north"},
+      {"point": [0, 0, -1], "overmap": "fsc_vault_hospital_b1_north"},
+      {"point": [0, 0, -2], "overmap": "fsc_vault_hospital_b2_north"}
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "fsc_site_factory",
+    "locations": ["land"],
+    "flags": ["MAN_MADE", "CLASSIC"],
+    "overmaps": [
+      {"point": [0, 0, 0], "overmap": "fsc_vault_factory_north"},
+      {"point": [0, 0, -1], "overmap": "fsc_vault_factory_b1_north"},
+      {"point": [0, 0, -2], "overmap": "fsc_vault_factory_b2_north"}
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "fsc_site_treasury",
+    "locations": ["land"],
+    "flags": ["MAN_MADE", "CLASSIC"],
+    "overmaps": [
+      {"point": [0, 0, 2], "overmap": "fsc_vault_treasury_up2_north"},
+      {"point": [0, 0, 1], "overmap": "fsc_vault_treasury_up1_north"},
+      {"point": [0, 0, 0], "overmap": "fsc_vault_treasury_north"},
+      {"point": [0, 0, -1], "overmap": "fsc_vault_treasury_b1_north"},
+      {"point": [0, 0, -2], "overmap": "fsc_vault_treasury_b2_north"},
+      {"point": [0, 0, -3], "overmap": "fsc_vault_treasury_b3_north"},
+      {"point": [0, 0, -4], "overmap": "fsc_vault_treasury_b4_north"},
+      {"point": [0, 0, -5], "overmap": "fsc_vault_treasury_b5_north"}
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "type": "MOD_INFO",
+  "id": "fiscadris",
+  "name": "Fiscadris",
+  "description": "Fiscadris bank network: sell junk, buy supplies and time leases.",
+  "category": "content",
+  "dependencies": [ "dda" ]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "type": "talk_topic",
+    "id": "TALK_FSC_MENU",
+    "dynamic_line": {
+      "math": ["u_fsc_rank >= 7"],
+      "yes": "Fiscadris | Balance <u_val:fsc_cents>c | Lifetime sales <u_val:fsc_total_sold>c | Rate <u_val:fsc_rate>% | Tier <u_val:fsc_rank>.  Maximum tier reached.  Sales: ground only, within 1 tile.",
+      "no": "Fiscadris | Balance <u_val:fsc_cents>c | Lifetime sales <u_val:fsc_total_sold>c | Rate <u_val:fsc_rate>% | Tier <u_val:fsc_rank>.  Next tier in <u_val:fsc_next>c.  Sales: ground only, within 1 tile."
+    },
+    "responses": [
+      {"text": "Safe deposit box", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_BOX"}},
+      {"text": "Locate vault (free)", "condition": {"math": ["u_fsc_hq_visit + u_fsc_datacenter_visit > 0"]}, "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_VAULTS"}},
+      {"text": "Ammo exchange", "condition": {"math": ["u_fsc_branch == 1"]}, "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_AMMO_EXCHANGE"}},
+      {"text": "Sell materials", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_SELL_MATS"}},
+      {"text": "Sell ammo", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_SELL_AMMO"}},
+      {
+        "text": "Sell sand/paper (50 charges per cent at branch, 100 mobile, remainder lost)",
+        "topic": "TALK_DONE",
+        "effect": {"run_eocs": "EOC_FSC_SELL_CHEAP"}
+      },
+      {"text": "Sell valuables", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_SELL_VALUABLES"}},
+      {"text": "Appraise / sell all by category", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_ALL"}},
+      {"text": "Buy", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_SHOP"}},
+      {"text": "Services", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_SERVICE"}},
+      {"text": "Check ground prices (no sale)", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_QUOTE"}},
+      {"text": "Member achievements", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_BADGES"}},
+      {"text": "Banking", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_BANK"}},
+      {"text": "Fiscadris Passport", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_PASSPORT"}},
+      {"text": "Locate facility", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_FIND"}},
+      {"text": "Account statistics", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_STATS"}},
+      {"text": "Close", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_FSC_CLOSE"}}
+    ]
+  }
+]

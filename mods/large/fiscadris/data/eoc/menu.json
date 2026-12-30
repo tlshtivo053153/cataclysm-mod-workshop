@@ -1,0 +1,43 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_OPEN_MOBILE",
+    "effect": [{"math": ["u_fsc_branch = 0"]}, {"run_eocs": "EOC_FSC_REFRESH_RANK"}, {"run_eocs": "EOC_FSC_MENU"}]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_OPEN_BRANCH",
+    "effect": [
+      {
+        "if": {"not": {"u_has_item": "fsc_card"}},
+        "then": [
+          {"u_spawn_item": "fsc_card"},
+          {"u_message": "Mister Money: The ATM prints your Fiscadris card.  Free of charge.  Everything else costs.", "type": "good"}
+        ]
+      },
+      {"math": ["u_fsc_branch = 1"]},
+      {"run_eocs": "EOC_FSC_REFRESH_RANK"},
+      {"run_eocs": "EOC_FSC_MENU"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_MENU",
+    "effect": [
+      {"math": ["u_fsc_rate = 50 + 50 * u_fsc_branch"]},
+      {
+        "math": [
+          "u_fsc_next = u_fsc_rank >= 7 ? 0 : u_fsc_rank == 6 ? 50000000 - u_fsc_total_sold : u_fsc_rank == 5 ? 10000000 - u_fsc_total_sold : u_fsc_rank == 4 ? 2500000 - u_fsc_total_sold : ( u_fsc_rank == 3 ? 1000000 : ( u_fsc_rank == 2 ? 250000 : ( u_fsc_rank == 1 ? 50000 : 5000 ) ) ) - u_fsc_total_sold"
+        ]
+      },
+      {"math": ["u_fsc_cents += 0"]},
+      {"math": ["u_fsc_total_sold += 0"]},
+      {"open_dialogue": {"topic": "TALK_FSC_MENU"}}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_CLOSE",
+    "effect": [{"u_message": "The terminal dims.  Your balance remains.", "type": "neutral"}]
+  }
+]

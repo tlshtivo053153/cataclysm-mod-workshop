@@ -1,0 +1,520 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_AMMO_EXCHANGE",
+    "effect": [
+      {
+        "run_eoc_selector": [
+          "EOC_FSC_EXCHANGE_9MM",
+          "EOC_FSC_EXCHANGE_223",
+          "EOC_FSC_EXCHANGE_556",
+          "EOC_FSC_EXCHANGE_SHOT_00",
+          "EOC_FSC_EXCHANGE_SHOT_SLUG",
+          "EOC_FSC_EXCHANGE_22_LR",
+          "EOC_FSC_EXCHANGE_357MAG_FMJ",
+          "EOC_FSC_EXCHANGE_10MM_FMJ",
+          "EOC_FSC_EXCHANGE_57MM",
+          "EOC_FSC_EXCHANGE_3006",
+          "EOC_FSC_EXCHANGE_308",
+          "EOC_FSC_EXCHANGE_45_ACP",
+          "EOC_FSC_EXCHANGE_38_SPECIAL",
+          "EOC_FSC_EXCHANGE_40SW",
+          "EOC_FSC_EXCHANGE_50BMG"
+        ],
+        "names": [
+          "9mm -> Fiscadris 9mm",
+          ".223 -> Fiscadris .223",
+          "5.56 -> Fiscadris 5.56",
+          "Buckshot -> Fiscadris Buckshot",
+          "Slug -> Fiscadris Slug",
+          ".22 LR -> Fiscadris .22 LR",
+          ".357 Magnum FMJ -> Fiscadris",
+          "10mm Auto FMJ -> Fiscadris",
+          "5.7x28mm SS190 -> Fiscadris",
+          ".30-06 FMJ -> Fiscadris",
+          ".308 Winchester -> Fiscadris",
+          ".45 ACP FMJ -> Fiscadris",
+          ".38 Special JHP -> Fiscadris",
+          ".40 S&W JHP -> Fiscadris",
+          ".50 BMG M33 Ball -> Fiscadris"
+        ],
+        "title": "Fiscadris Ammo Exchange (ground within 1 tile)",
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_9MM",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select 9mm stacks on the ground",
+        "search_data": [
+          {
+            "id": [
+              "9mm"
+            ],
+            "excluded_flags": [
+              "MISSION_ITEM",
+              "NO_UNWIELD"
+            ]
+          }
+        ],
+        "true_eocs": [
+          "EOC_FSC_EXCHANGE_9MM_CONFIRM"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_9MM_CONFIRM",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Convert this entire stack to Fiscadris 9mm on the ground for free?  This cannot be reversed or sold back.",
+          "default": false
+        },
+        "then": [
+          {
+            "transform_item": "fsc_ammo_9mm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_223",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .223 stacks on the ground",
+        "search_data": [
+          {
+            "id": [
+              "223"
+            ],
+            "excluded_flags": [
+              "MISSION_ITEM",
+              "NO_UNWIELD"
+            ]
+          }
+        ],
+        "true_eocs": [
+          "EOC_FSC_EXCHANGE_223_CONFIRM"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_223_CONFIRM",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Convert this entire stack to Fiscadris .223 on the ground for free?  This cannot be reversed or sold back.",
+          "default": false
+        },
+        "then": [
+          {
+            "transform_item": "fsc_ammo_223"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_556",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select 5.56 stacks on the ground",
+        "search_data": [
+          {
+            "id": [
+              "556"
+            ],
+            "excluded_flags": [
+              "MISSION_ITEM",
+              "NO_UNWIELD"
+            ]
+          }
+        ],
+        "true_eocs": [
+          "EOC_FSC_EXCHANGE_556_CONFIRM"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_556_CONFIRM",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Convert this entire stack to Fiscadris 5.56 on the ground for free?  This cannot be reversed or sold back.",
+          "default": false
+        },
+        "then": [
+          {
+            "transform_item": "fsc_ammo_556"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_SHOT_00",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select Buckshot stacks on the ground",
+        "search_data": [
+          {
+            "id": [
+              "shot_00"
+            ],
+            "excluded_flags": [
+              "MISSION_ITEM",
+              "NO_UNWIELD"
+            ]
+          }
+        ],
+        "true_eocs": [
+          "EOC_FSC_EXCHANGE_SHOT_00_CONFIRM"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_SHOT_00_CONFIRM",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Convert this entire stack to Fiscadris Buckshot on the ground for free?  This cannot be reversed or sold back.",
+          "default": false
+        },
+        "then": [
+          {
+            "transform_item": "fsc_ammo_shot_00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_SHOT_SLUG",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select Slug stacks on the ground",
+        "search_data": [
+          {
+            "id": [
+              "shot_slug"
+            ],
+            "excluded_flags": [
+              "MISSION_ITEM",
+              "NO_UNWIELD"
+            ]
+          }
+        ],
+        "true_eocs": [
+          "EOC_FSC_EXCHANGE_SHOT_SLUG_CONFIRM"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_SHOT_SLUG_CONFIRM",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Convert this entire stack to Fiscadris Slug on the ground for free?  This cannot be reversed or sold back.",
+          "default": false
+        },
+        "then": [
+          {
+            "transform_item": "fsc_ammo_shot_slug"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_22_LR",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .22 LR stacks on the ground",
+        "search_data": [
+          {
+            "id": [
+              "22_lr"
+            ],
+            "excluded_flags": [
+              "MISSION_ITEM",
+              "NO_UNWIELD"
+            ]
+          }
+        ],
+        "true_eocs": [
+          "EOC_FSC_EXCHANGE_22_LR_CONFIRM"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_22_LR_CONFIRM",
+    "effect": [
+      {
+        "if": {
+          "u_query": "Convert this entire stack to Fiscadris .22 LR on the ground for free?  This cannot be reversed or sold back.",
+          "default": false
+        },
+        "then": [
+          {
+            "transform_item": "fsc_ammo_22_lr"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_357MAG_FMJ",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .357 Magnum FMJ stacks on the ground",
+        "search_data": [{"id": ["357mag_fmj"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_FSC_EXCHANGE_357MAG_FMJ_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_357MAG_FMJ_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Fiscadris .357 Magnum FMJ on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "fsc_ammo_357mag_fmj"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_10MM_FMJ",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select 10mm Auto FMJ stacks on the ground",
+        "search_data": [{"id": ["10mm_fmj"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_FSC_EXCHANGE_10MM_FMJ_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_10MM_FMJ_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Fiscadris 10mm Auto FMJ on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "fsc_ammo_10mm_fmj"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_57MM",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select 5.7x28mm SS190 stacks on the ground",
+        "search_data": [{"id": ["57mm"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_FSC_EXCHANGE_57MM_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_57MM_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Fiscadris 5.7x28mm SS190 on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "fsc_ammo_57mm"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_3006",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .30-06 FMJ stacks on the ground",
+        "search_data": [{"id": ["3006"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_FSC_EXCHANGE_3006_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_3006_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Fiscadris .30-06 FMJ on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "fsc_ammo_3006"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_308",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .308 Winchester stacks on the ground",
+        "search_data": [{"id": ["308"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_FSC_EXCHANGE_308_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_308_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Fiscadris .308 Winchester on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "fsc_ammo_308"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_45_ACP",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .45 ACP FMJ stacks on the ground",
+        "search_data": [{"id": ["45_acp"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_FSC_EXCHANGE_45_ACP_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_45_ACP_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Fiscadris .45 ACP FMJ on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "fsc_ammo_45_acp"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_38_SPECIAL",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .38 Special JHP stacks on the ground",
+        "search_data": [{"id": ["38_special"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_FSC_EXCHANGE_38_SPECIAL_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_38_SPECIAL_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Fiscadris .38 Special JHP on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "fsc_ammo_38_special"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_40SW",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .40 S&W JHP stacks on the ground",
+        "search_data": [{"id": ["40sw"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_FSC_EXCHANGE_40SW_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_40SW_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Fiscadris .40 S&W JHP on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "fsc_ammo_40sw"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_50BMG",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .50 BMG M33 Ball stacks on the ground",
+        "search_data": [{"id": ["50bmg"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_FSC_EXCHANGE_50BMG_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_50BMG_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Fiscadris .50 BMG M33 Ball on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "fsc_ammo_50bmg"}]
+      }
+    ]
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_REFRESH_RANK",
+    "effect": [
+      {"math": ["_old_rank = u_fsc_rank"]},
+      {
+        "math": [
+          "u_fsc_rank = u_fsc_total_sold >= 50000000 ? 7 : u_fsc_total_sold >= 10000000 ? 6 : u_fsc_total_sold >= 2500000 ? 5 : u_fsc_total_sold >= 1000000 ? 4 : ( u_fsc_total_sold >= 250000 ? 3 : ( u_fsc_total_sold >= 50000 ? 2 : ( u_fsc_total_sold >= 5000 ? 1 : 0 ) ) )"
+        ]
+      },
+      {
+        "if": {"math": ["u_fsc_rank > _old_rank"]},
+        "then": [
+          {
+            "if": {"math": ["u_fsc_rank == 7"]},
+            "then": [{"u_message": "Mister Money: Sovereign: executive console unlocked."}],
+            "else": [
+              {
+                "if": {"math": ["u_fsc_rank == 6"]},
+                "then": [{"u_message": "Mister Money: Executive: industry and long leases unlocked."}],
+                "else": [
+                  {
+                    "if": {"math": ["u_fsc_rank == 5"]},
+                    "then": [{"u_message": "Mister Money: Diamond: half-price processing unlocked."}],
+                    "else": [
+                      {
+                        "if": {"math": ["u_fsc_rank == 4"]},
+                        "then": [{"u_message": "Mister Money: Welcome to Black tier.  Home ATMs are available at Central and HQ."}],
+                        "else": [
+                          {
+                            "if": {"math": ["u_fsc_rank == 3"]},
+                            "then": [{"u_message": "Mister Money: Platinum tier unlocked.  Find the PowerCell in High-End."}],
+                            "else": [{"u_message": "Mister Money: Your account tier just went up.  Keep the scrap coming.", "type": "good"}]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_BADGES",
+    "effect": [
+      {
+        "if": {"math": ["u_fsc_total_sold > 0"]},
+        "then": [{"u_message": "Earned: First deposit"}],
+        "else": [{"u_message": "Locked: First deposit"}]
+      },
+      {
+        "if": {"math": ["u_fsc_mobile_sale + u_fsc_atm_sale >= 2"]},
+        "then": [{"u_message": "Earned: Both channels: sell by card and ATM"}],
+        "else": [{"u_message": "Locked: Both channels: sell by card and ATM"}]
+      },
+      {
+        "if": {"math": ["u_fsc_hq_visit == 1"]},
+        "then": [{"u_message": "Earned: Executive access: inspect the HQ terminal"}],
+        "else": [{"u_message": "Locked: Executive access: inspect the HQ terminal"}]
+      },
+      {"run_eocs": "EOC_FSC_MENU"}
+    ]
+  }
+]

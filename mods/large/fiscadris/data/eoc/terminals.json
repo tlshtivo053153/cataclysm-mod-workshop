@@ -1,0 +1,336 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_WAREHOUSE",
+    "effect": [
+      {"math": ["u_fsc_warehouse_visit = 1"]},
+      {
+        "if": {"u_query": "Buy 20 planks and 200 nails for 6000c?  Balance: <u_val:fsc_cents>c.", "default": false},
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_fsc_cents >= 6000"]}]},
+            "then": [
+              {"math": ["u_fsc_cents -= 6000"]},
+              {"math": ["u_fsc_purchases += 1"]},
+              {"math": ["u_fsc_spent += 6000"]},
+              {"u_spawn_item": "2x4", "count": 20, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "nail", "count": 200, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Fiscadris building supplies: 6000c paid.  Balance: <u_val:fsc_cents>c.", "type": "good"}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_SECURITY",
+    "effect": [
+      {"math": ["u_fsc_security_visit = 1"]},
+      {
+        "if": {"u_query": "Buy a riot armor suit and a riot helmet for 30000c?  Balance: <u_val:fsc_cents>c.", "default": false},
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_fsc_cents >= 30000"]}]},
+            "then": [
+              {"math": ["u_fsc_cents -= 30000"]},
+              {"math": ["u_fsc_purchases += 1"]},
+              {"math": ["u_fsc_spent += 30000"]},
+              {"u_spawn_item": "armor_riot", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "helmet_riot", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Fiscadris security equipment: 30000c paid.  Balance: <u_val:fsc_cents>c.", "type": "good"}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_MEDICAL",
+    "effect": [
+      {"math": ["u_fsc_medical_visit = 1"]},
+      {
+        "if": {
+          "u_query": "Restore all body parts to full HP and clear pain for 20000c?  Balance: <u_val:fsc_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {"math": ["u_fsc_cents >= 20000"]},
+                {
+                  "or": [
+                    {"math": ["u_hp( 'head' ) < u_hp_max( 'head' )"]},
+                    {"math": ["u_hp( 'torso' ) < u_hp_max( 'torso' )"]},
+                    {"math": ["u_hp( 'arm_l' ) < u_hp_max( 'arm_l' )"]},
+                    {"math": ["u_hp( 'arm_r' ) < u_hp_max( 'arm_r' )"]},
+                    {"math": ["u_hp( 'leg_l' ) < u_hp_max( 'leg_l' )"]},
+                    {"math": ["u_hp( 'leg_r' ) < u_hp_max( 'leg_r' )"]},
+                    {"math": ["u_pain() > 0"]}
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {"math": ["u_fsc_cents -= 20000"]},
+              {"math": ["u_fsc_services += 20000"]},
+              {"math": ["u_hp( 'head' ) = u_hp_max( 'head' )"]},
+              {"math": ["u_hp( 'torso' ) = u_hp_max( 'torso' )"]},
+              {"math": ["u_hp( 'arm_l' ) = u_hp_max( 'arm_l' )"]},
+              {"math": ["u_hp( 'arm_r' ) = u_hp_max( 'arm_r' )"]},
+              {"math": ["u_hp( 'leg_l' ) = u_hp_max( 'leg_l' )"]},
+              {"math": ["u_hp( 'leg_r' ) = u_hp_max( 'leg_r' )"]},
+              {"math": ["u_pain() = 0"]},
+              {"u_message": "Fiscadris advanced clinic: 20000c paid.  Balance: <u_val:fsc_cents>c.", "type": "good"}
+            ],
+            "else": [{"u_message": "No injuries or pain, or insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_BRANCH",
+    "effect": [
+      {"math": ["u_fsc_branch_visit = 1"]},
+      {
+        "if": {
+          "u_query": "Welcome to Fiscadris.  Our human staff are on indefinite leave.  Buy 5 x bandages, 4 x crackers, 4 x jerky for 1200c?  Balance: <u_val:fsc_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_fsc_cents >= 1200"]}]},
+            "then": [
+              {"math": ["u_fsc_cents -= 1200"]},
+              {"math": ["u_fsc_purchases += 1"]},
+              {"math": ["u_fsc_spent += 1200"]},
+              {"u_spawn_item": "bandages", "count": 5, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "crackers", "count": 4, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "jerky", "count": 4, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Paid 1200c.  Balance: <u_val:fsc_cents>c."}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_ATM_CORNER",
+    "effect": [
+      {"math": ["u_fsc_atm_corner_visit = 1"]},
+      {
+        "if": {
+          "u_query": "Emergency memo: keep the kiosks stocked even if the roads close.  Buy 2 x jerky, 2 x crackers for 500c?  Balance: <u_val:fsc_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_fsc_cents >= 500"]}]},
+            "then": [
+              {"math": ["u_fsc_cents -= 500"]},
+              {"math": ["u_fsc_purchases += 1"]},
+              {"math": ["u_fsc_spent += 500"]},
+              {"u_spawn_item": "jerky", "count": 2, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "crackers", "count": 2, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Paid 500c.  Balance: <u_val:fsc_cents>c."}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_LOCAL_BRANCH",
+    "effect": [
+      {"math": ["u_fsc_local_branch_visit = 1"]},
+      {
+        "if": {
+          "u_query": "Maintenance request: the vault door still sticks.  Try the handle first.  Buy 1 x hammer, 1 x screwdriver, 1 x pliers for 3500c?  Balance: <u_val:fsc_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_fsc_cents >= 3500"]}]},
+            "then": [
+              {"math": ["u_fsc_cents -= 3500"]},
+              {"math": ["u_fsc_purchases += 1"]},
+              {"math": ["u_fsc_spent += 3500"]},
+              {"u_spawn_item": "hammer", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "screwdriver", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "pliers", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Paid 3500c.  Balance: <u_val:fsc_cents>c."}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_DRIVE_THROUGH",
+    "effect": [
+      {"math": ["u_fsc_drive_through_visit = 1"]},
+      {
+        "if": {
+          "u_query": "Traffic advisory: abandoned vehicles may be repossessed.  Buy 1 x bottle jack, 1 x wrench for 9500c?  Balance: <u_val:fsc_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_fsc_cents >= 9500"]}]},
+            "then": [
+              {"math": ["u_fsc_cents -= 9500"]},
+              {"math": ["u_fsc_purchases += 1"]},
+              {"math": ["u_fsc_spent += 9500"]},
+              {"u_spawn_item": "jack", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "wrench", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Paid 9500c.  Balance: <u_val:fsc_cents>c."}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_DATACENTER",
+    "effect": [
+      {"math": ["u_fsc_datacenter_visit = 1"]},
+      {
+        "if": {
+          "u_query": "Server log: government link lost.  Billing systems operational.  Buy 1 x multitool, 1 x soldering iron, 2 x small tool battery for 18000c?  Balance: <u_val:fsc_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_fsc_cents >= 18000"]}]},
+            "then": [
+              {"math": ["u_fsc_cents -= 18000"]},
+              {"math": ["u_fsc_purchases += 1"]},
+              {"math": ["u_fsc_spent += 18000"]},
+              {"u_spawn_item": "multitool", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "soldering_iron", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "heavy_battery_cell", "count": 2, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Paid 18000c.  Balance: <u_val:fsc_cents>c."}
+            ],
+            "else": [{"u_message": "Insufficient balance.", "type": "bad"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_SALE",
+    "effect": [
+      {"math": ["_sold_before = u_fsc_total_sold"]},
+      {
+        "title": "Ground: Sell plain gold and silver bracelets and necklaces",
+        "search_data": [
+          {
+            "id": ["gold_bracelet", "gold_necklace", "silver_bracelet", "silver_necklace"],
+            "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]
+          }
+        ],
+        "true_eocs": ["EOC_FSC_EXCHANGE_PAY"],
+        "min_radius": 0,
+        "max_radius": 1,
+        "u_map_run_item_eocs": "manual_mult"
+      },
+      {"run_eocs": "EOC_FSC_RECEIPT"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE_PAY",
+    "effect": [
+      {"math": ["_count = max( 1, n_val( 'count' ) )"]},
+      {"math": ["_value = _count * 750"]},
+      {"math": ["_gross = _value"]},
+      {"if": {"math": ["u_fsc_branch == 0"]}, "then": [{"math": ["_value = max( 1, floor( _value * 0.5 ) )"]}]},
+      {"if": {"math": ["_value > 0"]}, "then": [{"run_eocs": "EOC_FSC_SETTLE"}]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_EXCHANGE",
+    "effect": [
+      {"math": ["u_fsc_exchange_visit = 1"]},
+      {"math": ["u_fsc_branch = 1"]},
+      {"run_eocs": "EOC_FSC_REFRESH_RANK"},
+      {
+        "if": {
+          "u_query": "Assay memo: plain gold and silver bracelets and necklaces accepted.  No stones.  Sell at 750c each from the ground nearby?",
+          "default": false
+        },
+        "then": [{"run_eocs": "EOC_FSC_EXCHANGE_SALE"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_CENTRAL",
+    "effect": [
+      {"math": ["u_fsc_central_visit = 1"]},
+      {"run_eocs": "EOC_FSC_REFRESH_RANK"},
+      {
+        "if": {
+          "u_query": "Private banking: bring the branch home.  Installation is permanent.  Black tier required.  Buy 1 x home ATM kit for 250000c?  Balance: <u_val:fsc_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_fsc_cents >= 250000"]}, {"math": ["u_fsc_rank >= 4"]}]},
+            "then": [
+              {"math": ["u_fsc_cents -= 250000"]},
+              {"math": ["u_fsc_purchases += 1"]},
+              {"math": ["u_fsc_spent += 250000"]},
+              {"u_spawn_item": "fsc_home_atm", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Paid 250000c.  Balance: <u_val:fsc_cents>c."}
+            ],
+            "else": [{"u_message": "Requires Black tier and sufficient funds."}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_HQ",
+    "effect": [
+      {"math": ["u_fsc_hq_visit = 1"]},
+      {"run_eocs": "EOC_FSC_REFRESH_RANK"},
+      {
+        "if": {
+          "u_query": "Board minutes: no quorum.  The employee discount remains active.  Installation is permanent.  Black tier required.  Buy 1 x home ATM kit for 220000c?  Balance: <u_val:fsc_cents>c.",
+          "default": false
+        },
+        "then": [
+          {
+            "if": {"and": [{"math": ["u_fsc_cents >= 220000"]}, {"math": ["u_fsc_rank >= 4"]}]},
+            "then": [
+              {"math": ["u_fsc_cents -= 220000"]},
+              {"math": ["u_fsc_purchases += 1"]},
+              {"math": ["u_fsc_spent += 220000"]},
+              {"u_spawn_item": "fsc_home_atm", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Paid 220000c.  Balance: <u_val:fsc_cents>c."}
+            ],
+            "else": [{"u_message": "Requires Black tier and sufficient funds."}]
+          }
+        ]
+      }
+    ]
+  }
+]

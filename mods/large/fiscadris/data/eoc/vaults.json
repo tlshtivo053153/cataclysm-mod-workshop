@@ -1,0 +1,66 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_VAULTS",
+    "effect": [
+      {
+        "title": "Locate a hidden vault within 180 tiles",
+        "run_eoc_selector": ["EOC_FSC_FIND_RESERVE", "EOC_FSC_FIND_MILITARY", "EOC_FSC_FIND_HOSPITAL", "EOC_FSC_FIND_FACTORY", "EOC_FSC_FIND_TREASURY"],
+        "names": ["Reserve Vault", "Military Vault", "Medical Vault", "Industrial Vault", "Underground Central Bank"],
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_FIND_MILITARY",
+    "effect": [
+      {"math": ["u_fsc_fee = 0"]},
+      {
+        "u_location_variable": {"context_val": "facility"},
+        "target_params": {"om_terrain": "fsc_vault_military", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+        "true_eocs": ["EOC_FSC_FOUND"],
+        "false_eocs": ["EOC_FSC_MISSING"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_FIND_HOSPITAL",
+    "effect": [
+      {"math": ["u_fsc_fee = 0"]},
+      {
+        "u_location_variable": {"context_val": "facility"},
+        "target_params": {"om_terrain": "fsc_vault_hospital", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+        "true_eocs": ["EOC_FSC_FOUND"],
+        "false_eocs": ["EOC_FSC_MISSING"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_FIND_FACTORY",
+    "effect": [
+      {"math": ["u_fsc_fee = 0"]},
+      {
+        "u_location_variable": {"context_val": "facility"},
+        "target_params": {"om_terrain": "fsc_vault_factory", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+        "true_eocs": ["EOC_FSC_FOUND"],
+        "false_eocs": ["EOC_FSC_MISSING"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_FSC_FIND_TREASURY",
+    "effect": [
+      {"math": ["u_fsc_fee = 0"]},
+      {
+        "u_location_variable": {"context_val": "facility"},
+        "target_params": {"om_terrain": "fsc_vault_treasury", "random": true, "cant_see": true, "search_range": 180, "z": 0},
+        "true_eocs": ["EOC_FSC_FOUND"],
+        "false_eocs": ["EOC_FSC_MISSING"]
+      }
+    ]
+  }
+]

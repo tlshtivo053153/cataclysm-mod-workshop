@@ -1,0 +1,17 @@
+[
+  {
+    "type": "ITEM",
+    "id": "fsc_flyer",
+    "category": "books",
+    "symbol": ",",
+    "color": "white",
+    "name": { "str": "Fiscadris flyer" },
+    "description": "Fiscadris — Lasting value for your future.\n\nTurn unwanted metal, electronic parts and precious metals into cash on the spot!  Just place your items at your feet and use your Fiscadris card.  Visit your nearest branch for even better rates.\n\nAnytime, anywhere, 24 hours a day, 365 days a year.\nWhatever comes your way, Fiscadris is by your side.",
+    "price": "0 cent",
+    "price_postapoc": "0 cent",
+    "material": [ "paper" ],
+    "flags": [ "PAPER_SHAPED" ],
+    "weight": "3 g",
+    "volume": "5 ml"
+  }
+]

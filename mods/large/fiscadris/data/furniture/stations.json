@@ -1,0 +1,86 @@
+[
+  {
+    "type": "furniture",
+    "id": "f_fsc_station_vendor",
+    "name": "Fiscadris vending machine",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_FSC_STATION_VENDOR"]},
+    "description": "Fiscadris vending machine.  Uses your Fiscadris account.  The display cycles through lunch specials for an office long gone.",
+    "symbol": "&",
+    "color": "light_green",
+    "move_cost_mod": 2,
+    "required_str": -1,
+    "flags": ["TRANSPARENT", "NOITEM", "PERMEABLE"]
+  },
+  {
+    "type": "furniture",
+    "id": "f_fsc_station_metals",
+    "name": "Fiscadris Metals",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_FSC_STATION_METALS"]},
+    "description": "Fiscadris Metals.  Uses your Fiscadris account.  A scrap of polished brass serves as a mirror above the keypad.",
+    "symbol": "&",
+    "color": "light_green",
+    "move_cost_mod": 2,
+    "required_str": -1,
+    "flags": ["TRANSPARENT", "NOITEM", "PERMEABLE"]
+  },
+  {
+    "type": "furniture",
+    "id": "f_fsc_station_arms",
+    "name": "Fiscadris Armory",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_FSC_STATION_ARMS"]},
+    "description": "Fiscadris Armory.  Uses your Fiscadris account.  The screen politely asks you to keep your fingers off the merchandise.",
+    "symbol": "&",
+    "color": "light_green",
+    "move_cost_mod": 2,
+    "required_str": -1,
+    "flags": ["TRANSPARENT", "NOITEM", "PERMEABLE"]
+  },
+  {
+    "type": "furniture",
+    "id": "f_fsc_station_industry",
+    "name": "Fiscadris Industry",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_FSC_STATION_INDUSTRY"]},
+    "description": "Fiscadris Industry.  Uses your Fiscadris account.  Its fan wheezes in time with an animated factory whistle.",
+    "symbol": "&",
+    "color": "light_green",
+    "move_cost_mod": 2,
+    "required_str": -1,
+    "flags": ["TRANSPARENT", "NOITEM", "PERMEABLE"]
+  },
+  {
+    "type": "furniture",
+    "id": "f_fsc_station_food",
+    "name": "Fiscadris Pantry",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_FSC_STATION_FOOD"]},
+    "description": "Fiscadris Pantry.  Uses your Fiscadris account.  A plastic sprig of parsley is the freshest thing on display.",
+    "symbol": "&",
+    "color": "light_green",
+    "move_cost_mod": 2,
+    "required_str": -1,
+    "flags": ["TRANSPARENT", "NOITEM", "PERMEABLE"]
+  },
+  {
+    "type": "furniture",
+    "id": "f_fsc_station_rental",
+    "name": "Fiscadris Long leases",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_FSC_STATION_RENTAL"]},
+    "description": "Fiscadris Long leases.  Uses your Fiscadris account.  An hourglass turns slowly beneath the words 'Take your time'.",
+    "symbol": "&",
+    "color": "light_green",
+    "move_cost_mod": 2,
+    "required_str": -1,
+    "flags": ["TRANSPARENT", "NOITEM", "PERMEABLE"]
+  },
+  {
+    "type": "furniture",
+    "id": "f_fsc_station_executive",
+    "name": "Fiscadris Executive console",
+    "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_FSC_STATION_EXECUTIVE"]},
+    "description": "Fiscadris Executive console.  Uses your Fiscadris account.  A little red light indicates that the board is still in session.",
+    "symbol": "&",
+    "color": "light_green",
+    "move_cost_mod": 2,
+    "required_str": -1,
+    "flags": ["TRANSPARENT", "NOITEM", "PERMEABLE"]
+  }
+]

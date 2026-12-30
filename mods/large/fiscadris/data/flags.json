@@ -1,0 +1,17 @@
+[
+  {
+    "type": "json_flag",
+    "id": "FSC_SELL_BULK",
+    "info": "Fiscadris sell rate: bulk 0.04 c/g."
+  },
+  {
+    "type": "json_flag",
+    "id": "FSC_SELL_ALLOY",
+    "info": "Fiscadris sell rate: alloy 0.12 c/g."
+  },
+  {
+    "type": "json_flag",
+    "id": "FSC_SELL_EXOTIC",
+    "info": "Fiscadris sell rate: exotic 4.0 c/g."
+  }
+]

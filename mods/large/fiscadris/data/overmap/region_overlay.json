@@ -1,0 +1,26 @@
+[
+  {
+    "type": "region_overlay",
+    "regions": ["all"],
+    "city": {
+      "shops": {
+        "fsc_site_branch": 385,
+        "fsc_site_warehouse": 300,
+        "fsc_site_atm_corner": 360,
+        "fsc_site_drive_through": 240,
+        "fsc_site_local_branch": 210,
+        "fsc_site_exchange": 60,
+        "fsc_site_medical": 100,
+        "fsc_site_security": 80,
+        "fsc_site_central": 40,
+        "fsc_site_datacenter": 20,
+        "fsc_site_hq": 5,
+        "fsc_site_reserve": 8,
+        "fsc_site_military": 6,
+        "fsc_site_hospital": 7,
+        "fsc_site_factory": 8,
+        "fsc_site_treasury": 2
+      }
+    }
+  }
+]

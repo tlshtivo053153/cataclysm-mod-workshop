@@ -1,0 +1,15 @@
+[
+  {
+    "type": "ITEM",
+    "id": "fsc_card",
+    "copy-from": "card_plastic_abstract",
+    "name": { "str": "Fiscadris card" },
+    "description": "A Fiscadris access card.  The balance is held by the account, not the card.  Printed on the back is the slogan \"Whatever comes your way, Fiscadris is by your side.\"",
+    "use_action": {
+      "type": "effect_on_conditions",
+      "menu_text": "Use Fiscadris card",
+      "effect_on_conditions": [ "EOC_FSC_OPEN_MOBILE" ]
+    },
+    "extend": { "flags": [ "TRADER_AVOID" ] }
+  }
+]

@@ -1,0 +1,845 @@
+[
+  {
+    "type": "ITEM",
+    "id": "plank_short",
+    "copy-from": "plank_short",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "short plank"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "plank_long",
+    "copy-from": "plank_long",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "long plank"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "2x4",
+    "copy-from": "2x4",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "plank"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "splinter",
+    "copy-from": "splinter",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str_sp": "splintered wood"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "scrap_denim",
+    "copy-from": "scrap_denim",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str_sp": "denim scraps"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "scrap_canvas",
+    "copy-from": "scrap_canvas",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str_sp": "canvas scraps"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "cotton_patchwork",
+    "copy-from": "cotton_patchwork",
+    "name": {
+      "str": "cotton patch",
+      "str_pl": "cotton patches"
+    },
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "sheet_cotton",
+    "copy-from": "sheet_cotton",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "cotton sheet"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "sheet_cotton_patchwork",
+    "copy-from": "sheet_cotton_patchwork",
+    "name": {
+      "str": "patchwork cotton sheet"
+    },
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "canvas_patch",
+    "copy-from": "canvas_patch",
+    "name": {
+      "str": "canvas patch",
+      "str_pl": "canvas patches"
+    },
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "sheet_canvas_patchwork",
+    "copy-from": "sheet_canvas_patchwork",
+    "name": {
+      "str": "patchwork canvas sheet"
+    },
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "lycra_patch",
+    "copy-from": "lycra_patch",
+    "name": {
+      "str": "Lycra patch",
+      "str_pl": "Lycra patches"
+    },
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "sheet_lycra_patchwork",
+    "copy-from": "sheet_lycra_patchwork",
+    "name": {
+      "str": "patchwork Lycra sheet"
+    },
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "leather",
+    "copy-from": "leather",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "leather patch",
+      "str_pl": "leather patches"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "fur",
+    "copy-from": "fur",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "fur patch",
+      "str_pl": "fur patches"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "sheet_leather_patchwork",
+    "copy-from": "sheet_leather_patchwork",
+    "name": {
+      "str": "patchwork leather sheet"
+    },
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "sheet_fur_patchwork",
+    "copy-from": "sheet_fur_patchwork",
+    "name": {
+      "str": "patchwork fur sheet"
+    },
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "sheet_faux_fur_patchwork",
+    "copy-from": "sheet_faux_fur_patchwork",
+    "name": {
+      "str": "patchwork faux fur sheet"
+    },
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "plastic_chunk",
+    "copy-from": "plastic_chunk",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "plastic chunk"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "plastic_sheet_small",
+    "copy-from": "plastic_sheet_small",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "plastic sheet"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "scrap",
+    "copy-from": "scrap",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str_sp": "scrap metal"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "spike",
+    "copy-from": "spike",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "spike"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "sheet_metal_small",
+    "copy-from": "sheet_metal_small",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "small metal sheet"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "steel_chunk",
+    "copy-from": "steel_chunk",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "chunk of steel",
+      "str_pl": "chunks of steel"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "steel_lump",
+    "copy-from": "steel_lump",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "lump of steel",
+      "str_pl": "lumps of steel"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "hinge",
+    "copy-from": "hinge",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "hinge"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "lc_steel_chunk",
+    "copy-from": "lc_steel_chunk",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "chunk of mild steel",
+      "str_pl": "chunks of mild steel"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "lc_steel_lump",
+    "copy-from": "lc_steel_lump",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "lump of mild steel",
+      "str_pl": "lumps of mild steel"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "chunk_cast_iron",
+    "copy-from": "chunk_cast_iron",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str_sp": "cast iron chunk"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "glass_sheet",
+    "copy-from": "glass_sheet",
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    },
+    "name": {
+      "str": "sheet of glass",
+      "str_pl": "sheets of glass"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "sheet_neoprene_patchwork",
+    "copy-from": "sheet_neoprene_patchwork",
+    "name": {
+      "str": "patchwork neoprene sheet"
+    },
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "sheet_nylon_patchwork",
+    "copy-from": "sheet_nylon_patchwork",
+    "name": {
+      "str_sp": "patchwork synthetic fabric sheet"
+    },
+    "extend": {
+      "flags": [
+        "FSC_SELL_BULK"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "e_scrap",
+    "copy-from": "e_scrap",
+    "name": { "str": "electronic scrap" },
+    "extend": { "flags": [ "FSC_SELL_ALLOY" ] }
+  },
+  {
+    "type": "ITEM",
+    "id": "scrap_aluminum",
+    "copy-from": "scrap_aluminum",
+    "name": { "str_sp": "scrap aluminum" },
+    "extend": { "flags": [ "FSC_SELL_ALLOY" ] }
+  },
+  {
+    "type": "ITEM",
+    "id": "cu_pipe",
+    "copy-from": "cu_pipe",
+    "extend": {
+      "flags": [
+        "FSC_SELL_ALLOY"
+      ]
+    },
+    "name": {
+      "str": "copper tubing"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "scrap_brass",
+    "copy-from": "scrap_brass",
+    "extend": {
+      "flags": [
+        "FSC_SELL_ALLOY"
+      ]
+    },
+    "name": {
+      "str": "chunk of brass",
+      "str_pl": "chunks of brass"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "scrap_copper",
+    "copy-from": "scrap_copper",
+    "extend": {
+      "flags": [
+        "FSC_SELL_ALLOY"
+      ]
+    },
+    "name": {
+      "str": "chunk of copper",
+      "str_pl": "chunks of copper"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "copper_rod",
+    "copy-from": "copper_rod",
+    "extend": {
+      "flags": [
+        "FSC_SELL_ALLOY"
+      ]
+    },
+    "name": {
+      "str": "copper rod"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "scrap_kevlar",
+    "copy-from": "scrap_kevlar",
+    "extend": {
+      "flags": [
+        "FSC_SELL_EXOTIC"
+      ]
+    },
+    "name": {
+      "str_sp": "Kevlar scraps"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "kevlar_patch",
+    "copy-from": "kevlar_patch",
+    "extend": {
+      "flags": [
+        "FSC_SELL_EXOTIC"
+      ]
+    },
+    "name": {
+      "str": "Kevlar patch",
+      "str_pl": "Kevlar patches"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "sheet_kevlar",
+    "copy-from": "sheet_kevlar",
+    "extend": {
+      "flags": [
+        "FSC_SELL_EXOTIC"
+      ]
+    },
+    "name": {
+      "str": "Kevlar sheet"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "sheet_kevlar_patchwork",
+    "copy-from": "sheet_kevlar_patchwork",
+    "name": {
+      "str": "patchwork Kevlar sheet"
+    },
+    "extend": {
+      "flags": [
+        "FSC_SELL_EXOTIC"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "scrap_nomex",
+    "copy-from": "scrap_nomex",
+    "extend": {
+      "flags": [
+        "FSC_SELL_EXOTIC"
+      ]
+    },
+    "name": {
+      "str_sp": "Nomex scraps"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "nomex",
+    "copy-from": "nomex",
+    "extend": {
+      "flags": [
+        "FSC_SELL_EXOTIC"
+      ]
+    },
+    "name": {
+      "str": "Nomex patch",
+      "str_pl": "Nomex patches"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "sheet_nomex_patchwork",
+    "copy-from": "sheet_nomex_patchwork",
+    "name": {
+      "str": "patchwork Nomex sheet"
+    },
+    "extend": {
+      "flags": [
+        "FSC_SELL_EXOTIC"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "felt_patch",
+    "copy-from": "felt_patch",
+    "extend": {
+      "flags": [
+        "FSC_SELL_EXOTIC"
+      ]
+    },
+    "name": {
+      "str": "felt patch",
+      "str_pl": "felt patches"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "sheet_felt_patchwork",
+    "copy-from": "sheet_felt_patchwork",
+    "name": {
+      "str": "patchwork felt sheet"
+    },
+    "extend": {
+      "flags": [
+        "FSC_SELL_EXOTIC"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "engine_block_massive",
+    "name": {"str": "massive engine block"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "engine_block_massive"
+  },
+  {
+    "type": "ITEM",
+    "id": "engine_block_large",
+    "name": {"str": "large engine block"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "engine_block_large"
+  },
+  {
+    "type": "ITEM",
+    "id": "engine_block_medium",
+    "name": {"str": "medium engine block"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "engine_block_medium"
+  },
+  {
+    "type": "ITEM",
+    "id": "engine_block_small",
+    "name": {"str": "small engine block"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "engine_block_small"
+  },
+  {
+    "type": "ITEM",
+    "id": "engine_block_tiny",
+    "name": {"str": "tiny engine block"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "engine_block_tiny"
+  },
+  {
+    "type": "ITEM",
+    "id": "motorcycle_headlight",
+    "name": {"str": "motorcycle headlight"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "motorcycle_headlight"
+  },
+  {
+    "type": "ITEM",
+    "id": "v_motorcycle_kickstand_item",
+    "name": {"str": "motorcycle kickstand"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "v_motorcycle_kickstand_item"
+  },
+  {"type": "ITEM", "id": "drivebelt", "name": {"str": "drive belt"}, "extend": {"flags": ["FSC_SELL_BULK"]}, "copy-from": "drivebelt"},
+  {
+    "type": "ITEM",
+    "id": "filter_air",
+    "name": {"str": "air filter"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "filter_air"
+  },
+  {
+    "type": "ITEM",
+    "id": "filter_liquid",
+    "name": {"str": "automotive filter"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "filter_liquid"
+  },
+  {"type": "ITEM", "id": "glowplug", "name": {"str": "glow plug"}, "extend": {"flags": ["FSC_SELL_BULK"]}, "copy-from": "glowplug"},
+  {
+    "type": "ITEM",
+    "id": "compressor",
+    "name": {"str": "compressor"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "compressor"
+  },
+  {
+    "type": "ITEM",
+    "id": "nitrogen_membrane_filter",
+    "name": {"str": "nitrogen membrane filter"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "nitrogen_membrane_filter"
+  },
+  {"type": "ITEM", "id": "hd_pipe", "name": {"str": "heavy duty pipe"}, "extend": {"flags": ["FSC_SELL_BULK"]}, "copy-from": "hd_pipe"},
+  {
+    "type": "ITEM",
+    "id": "hd_pipe_fittings",
+    "name": {"str": "set of heavy duty pipe fittings", "str_pl": "sets of heavy duty pipe fittings"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "hd_pipe_fittings"
+  },
+  {
+    "type": "ITEM",
+    "id": "hd_valve",
+    "name": {"str": "heavy duty valve"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "hd_valve"
+  },
+  {
+    "type": "ITEM",
+    "id": "pressure_gauge",
+    "name": {"str": "pressure gauge"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "pressure_gauge"
+  },
+  {"type": "ITEM", "id": "pyrometer", "name": {"str": "pyrometer"}, "extend": {"flags": ["FSC_SELL_BULK"]}, "copy-from": "pyrometer"},
+  {
+    "type": "ITEM",
+    "id": "hd_compressor",
+    "name": {"str": "industrial compressor"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "hd_compressor"
+  },
+  {
+    "type": "ITEM",
+    "id": "scrap_cast_iron",
+    "name": {"str_sp": "scrap cast iron"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "scrap_cast_iron"
+  },
+  {
+    "type": "ITEM",
+    "id": "lens",
+    "name": {"str": "high-quality lens", "str_pl": "high-quality lenses"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "lens"
+  },
+  {
+    "type": "ITEM",
+    "id": "lens_small",
+    "name": {"str": "small high-quality lens", "str_pl": "small high-quality lenses"},
+    "extend": {"flags": ["FSC_SELL_BULK"]},
+    "copy-from": "lens_small"
+  },
+  {"type": "ITEM", "id": "circuit", "name": {"str": "circuit board"}, "extend": {"flags": ["FSC_SELL_ALLOY"]}, "copy-from": "circuit"},
+  {"type": "ITEM", "id": "magnetron", "name": {"str": "magnetron"}, "extend": {"flags": ["FSC_SELL_ALLOY"]}, "copy-from": "magnetron"},
+  {
+    "type": "ITEM",
+    "id": "scrap_tin",
+    "name": {"str_sp": "scrap tin"},
+    "extend": {"flags": ["FSC_SELL_ALLOY"]},
+    "copy-from": "scrap_tin"
+  },
+  {"type": "ITEM", "id": "cable_xlr", "name": {"str": "XLR cable"}, "extend": {"flags": ["FSC_SELL_ALLOY"]}, "copy-from": "cable_xlr"},
+  {
+    "type": "ITEM",
+    "id": "cable_speaker",
+    "name": {"str": "speaker cable"},
+    "extend": {"flags": ["FSC_SELL_ALLOY"]},
+    "copy-from": "cable_speaker"
+  },
+  {
+    "type": "ITEM",
+    "id": "cable_instrument",
+    "name": {"str": "instrument cable"},
+    "extend": {"flags": ["FSC_SELL_ALLOY"]},
+    "copy-from": "cable_instrument"
+  },
+  {
+    "type": "ITEM",
+    "id": "exodii_computer",
+    "name": {"str": "unfamiliar electronic thingy", "str_pl": "unfamiliar electronic thingies"},
+    "extend": {"flags": ["FSC_SELL_ALLOY"]},
+    "copy-from": "exodii_computer"
+  },
+  {
+    "type": "ITEM",
+    "id": "exodii_micro_computer",
+    "name": {"str": "small unfamiliar electronic thingy", "str_pl": "small unfamiliar electronic thingies"},
+    "extend": {"flags": ["FSC_SELL_ALLOY"]},
+    "copy-from": "exodii_micro_computer"
+  },
+  {
+    "type": "ITEM",
+    "id": "exodii_sensor",
+    "name": {"str": "cybernetic sensor"},
+    "extend": {"flags": ["FSC_SELL_ALLOY"]},
+    "copy-from": "exodii_sensor"
+  },
+  {
+    "type": "ITEM",
+    "id": "yrax_electronics",
+    "name": {"str_sp": "woven metallics"},
+    "extend": {"flags": ["FSC_SELL_ALLOY"]},
+    "copy-from": "yrax_electronics"
+  },
+  {
+    "type": "ITEM",
+    "id": "yrax_sensor",
+    "name": {"str_sp": "sensor assembly"},
+    "extend": {"flags": ["FSC_SELL_ALLOY"]},
+    "copy-from": "yrax_sensor"
+  },
+  {"type": "ITEM", "id": "wood_panel", "copy-from": "wood_panel", "name": {"str": "wooden panel"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "wire_mesh", "copy-from": "wire_mesh", "name": {"str": "steel mesh", "str_pl": "steel meshes"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "rebar", "copy-from": "rebar", "name": {"str": "rebar"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "spring", "copy-from": "spring", "name": {"str": "spring"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "processor", "copy-from": "processor", "name": {"str": "processor board"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "RAM", "copy-from": "RAM", "name": {"str": "RAM"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "amplifier", "copy-from": "amplifier", "name": {"str": "amplifier circuit"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "receiver", "copy-from": "receiver", "name": {"str": "signal receiver"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "antenna", "copy-from": "antenna", "name": {"str": "antenna"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "motor_micro", "copy-from": "motor_micro", "name": {"str": "micro electric motor"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "brick", "copy-from": "brick", "name": {"str": "brick"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "lock", "copy-from": "lock", "name": {"str": "small lock and key", "str_pl": "small locks and keys"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "scrap_bronze", "copy-from": "scrap_bronze", "name": {"str": "chunk of bronze", "str_pl": "chunks of bronze"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "sheet_metal", "copy-from": "sheet_metal", "name": {"str_sp": "sheet metal"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "wood_block", "copy-from": "wood_block", "name": {"str": "small wood block"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "wooden_post", "copy-from": "wooden_post", "name": {"str": "wooden post"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "rubber_tire_chunk", "copy-from": "rubber_tire_chunk", "name": {"str": "thick rubber chunk"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "plastic_sheet", "copy-from": "plastic_sheet", "name": {"str": "large plastic sheet"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "rigid_plastic_sheet", "copy-from": "rigid_plastic_sheet", "name": {"str": "rigid plastic sheet"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "blade", "copy-from": "blade", "name": {"str": "blade"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "blade_scythe", "copy-from": "blade_scythe", "name": {"str": "scythe blade"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "circsaw_blade", "copy-from": "circsaw_blade", "name": {"str": "circular sawblade"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "thermostat", "copy-from": "thermostat", "name": {"str": "bimetal thermostat"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "pilot_light", "copy-from": "pilot_light", "name": {"str": "pilot light"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "transponder", "copy-from": "transponder", "name": {"str": "transponder circuit"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "large_lcd_screen", "copy-from": "large_lcd_screen", "name": {"str": "large LCD screen"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "small_lcd_screen", "copy-from": "small_lcd_screen", "name": {"str": "small LCD screen"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "clockworks", "copy-from": "clockworks", "name": {"str_sp": "clockworks"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "light_bulb", "copy-from": "light_bulb", "name": {"str": "light bulb"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "evaporator_coil", "copy-from": "evaporator_coil", "name": {"str": "evaporator coil"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "condensor_coil", "copy-from": "condensor_coil", "name": {"str": "condensor coil"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "fire_brick", "copy-from": "fire_brick", "name": {"str": "fire brick"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "breadboard", "copy-from": "breadboard", "name": {"str": "breadboard"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "wood_beam", "copy-from": "wood_beam", "name": {"str": "heavy wooden beam"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "wooden_post_short", "copy-from": "wooden_post_short", "name": {"str": "short wooden post"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "wooden_post_long", "copy-from": "wooden_post_long", "name": {"str": "long wooden post"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "wood_sheet", "copy-from": "wood_sheet", "name": {"str": "large wooden sheet"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "rubber_tire_strip", "copy-from": "rubber_tire_strip", "name": {"str": "rubber tire strip"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "steel_armor", "copy-from": "steel_armor", "name": {"str": "steel plate"}, "extend": {"flags": ["FSC_SELL_BULK"]}},
+  {"type": "ITEM", "id": "hard_steel_armor", "copy-from": "hard_steel_armor", "name": {"str": "hard steel plate"}, "extend": {"flags": ["FSC_SELL_BULK"]}}
+]
