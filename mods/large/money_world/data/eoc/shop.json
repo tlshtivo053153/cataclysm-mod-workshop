@@ -100,6 +100,81 @@
             "condition": {"and": [{"math": ["u_mw_cents >= floor( 3600 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
             "id": "EOC_MW_BUY_223"
           },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_9mm_plus", "price": "6000", "rank": "0", "count": "50"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 6000 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_9mm_plus"
+          },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_223_plus", "price": "7200", "rank": "0", "count": "30"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 7200 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_223_plus"
+          },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_556_plus", "price": "8100", "rank": "0", "count": "30"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 8100 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_556_plus"
+          },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_shot_00_plus", "price": "6000", "rank": "0", "count": "20"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 6000 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_shot_00_plus"
+          },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_shot_slug_plus", "price": "6400", "rank": "0", "count": "20"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 6400 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_shot_slug_plus"
+          },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_22_lr_plus", "price": "4000", "rank": "0", "count": "80"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 4000 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_22_lr_plus"
+          },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_357mag_fmj_plus", "price": "9000", "rank": "0", "count": "50"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 9000 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_357mag_fmj_plus"
+          },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_10mm_fmj_plus", "price": "6000", "rank": "0", "count": "40"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 6000 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_10mm_fmj_plus"
+          },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_57mm_plus", "price": "7200", "rank": "0", "count": "40"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 7200 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_57mm_plus"
+          },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_3006_plus", "price": "9000", "rank": "0", "count": "20"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 9000 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_3006_plus"
+          },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_308_plus", "price": "9200", "rank": "0", "count": "20"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 9200 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_308_plus"
+          },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_45_acp_plus", "price": "4500", "rank": "0", "count": "30"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 4500 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_45_acp_plus"
+          },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_38_special_plus", "price": "4000", "rank": "0", "count": "40"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 4000 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_38_special_plus"
+          },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_40sw_plus", "price": "6400", "rank": "0", "count": "40"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 6400 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_40sw_plus"
+          },
+          {
+            "effect": {"run_eocs": "EOC_MW_BUY", "variables": {"item_id": "mw_ammo_50bmg_plus", "price": "30000", "rank": "0", "count": "25"}},
+            "condition": {"and": [{"math": ["u_mw_cents >= floor( 30000 * ( 10 - u_mw_black ) / 10 )"]}, {"math": ["u_mw_rank >= 0"]}]},
+            "id": "EOC_MW_BUY_50bmg_plus"
+          },
           "EOC_MW_SHOP"
         ],
         "names": [
@@ -109,9 +184,24 @@
           "aspirin x10 — 600c (540c member)",
           "Meridian 9mm x50 — 3000c (2700c member)",
           "Meridian .223 x30 — 3600c (3240c member)",
+          "Meridian 9mm Plus x50 — 6000c (5400c member)",
+          "Meridian .223 Plus x30 — 7200c (6480c member)",
+          "Meridian 5.56 Plus x30 — 8100c (7290c member)",
+          "Meridian Buckshot Plus x20 — 6000c (5400c member)",
+          "Meridian Slug Plus x20 — 6400c (5760c member)",
+          "Meridian .22 LR Plus x80 — 4000c (3600c member)",
+          "Meridian .357 Magnum FMJ Plus x50 — 9000c (8100c member)",
+          "Meridian 10mm Auto FMJ Plus x40 — 6000c (5400c member)",
+          "Meridian 5.7x28mm SS190 Plus x40 — 7200c (6480c member)",
+          "Meridian .30-06 FMJ Plus x20 — 9000c (8100c member)",
+          "Meridian .308 Winchester Plus x20 — 9200c (8280c member)",
+          "Meridian .45 ACP FMJ Plus x30 — 4500c (4050c member)",
+          "Meridian .38 Special JHP Plus x40 — 4000c (3600c member)",
+          "Meridian .40 S&W JHP Plus x40 — 6400c (5760c member)",
+          "Meridian .50 BMG M33 Ball Plus x25 — 30000c (27000c member)",
           "Back"
         ],
-        "keys": ["a", "b", "c", "d", "e", "f", "g"],
+        "keys": ["a", "b", "c", "d", "e", "f", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "g"],
         "descriptions": [
           "Rank 0 - stops bleeding",
           "Rank 0 - disinfects bites",
@@ -119,6 +209,21 @@
           "Rank 0 - painkiller",
           "Rank 0 - pistol ammo",
           "Rank 0 - rifle ammo",
+          "Rank 0 - 9mm, +13 damage and +6 armor penetration",
+          "Rank 0 - .223, +20 damage and +6 armor penetration",
+          "Rank 0 - +18 damage and +6 armor penetration",
+          "Rank 0 - +30 damage and +6 armor penetration (+8 damage per pellet)",
+          "Rank 0 - +25 damage and +6 armor penetration",
+          "Rank 0 - +6 damage and +6 armor penetration",
+          "Rank 0 - +17 damage and +6 armor penetration",
+          "Rank 0 - +14 damage and +6 armor penetration",
+          "Rank 0 - +10 damage and +6 armor penetration",
+          "Rank 0 - +30 damage and +6 armor penetration",
+          "Rank 0 - +31 damage and +6 armor penetration",
+          "Rank 0 - +14 damage and +6 armor penetration",
+          "Rank 0 - +11 damage and +6 armor penetration",
+          "Rank 0 - +15 damage and +6 armor penetration",
+          "Rank 0 - +66 damage and +6 armor penetration",
           "Back to catalog."
         ],
         "title": "Consumables / Black Card member price in brackets",

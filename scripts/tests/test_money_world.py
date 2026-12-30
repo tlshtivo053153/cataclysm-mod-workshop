@@ -55,7 +55,7 @@ def test_catalog_prices_and_resale():
                 {"math": [f"u_mw_cents >= floor( {data['price']} * ( 10 - u_mw_black ) / 10 )"]},
                 {"math": [f"u_mw_rank >= {data['rank']}"]},
             ]
-    assert len(products) == 80
+    assert len(products) == 95
     assert not materials.intersection(products)
 
 
@@ -308,6 +308,7 @@ def test_ammo_exchange():
         for offer in action["effect"][0].get("run_eoc_selector", [])
         if isinstance(offer, dict)
     }
+    upgrades = {x["id"]: x for x in json.loads((DATA / "items/ammo_plus.json").read_text())}
     for base, price, count in [("9mm", "3000", "50"), ("223", "3600", "30")]:
         offer = offers["EOC_MW_BUY_" + base]
         assert (offer["item_id"], offer["price"], offer["count"]) == (
@@ -315,6 +316,26 @@ def test_ammo_exchange():
             price,
             count,
         )
+        plus = offers["EOC_MW_BUY_" + base + "_plus"]
+        assert plus["count"] == count
+        assert int(plus["price"]) == int(price) * 2
+
+    consumables = next(e for e in shop if e["id"] == "EOC_MW_SHOP_CONS")["effect"][0]
+    size = len(consumables["run_eoc_selector"])
+    assert size == len(consumables["names"]) == len(consumables["descriptions"])
+    assert size == len(consumables["keys"]) == len(set(consumables["keys"]))
+    assert len(upgrades) == len(bases)
+    boosts = [13, 20, 18, 30, 25, 6, 17, 14, 10, 30, 31, 14, 11, 15, 66]
+    for base, boost in zip(bases, boosts, strict=True):
+        plus = offers["EOC_MW_BUY_" + base + "_plus"]
+        item = upgrades[plus["item_id"]]
+        assert item["copy-from"] == "mw_ammo_" + base
+        assert item["id"] not in sales
+        damage = item["relative"]["damage"]
+        assert damage["amount"] == boost
+        assert damage["armor_penetration"] == 6
+    pellets = upgrades["mw_ammo_shot_00_plus"]["shot_damage"]
+    assert (pellets["amount"], pellets["armor_penetration"]) == (23, 6)
 
 
 def test_resource_box():
