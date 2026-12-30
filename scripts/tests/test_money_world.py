@@ -534,3 +534,17 @@ def test_bounty_and_policy_guards():
     assert {"math": ["u_mw_cover = 0"]} in bank["EOC_MW_CLAIM"]["effect"]
     supply = bank["EOC_MW_SUPPLY_CLAIM"]["effect"][0]
     assert supply["then"][0]["then"][0] == {"math": ["u_mw_supply = 0"]}
+
+
+def test_meridian_member_starting_items():
+    professions = json.loads((DATA / "professions.json").read_text())
+    member = next(p for p in professions if p["id"] == "mw_member")
+    entries = member["items"]["both"]["entries"]
+    for item, count in {"mw_card": 1, "mw_flyer": 1, "silver_bracelet": 1, "e_scrap": 5}.items():
+        matches = [entry for entry in entries if entry.get("item") == item]
+        assert len(matches) == 1
+        assert matches[0].get("count", 1) == count
+        assert matches[0].get("prob", 100) == 100
+    (flyer,) = json.loads((DATA / "items/flyer.json").read_text())
+    assert flyer["id"] == "mw_flyer"
+    assert "snippet_category" not in flyer

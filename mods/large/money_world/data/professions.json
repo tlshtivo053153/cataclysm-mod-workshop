@@ -1,0 +1,33 @@
+[
+  {
+    "type": "profession",
+    "id": "mw_member",
+    "name": "Meridian Member",
+    "description": "You opened a Meridian account just before the world ended.  The sign-up bonus was nothing special, but apparently the bank is still open.",
+    "npc_background": "BG_survival_story_EVACUEE",
+    "points": 0,
+    "items": {
+      "both": {
+        "entries": [
+          { "item": "jeans" },
+          { "item": "longshirt" },
+          { "item": "socks" },
+          { "item": "sneakers" },
+          { "item": "mbag" },
+          { "item": "pockknife" },
+          { "item": "water_clean" },
+          { "item": "wristwatch" },
+          { "group": "charged_smart_phone" },
+          { "group": "starter_wallet_full" },
+          { "group": "charged_matches" },
+          { "item": "mw_card" },
+          { "item": "silver_bracelet" },
+          { "item": "e_scrap", "count": 5 },
+          { "item": "mw_flyer" }
+        ]
+      },
+      "male": { "entries": [ { "item": "boxer_shorts" } ] },
+      "female": { "entries": [ { "item": "bra" }, { "item": "panties" } ] }
+    }
+  }
+]
