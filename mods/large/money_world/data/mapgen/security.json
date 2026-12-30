@@ -12,7 +12,7 @@
         "__#hhhh.hhhh#.G..G..G#__",
         "__#.........#........#__",
         "__#..dd.dd..#........#__",
-        "__#..C..C...#.kk...kk#__",
+        "__#J.C..C...#.kk...kk#__",
         "__#.........#........#__",
         "__#.........#........#__",
         "__#####+#########L####__",
@@ -40,7 +40,8 @@
         "_": "t_pavement",
         "y": "t_pavement_y",
         "L": "t_door_metal_pickable",
-        "|": "t_bars"
+        "|": "t_bars",
+        "J": "t_floor"
       },
       "furniture": {
         "A": "f_mw_atm",
@@ -54,22 +55,10 @@
         "k": "f_locker",
         "h": "f_console",
         "G": "f_gunsafe_ml",
-        "l": "f_sofa"
+        "l": "f_sofa",
+        "J": "f_mw_station_vendor"
       },
-      "items": {
-        "G": {
-          "item": "mansion_guns",
-          "chance": 20
-        },
-        "k": {
-          "item": "museum_security",
-          "chance": 25
-        },
-        "f": {
-          "item": "SUS_fridge_breakroom",
-          "chance": 55
-        }
-      }
+      "items": {"G": {"item": "mansion_guns", "chance": 20}, "k": {"item": "museum_security", "chance": 25}, "f": {"item": "SUS_fridge_breakroom", "chance": 55}}
     }
   }
 ]

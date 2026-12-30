@@ -39,5 +39,32 @@
     "revert_to_itype": "null",
     "death_drops": {"entries": []},
     "death_function": {"corpse_type": "NO_CORPSE"}
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_mw_tracker",
+    "name": {"str": "Meridian tracker"},
+    "description": "An alternate recovery model assigned to debt collection.",
+    "hp": 20,
+    "speed": 105,
+    "copy-from": "mon_mw_collector_light"
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_mw_interceptor",
+    "name": {"str": "Meridian interceptor"},
+    "description": "An alternate recovery model assigned to debt collection.",
+    "hp": 55,
+    "speed": 115,
+    "copy-from": "mon_mw_collector"
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_mw_shield",
+    "name": {"str": "Meridian shield"},
+    "description": "An alternate recovery model assigned to debt collection.",
+    "hp": 110,
+    "speed": 85,
+    "copy-from": "mon_mw_collector_heavy"
   }
 ]

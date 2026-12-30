@@ -1,0 +1,210 @@
+[
+  {
+    "type": "ITEM",
+    "id": "mw_series_demolisher",
+    "name": {"str_sp": "Meridian Demolisher"},
+    "description": "Worker series sledge hammer with a lightweight frame.",
+    "copy-from": "hammer_sledge",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_constructor",
+    "name": {"str_sp": "Meridian Constructor"},
+    "description": "Worker series hammer with a lightweight frame.",
+    "copy-from": "hammer",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_lumberjack",
+    "name": {"str_sp": "Meridian Lumberjack"},
+    "description": "Worker series wood axe with a lightweight frame.",
+    "copy-from": "ax",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_cutter",
+    "name": {"str_sp": "Meridian Cutter"},
+    "description": "Worker series hacksaw with a lightweight frame.",
+    "copy-from": "hacksaw",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_mechanic",
+    "name": {"str_sp": "Meridian Mechanic"},
+    "description": "Worker series adjustable wrench with a lightweight frame.",
+    "copy-from": "wrench",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_lookout",
+    "name": {"str_sp": "Meridian Lookout"},
+    "description": "Explorer series pair of binoculars with a lightweight frame.",
+    "copy-from": "binoculars",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_expedition",
+    "name": {"str_sp": "Meridian Expedition"},
+    "description": "Explorer series backpack with a lightweight frame.",
+    "copy-from": "backpack",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_trailblazer",
+    "name": {"str_sp": "Meridian Trailblazer"},
+    "description": "Explorer series combat boots (pair) with a lightweight frame.",
+    "copy-from": "boots_combat",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_nomad",
+    "name": {"str_sp": "Meridian Nomad"},
+    "description": "Explorer series plastic canteen with a lightweight frame.",
+    "copy-from": "canteen",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_shelter",
+    "name": {"str_sp": "Meridian Shelter"},
+    "description": "Explorer series sleeping bag with a lightweight frame.",
+    "copy-from": "sleeping_bag",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_bastion",
+    "name": {"str_sp": "Meridian Bastion"},
+    "description": "Guardian series riot armor suit with a lightweight frame.",
+    "copy-from": "armor_riot",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_sentinel",
+    "name": {"str_sp": "Meridian Sentinel"},
+    "description": "Guardian series riot helmet with a lightweight frame.",
+    "copy-from": "helmet_riot",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_guardian",
+    "name": {"str_sp": "Meridian Guardian"},
+    "description": "Guardian series army helmet with a lightweight frame.",
+    "copy-from": "helmet_army",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_breacher",
+    "name": {"str_sp": "Meridian Breacher"},
+    "description": "Guardian series Halligan bar with a lightweight frame.",
+    "copy-from": "halligan",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_vanguard",
+    "name": {"str_sp": "Meridian Vanguard"},
+    "description": "Guardian series steel spear with a lightweight frame.",
+    "copy-from": "spear_steel",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_fusion",
+    "name": {"str_sp": "Meridian Fusion"},
+    "description": "Engineer series arc welder with a lightweight frame.",
+    "copy-from": "welder",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_spark",
+    "name": {"str_sp": "Meridian Spark"},
+    "description": "Engineer series soldering iron with a lightweight frame.",
+    "copy-from": "soldering_iron",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_rotary",
+    "name": {"str_sp": "Meridian Rotary"},
+    "description": "Engineer series hand drill with a lightweight frame.",
+    "copy-from": "hand_drill",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_shear",
+    "name": {"str_sp": "Meridian Shear"},
+    "description": "Engineer series pair of bolt cutters with a lightweight frame.",
+    "copy-from": "boltcutters",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_series_recycler",
+    "name": {"str_sp": "Meridian Recycler"},
+    "description": "Engineer series multitool with a lightweight frame.",
+    "copy-from": "multitool",
+    "proportional": {"weight": 0.7}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_station_metals",
+    "name": {"str_sp": "Meridian Metals kit"},
+    "description": "Deploy permanently for access to Metals.",
+    "use_action": {"type": "deploy_furn", "furn_type": "f_mw_station_metals"},
+    "copy-from": "mw_home_atm"
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_station_arms",
+    "name": {"str_sp": "Meridian Armory kit"},
+    "description": "Deploy permanently for access to Armory.",
+    "use_action": {"type": "deploy_furn", "furn_type": "f_mw_station_arms"},
+    "copy-from": "mw_home_atm"
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_station_industry",
+    "name": {"str_sp": "Meridian Industry kit"},
+    "description": "Deploy permanently for access to Industry.",
+    "use_action": {"type": "deploy_furn", "furn_type": "f_mw_station_industry"},
+    "copy-from": "mw_home_atm"
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_station_food",
+    "name": {"str_sp": "Meridian Pantry kit"},
+    "description": "Deploy permanently for access to Pantry.",
+    "use_action": {"type": "deploy_furn", "furn_type": "f_mw_station_food"},
+    "copy-from": "mw_home_atm"
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_station_rental",
+    "name": {"str_sp": "Meridian Long leases kit"},
+    "description": "Deploy permanently for access to Long leases.",
+    "use_action": {"type": "deploy_furn", "furn_type": "f_mw_station_rental"},
+    "copy-from": "mw_home_atm"
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_station_executive",
+    "name": {"str_sp": "Meridian Executive console kit"},
+    "description": "Deploy permanently for access to Executive console.",
+    "use_action": {"type": "deploy_furn", "furn_type": "f_mw_station_executive"},
+    "copy-from": "mw_home_atm"
+  }
+]

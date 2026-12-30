@@ -11,7 +11,7 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX",
     "effect": [
-      {"math": ["u_mw_box_limit = u_mw_black == 1 ? 100000 : ( u_mw_rank == 4 ? 10000 : ( u_mw_rank == 3 ? 2000 : ( u_mw_rank == 2 ? 500 : u_mw_rank * 100 ) ) )"]},
+      {"math": ["u_mw_box_limit = u_mw_black == 1 ? 100000 : ( u_mw_rank >= 4 ? 10000 : ( u_mw_rank == 3 ? 2000 : ( u_mw_rank == 2 ? 500 : u_mw_rank * 100 ) ) )"]},
       {"if": {"math": ["u_mw_branch == 1"]}, "then": [{"run_eocs": "EOC_MW_BOX_OPEN"}], "else": [{"u_message": "Mobile access is read-only."}]},
       {"run_eocs": "EOC_MW_BOX_SHOW"}
     ]
@@ -21,7 +21,7 @@
     "id": "EOC_MW_BOX_HOME",
     "effect": [
       {"run_eocs": "EOC_MW_REFRESH_RANK"},
-      {"math": ["u_mw_box_limit = u_mw_black == 1 ? 100000 : ( u_mw_rank == 4 ? 10000 : ( u_mw_rank == 3 ? 2000 : ( u_mw_rank == 2 ? 500 : u_mw_rank * 100 ) ) )"]},
+      {"math": ["u_mw_box_limit = u_mw_black == 1 ? 100000 : ( u_mw_rank >= 4 ? 10000 : ( u_mw_rank == 3 ? 2000 : ( u_mw_rank == 2 ? 500 : u_mw_rank * 100 ) ) )"]},
       {"run_eocs": "EOC_MW_BOX_OPEN"},
       {"run_eocs": "EOC_MW_BOX_SHOW"}
     ]
@@ -47,6 +47,24 @@
       },
       {
         "u_message": "wooden post: <u_val:mw_box_wooden_post> | thick rubber chunk: <u_val:mw_box_rubber_tire_chunk> | large plastic sheet: <u_val:mw_box_plastic_sheet> | rigid plastic sheet: <u_val:mw_box_rigid_plastic_sheet> | sheet of glass: <u_val:mw_box_glass_sheet>"
+      },
+      {
+        "u_message": "copper tubing: <u_val:mw_box_cu_pipe> | copper rod: <u_val:mw_box_copper_rod> | cast iron chunk: <u_val:mw_box_chunk_cast_iron> | blade: <u_val:mw_box_blade> | scythe blade: <u_val:mw_box_blade_scythe>"
+      },
+      {
+        "u_message": "lump of steel: <u_val:mw_box_steel_lump> | circuit board: <u_val:mw_box_circuit> | magnetron: <u_val:mw_box_magnetron> | scrap tin: <u_val:mw_box_scrap_tin> | leather patch: <u_val:mw_box_leather>"
+      },
+      {
+        "u_message": "Kevlar patch: <u_val:mw_box_kevlar_patch> | Nomex patch: <u_val:mw_box_nomex> | felt patch: <u_val:mw_box_felt_patch> | canvas patch: <u_val:mw_box_canvas_patch> | bimetal thermostat: <u_val:mw_box_thermostat>"
+      },
+      {
+        "u_message": "heavy wooden beam: <u_val:mw_box_wood_beam> | short wooden post: <u_val:mw_box_wooden_post_short> | long wooden post: <u_val:mw_box_wooden_post_long> | large wooden sheet: <u_val:mw_box_wood_sheet> | rubber tire strip: <u_val:mw_box_rubber_tire_strip>"
+      },
+      {
+        "u_message": "fire brick: <u_val:mw_box_fire_brick> | breadboard: <u_val:mw_box_breadboard> | clockworks: <u_val:mw_box_clockworks> | light bulb: <u_val:mw_box_light_bulb> | large LCD screen: <u_val:mw_box_large_lcd_screen>"
+      },
+      {
+        "u_message": "small LCD screen: <u_val:mw_box_small_lcd_screen> | scrap cast iron: <u_val:mw_box_scrap_cast_iron> | pilot light: <u_val:mw_box_pilot_light> | plastic sheet: <u_val:mw_box_plastic_sheet_small> | spike: <u_val:mw_box_spike>"
       }
     ]
   },
@@ -59,8 +77,17 @@
         "then": [
           {
             "title": "Safe deposit box (withdrawals: 1c each)",
-            "run_eoc_selector": ["EOC_MW_BOX_SHOW", "EOC_MW_BOX_IN", "EOC_MW_BOX_OUT", "EOC_MW_BOX_BULK", "EOC_MW_BOX_KITS", "EOC_MW_BOX_SELL"],
-            "names": ["View contents", "Deposit ground stacks", "Withdraw", "Deposit all nearby", "Withdraw supplies", "Sell stored materials"],
+            "run_eoc_selector": ["EOC_MW_BOX_SHOW", "EOC_MW_BOX_IN", "EOC_MW_BOX_OUT", "EOC_MW_BOX_BULK", "EOC_MW_BOX_KITS", "EOC_MW_BOX_SELL", "EOC_MW_BOX_MILL", "EOC_MW_BOX_ASSETS"],
+            "names": [
+              "View contents",
+              "Deposit ground stacks",
+              "Withdraw",
+              "Deposit all nearby",
+              "Withdraw supplies",
+              "Sell stored materials",
+              "Process materials / 200c per batch",
+              "Asset report"
+            ],
             "allow_cancel": true
           }
         ],
@@ -104,7 +131,37 @@
           "EOC_MW_BOX_IN_RUBBER_TIRE_CHUNK",
           "EOC_MW_BOX_IN_PLASTIC_SHEET",
           "EOC_MW_BOX_IN_RIGID_PLASTIC_SHEET",
-          "EOC_MW_BOX_IN_GLASS_SHEET"
+          "EOC_MW_BOX_IN_GLASS_SHEET",
+          "EOC_MW_BOX_IN_CU_PIPE",
+          "EOC_MW_BOX_IN_COPPER_ROD",
+          "EOC_MW_BOX_IN_CHUNK_CAST_IRON",
+          "EOC_MW_BOX_IN_BLADE",
+          "EOC_MW_BOX_IN_BLADE_SCYTHE",
+          "EOC_MW_BOX_IN_STEEL_LUMP",
+          "EOC_MW_BOX_IN_CIRCUIT",
+          "EOC_MW_BOX_IN_MAGNETRON",
+          "EOC_MW_BOX_IN_SCRAP_TIN",
+          "EOC_MW_BOX_IN_LEATHER",
+          "EOC_MW_BOX_IN_KEVLAR_PATCH",
+          "EOC_MW_BOX_IN_NOMEX",
+          "EOC_MW_BOX_IN_FELT_PATCH",
+          "EOC_MW_BOX_IN_CANVAS_PATCH",
+          "EOC_MW_BOX_IN_THERMOSTAT",
+          "EOC_MW_BOX_IN_WOOD_BEAM",
+          "EOC_MW_BOX_IN_WOODEN_POST_SHORT",
+          "EOC_MW_BOX_IN_WOODEN_POST_LONG",
+          "EOC_MW_BOX_IN_WOOD_SHEET",
+          "EOC_MW_BOX_IN_RUBBER_TIRE_STRIP",
+          "EOC_MW_BOX_IN_FIRE_BRICK",
+          "EOC_MW_BOX_IN_BREADBOARD",
+          "EOC_MW_BOX_IN_CLOCKWORKS",
+          "EOC_MW_BOX_IN_LIGHT_BULB",
+          "EOC_MW_BOX_IN_LARGE_LCD_SCREEN",
+          "EOC_MW_BOX_IN_SMALL_LCD_SCREEN",
+          "EOC_MW_BOX_IN_SCRAP_CAST_IRON",
+          "EOC_MW_BOX_IN_PILOT_LIGHT",
+          "EOC_MW_BOX_IN_PLASTIC_SHEET_SMALL",
+          "EOC_MW_BOX_IN_SPIKE"
         ],
         "names": [
           "Scrap metal",
@@ -136,7 +193,37 @@
           "thick rubber chunk",
           "large plastic sheet",
           "rigid plastic sheet",
-          "sheet of glass"
+          "sheet of glass",
+          "copper tubing",
+          "copper rod",
+          "cast iron chunk",
+          "blade",
+          "scythe blade",
+          "lump of steel",
+          "circuit board",
+          "magnetron",
+          "scrap tin",
+          "leather patch",
+          "Kevlar patch",
+          "Nomex patch",
+          "felt patch",
+          "canvas patch",
+          "bimetal thermostat",
+          "heavy wooden beam",
+          "short wooden post",
+          "long wooden post",
+          "large wooden sheet",
+          "rubber tire strip",
+          "fire brick",
+          "breadboard",
+          "clockworks",
+          "light bulb",
+          "large LCD screen",
+          "small LCD screen",
+          "scrap cast iron",
+          "pilot light",
+          "plastic sheet",
+          "spike"
         ],
         "allow_cancel": true
       }
@@ -178,7 +265,37 @@
           "EOC_MW_BOX_OUT_RUBBER_TIRE_CHUNK",
           "EOC_MW_BOX_OUT_PLASTIC_SHEET",
           "EOC_MW_BOX_OUT_RIGID_PLASTIC_SHEET",
-          "EOC_MW_BOX_OUT_GLASS_SHEET"
+          "EOC_MW_BOX_OUT_GLASS_SHEET",
+          "EOC_MW_BOX_OUT_CU_PIPE",
+          "EOC_MW_BOX_OUT_COPPER_ROD",
+          "EOC_MW_BOX_OUT_CHUNK_CAST_IRON",
+          "EOC_MW_BOX_OUT_BLADE",
+          "EOC_MW_BOX_OUT_BLADE_SCYTHE",
+          "EOC_MW_BOX_OUT_STEEL_LUMP",
+          "EOC_MW_BOX_OUT_CIRCUIT",
+          "EOC_MW_BOX_OUT_MAGNETRON",
+          "EOC_MW_BOX_OUT_SCRAP_TIN",
+          "EOC_MW_BOX_OUT_LEATHER",
+          "EOC_MW_BOX_OUT_KEVLAR_PATCH",
+          "EOC_MW_BOX_OUT_NOMEX",
+          "EOC_MW_BOX_OUT_FELT_PATCH",
+          "EOC_MW_BOX_OUT_CANVAS_PATCH",
+          "EOC_MW_BOX_OUT_THERMOSTAT",
+          "EOC_MW_BOX_OUT_WOOD_BEAM",
+          "EOC_MW_BOX_OUT_WOODEN_POST_SHORT",
+          "EOC_MW_BOX_OUT_WOODEN_POST_LONG",
+          "EOC_MW_BOX_OUT_WOOD_SHEET",
+          "EOC_MW_BOX_OUT_RUBBER_TIRE_STRIP",
+          "EOC_MW_BOX_OUT_FIRE_BRICK",
+          "EOC_MW_BOX_OUT_BREADBOARD",
+          "EOC_MW_BOX_OUT_CLOCKWORKS",
+          "EOC_MW_BOX_OUT_LIGHT_BULB",
+          "EOC_MW_BOX_OUT_LARGE_LCD_SCREEN",
+          "EOC_MW_BOX_OUT_SMALL_LCD_SCREEN",
+          "EOC_MW_BOX_OUT_SCRAP_CAST_IRON",
+          "EOC_MW_BOX_OUT_PILOT_LIGHT",
+          "EOC_MW_BOX_OUT_PLASTIC_SHEET_SMALL",
+          "EOC_MW_BOX_OUT_SPIKE"
         ],
         "names": [
           "Scrap metal",
@@ -210,7 +327,37 @@
           "thick rubber chunk",
           "large plastic sheet",
           "rigid plastic sheet",
-          "sheet of glass"
+          "sheet of glass",
+          "copper tubing",
+          "copper rod",
+          "cast iron chunk",
+          "blade",
+          "scythe blade",
+          "lump of steel",
+          "circuit board",
+          "magnetron",
+          "scrap tin",
+          "leather patch",
+          "Kevlar patch",
+          "Nomex patch",
+          "felt patch",
+          "canvas patch",
+          "bimetal thermostat",
+          "heavy wooden beam",
+          "short wooden post",
+          "long wooden post",
+          "large wooden sheet",
+          "rubber tire strip",
+          "fire brick",
+          "breadboard",
+          "clockworks",
+          "light bulb",
+          "large LCD screen",
+          "small LCD screen",
+          "scrap cast iron",
+          "pilot light",
+          "plastic sheet",
+          "spike"
         ],
         "allow_cancel": true
       }
@@ -976,25 +1123,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_SCRAP",
     "effect": [
-      {"math": ["_offer = u_mw_box_scrap * 2"]},
+      {"u_message": "scrap metal: <u_val:mw_box_scrap> / 2c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 2"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_scrap"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_scrap> scrap metal for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_scrap = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> scrap metal for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_scrap -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1002,25 +1142,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_SCRAP_ALUMINUM",
     "effect": [
-      {"math": ["_offer = u_mw_box_scrap_aluminum * 6"]},
+      {"u_message": "scrap aluminum: <u_val:mw_box_scrap_aluminum> / 6c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 6"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_scrap_aluminum"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_scrap_aluminum> scrap aluminum for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_scrap_aluminum = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> scrap aluminum for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_scrap_aluminum -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1028,25 +1161,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_SCRAP_COPPER",
     "effect": [
-      {"math": ["_offer = u_mw_box_scrap_copper * 30"]},
+      {"u_message": "chunk of copper: <u_val:mw_box_scrap_copper> / 30c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 30"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_scrap_copper"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_scrap_copper> chunk of copper for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_scrap_copper = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> chunk of copper for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_scrap_copper -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1054,25 +1180,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_SCRAP_BRASS",
     "effect": [
-      {"math": ["_offer = u_mw_box_scrap_brass * 36"]},
+      {"u_message": "chunk of brass: <u_val:mw_box_scrap_brass> / 36c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 36"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_scrap_brass"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_scrap_brass> chunk of brass for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_scrap_brass = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> chunk of brass for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_scrap_brass -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1080,25 +1199,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_STEEL_CHUNK",
     "effect": [
-      {"math": ["_offer = u_mw_box_steel_chunk * 10"]},
+      {"u_message": "chunk of steel: <u_val:mw_box_steel_chunk> / 10c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 10"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_steel_chunk"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_steel_chunk> chunk of steel for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_steel_chunk = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> chunk of steel for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_steel_chunk -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1106,25 +1218,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_SHEET_METAL_SMALL",
     "effect": [
-      {"math": ["_offer = u_mw_box_sheet_metal_small * 10"]},
+      {"u_message": "small metal sheet: <u_val:mw_box_sheet_metal_small> / 10c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 10"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_sheet_metal_small"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_sheet_metal_small> small metal sheet for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_sheet_metal_small = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> small metal sheet for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_sheet_metal_small -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1132,25 +1237,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_E_SCRAP",
     "effect": [
-      {"math": ["_offer = u_mw_box_e_scrap * 1"]},
+      {"u_message": "electronic scrap: <u_val:mw_box_e_scrap> / 1c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 1"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_e_scrap"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_e_scrap> electronic scrap for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_e_scrap = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> electronic scrap for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_e_scrap -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1158,25 +1256,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_2X4",
     "effect": [
-      {"math": ["_offer = u_mw_box_2x4 * 97"]},
+      {"u_message": "plank: <u_val:mw_box_2x4> / 97c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 97"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_2x4"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_2x4> plank for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_2x4 = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> plank for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_2x4 -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1184,25 +1275,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_HINGE",
     "effect": [
-      {"math": ["_offer = u_mw_box_hinge * 10"]},
+      {"u_message": "hinge: <u_val:mw_box_hinge> / 10c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 10"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_hinge"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_hinge> hinge for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_hinge = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> hinge for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_hinge -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1210,25 +1294,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_WOOD_PANEL",
     "effect": [
-      {"math": ["_offer = u_mw_box_wood_panel * 480"]},
+      {"u_message": "wooden panel: <u_val:mw_box_wood_panel> / 480c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 480"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_wood_panel"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_wood_panel> wooden panel for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_wood_panel = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> wooden panel for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_wood_panel -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1236,25 +1313,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_WIRE_MESH",
     "effect": [
-      {"math": ["_offer = u_mw_box_wire_mesh * 1"]},
+      {"u_message": "steel mesh: <u_val:mw_box_wire_mesh> / 1c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 1"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_wire_mesh"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_wire_mesh> steel mesh for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_wire_mesh = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> steel mesh for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_wire_mesh -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1262,25 +1332,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_REBAR",
     "effect": [
-      {"math": ["_offer = u_mw_box_rebar * 49"]},
+      {"u_message": "rebar: <u_val:mw_box_rebar> / 49c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 49"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_rebar"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_rebar> rebar for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_rebar = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> rebar for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_rebar -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1288,25 +1351,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_SPRING",
     "effect": [
-      {"math": ["_offer = u_mw_box_spring * 120"]},
+      {"u_message": "spring: <u_val:mw_box_spring> / 120c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 120"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_spring"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_spring> spring for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_spring = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> spring for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_spring -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1314,25 +1370,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_PROCESSOR",
     "effect": [
-      {"math": ["_offer = u_mw_box_processor * 2"]},
+      {"u_message": "processor board: <u_val:mw_box_processor> / 2c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 2"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_processor"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_processor> processor board for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_processor = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> processor board for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_processor -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1340,25 +1389,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_RAM",
     "effect": [
-      {"math": ["_offer = u_mw_box_RAM * 1"]},
+      {"u_message": "RAM: <u_val:mw_box_RAM> / 1c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 1"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_RAM"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_RAM> RAM for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_RAM = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> RAM for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_RAM -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1366,25 +1408,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_AMPLIFIER",
     "effect": [
-      {"math": ["_offer = u_mw_box_amplifier * 4"]},
+      {"u_message": "amplifier circuit: <u_val:mw_box_amplifier> / 4c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 4"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_amplifier"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_amplifier> amplifier circuit for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_amplifier = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> amplifier circuit for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_amplifier -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1392,25 +1427,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_RECEIVER",
     "effect": [
-      {"math": ["_offer = u_mw_box_receiver * 4"]},
+      {"u_message": "signal receiver: <u_val:mw_box_receiver> / 4c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 4"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_receiver"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_receiver> signal receiver for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_receiver = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> signal receiver for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_receiver -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1418,25 +1446,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_ANTENNA",
     "effect": [
-      {"math": ["_offer = u_mw_box_antenna * 2"]},
+      {"u_message": "antenna: <u_val:mw_box_antenna> / 2c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 2"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_antenna"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_antenna> antenna for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_antenna = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> antenna for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_antenna -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1444,25 +1465,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_MOTOR_MICRO",
     "effect": [
-      {"math": ["_offer = u_mw_box_motor_micro * 5"]},
+      {"u_message": "micro electric motor: <u_val:mw_box_motor_micro> / 5c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 5"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_motor_micro"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_motor_micro> micro electric motor for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_motor_micro = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> micro electric motor for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_motor_micro -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1470,25 +1484,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_BRICK",
     "effect": [
-      {"math": ["_offer = u_mw_box_brick * 38"]},
+      {"u_message": "brick: <u_val:mw_box_brick> / 38c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 38"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_brick"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_brick> brick for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_brick = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> brick for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_brick -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1496,25 +1503,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_LOCK",
     "effect": [
-      {"math": ["_offer = u_mw_box_lock * 1"]},
+      {"u_message": "small lock and key: <u_val:mw_box_lock> / 1c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 1"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_lock"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_lock> small lock and key for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_lock = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> small lock and key for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_lock -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1522,25 +1522,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_SCRAP_BRONZE",
     "effect": [
-      {"math": ["_offer = u_mw_box_scrap_bronze * 12"]},
+      {"u_message": "chunk of bronze: <u_val:mw_box_scrap_bronze> / 12c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 12"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_scrap_bronze"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_scrap_bronze> chunk of bronze for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_scrap_bronze = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> chunk of bronze for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_scrap_bronze -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1548,25 +1541,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_SHEET_METAL",
     "effect": [
-      {"math": ["_offer = u_mw_box_sheet_metal * 240"]},
+      {"u_message": "sheet metal: <u_val:mw_box_sheet_metal> / 240c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 240"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_sheet_metal"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_sheet_metal> sheet metal for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_sheet_metal = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> sheet metal for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_sheet_metal -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1574,25 +1560,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_WOOD_BLOCK",
     "effect": [
-      {"math": ["_offer = u_mw_box_wood_block * 7"]},
+      {"u_message": "small wood block: <u_val:mw_box_wood_block> / 7c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 7"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_wood_block"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_wood_block> small wood block for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_wood_block = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> small wood block for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_wood_block -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1600,25 +1579,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_WOODEN_POST",
     "effect": [
-      {"math": ["_offer = u_mw_box_wooden_post * 227"]},
+      {"u_message": "wooden post: <u_val:mw_box_wooden_post> / 227c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 227"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_wooden_post"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_wooden_post> wooden post for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_wooden_post = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> wooden post for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_wooden_post -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1626,25 +1598,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_RUBBER_TIRE_CHUNK",
     "effect": [
-      {"math": ["_offer = u_mw_box_rubber_tire_chunk * 24"]},
+      {"u_message": "thick rubber chunk: <u_val:mw_box_rubber_tire_chunk> / 24c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 24"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_rubber_tire_chunk"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_rubber_tire_chunk> thick rubber chunk for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_rubber_tire_chunk = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> thick rubber chunk for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_rubber_tire_chunk -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1652,25 +1617,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_PLASTIC_SHEET",
     "effect": [
-      {"math": ["_offer = u_mw_box_plastic_sheet * 1"]},
+      {"u_message": "large plastic sheet: <u_val:mw_box_plastic_sheet> / 1c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 1"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_plastic_sheet"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_plastic_sheet> large plastic sheet for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_plastic_sheet = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> large plastic sheet for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_plastic_sheet -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1678,25 +1636,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_RIGID_PLASTIC_SHEET",
     "effect": [
-      {"math": ["_offer = u_mw_box_rigid_plastic_sheet * 595"]},
+      {"u_message": "rigid plastic sheet: <u_val:mw_box_rigid_plastic_sheet> / 595c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 595"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_rigid_plastic_sheet"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_rigid_plastic_sheet> rigid plastic sheet for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_rigid_plastic_sheet = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> rigid plastic sheet for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_rigid_plastic_sheet -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -1704,25 +1655,18 @@
     "type": "effect_on_condition",
     "id": "EOC_MW_BOX_SELL_GLASS_SHEET",
     "effect": [
-      {"math": ["_offer = u_mw_box_glass_sheet * 263"]},
+      {"u_message": "sheet of glass: <u_val:mw_box_glass_sheet> / 263c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 263"]},
       {
-        "if": {"math": ["_offer > 0"]},
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_glass_sheet"]}]},
         "then": [
           {
-            "if": {"u_query": "Sell all <u_val:mw_box_glass_sheet> sheet of glass for <context_val:offer>c?", "default": false},
-            "then": [
-              {"math": ["_sold_before = u_mw_total_sold"]},
-              {"math": ["_previous_branch = u_mw_branch"]},
-              {"math": ["u_mw_branch = 1"]},
-              {"math": ["u_mw_total_sold += _offer"]},
-              {"math": ["u_mw_cents += _offer"]},
-              {"math": ["u_mw_box_glass_sheet = 0"]},
-              {"run_eocs": "EOC_MW_RECEIPT"},
-              {"math": ["u_mw_branch = _previous_branch"]}
-            ]
+            "if": {"u_query": "Sell <context_val:qty> sheet of glass for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_glass_sheet -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
           }
         ],
-        "else": [{"u_message": "Nothing stored."}]
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
       }
     ]
   },
@@ -2135,7 +2079,277 @@
             "search_data": [{"id": ["glass_sheet"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
             "true_eocs": ["EOC_MW_BOX_STORE"]
           },
-          {"math": ["u_mw_box_glass_sheet = u_mw_box_work"]}
+          {"math": ["u_mw_box_glass_sheet = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_cu_pipe"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["cu_pipe"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_cu_pipe = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_copper_rod"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["copper_rod"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_copper_rod = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_chunk_cast_iron"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["chunk_cast_iron"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_chunk_cast_iron = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_blade"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["blade"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_blade = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_blade_scythe"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["blade_scythe"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_blade_scythe = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_steel_lump"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["steel_lump"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_steel_lump = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_circuit"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["circuit"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_circuit = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_magnetron"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["magnetron"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_magnetron = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_scrap_tin"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["scrap_tin"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_scrap_tin = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_leather"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["leather"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_leather = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_kevlar_patch"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["kevlar_patch"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_kevlar_patch = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_nomex"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["nomex"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_nomex = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_felt_patch"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["felt_patch"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_felt_patch = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_canvas_patch"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["canvas_patch"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_canvas_patch = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_thermostat"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["thermostat"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_thermostat = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_wood_beam"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["wood_beam"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_wood_beam = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_wooden_post_short"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["wooden_post_short"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_wooden_post_short = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_wooden_post_long"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["wooden_post_long"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_wooden_post_long = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_wood_sheet"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["wood_sheet"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_wood_sheet = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_rubber_tire_strip"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["rubber_tire_strip"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_rubber_tire_strip = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_fire_brick"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["fire_brick"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_fire_brick = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_breadboard"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["breadboard"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_breadboard = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_clockworks"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["clockworks"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_clockworks = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_light_bulb"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["light_bulb"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_light_bulb = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_large_lcd_screen"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["large_lcd_screen"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_large_lcd_screen = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_small_lcd_screen"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["small_lcd_screen"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_small_lcd_screen = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_scrap_cast_iron"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["scrap_cast_iron"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_scrap_cast_iron = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_pilot_light"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["pilot_light"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_pilot_light = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_plastic_sheet_small"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["plastic_sheet_small"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_plastic_sheet_small = u_mw_box_work"]},
+          {"math": ["u_mw_box_work = u_mw_box_spike"]},
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 0,
+            "max_radius": 1,
+            "search_data": [{"id": ["spike"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+            "true_eocs": ["EOC_MW_BOX_STORE"]
+          },
+          {"math": ["u_mw_box_spike = u_mw_box_work"]}
         ]
       }
     ]
@@ -2146,13 +2360,39 @@
     "effect": [
       {
         "title": "Withdraw supplies",
-        "run_eoc_selector": ["EOC_MW_BOX_KIT_DOOR", "EOC_MW_BOX_KIT_REPAIR", "EOC_MW_BOX_KIT_WINDOW", "EOC_MW_BOX_KIT_ELECTRONICS", "EOC_MW_BOX_KIT_METALWORK"],
+        "run_eoc_selector": [
+          "EOC_MW_BOX_KIT_DOOR",
+          "EOC_MW_BOX_KIT_REPAIR",
+          "EOC_MW_BOX_KIT_WINDOW",
+          "EOC_MW_BOX_KIT_ELECTRONICS",
+          "EOC_MW_BOX_KIT_METALWORK",
+          "EOC_MW_BOX_KIT_FRAME",
+          "EOC_MW_BOX_KIT_PLUMBING",
+          "EOC_MW_BOX_KIT_RADIO",
+          "EOC_MW_BOX_KIT_POWER",
+          "EOC_MW_BOX_KIT_SEWING",
+          "EOC_MW_BOX_KIT_ARMOR",
+          "EOC_MW_BOX_KIT_MASONRY",
+          "EOC_MW_BOX_KIT_GARAGE",
+          "EOC_MW_BOX_KIT_COMPUTER",
+          "EOC_MW_BOX_KIT_FENCE"
+        ],
         "names": [
           "Door / plank x2, wooden panel x1, nail x12, hinge x2 / 17c",
           "Repair / plank x3, nail x12 / 15c",
           "Window / sheet of glass x2, plank x4, nail x16 / 22c",
           "Electronics / processor board x1, RAM x1, electronic scrap x5 / 7c",
-          "Metalwork / chunk of steel x4, small metal sheet x2, scrap metal x10 / 16c"
+          "Metalwork / chunk of steel x4, small metal sheet x2, scrap metal x10 / 16c",
+          "Frame / plank x6, nail x24 / 30c",
+          "Plumbing / copper tubing x4, hinge x2 / 6c",
+          "Radio / signal receiver x1, antenna x1, circuit board x2 / 4c",
+          "Power / copper rod x2, electronic scrap x8 / 10c",
+          "Sewing / leather patch x5, canvas patch x8 / 13c",
+          "Armor / Kevlar patch x5, Nomex patch x5 / 10c",
+          "Masonry / brick x20, fire brick x4 / 24c",
+          "Garage / spring x2, rubber tire strip x2 / 4c",
+          "Computer / processor board x1, RAM x2, small LCD screen x1 / 4c",
+          "Fence / wooden post x4, steel mesh x8 / 12c"
         ],
         "allow_cancel": true
       }
@@ -2163,7 +2403,7 @@
     "id": "EOC_MW_BOX_SELL",
     "effect": [
       {
-        "title": "Sell all stored units of one material at branch prices",
+        "title": "Sell stored materials by quantity",
         "run_eoc_selector": [
           "EOC_MW_BOX_SELL_SCRAP",
           "EOC_MW_BOX_SELL_SCRAP_ALUMINUM",
@@ -2193,7 +2433,37 @@
           "EOC_MW_BOX_SELL_RUBBER_TIRE_CHUNK",
           "EOC_MW_BOX_SELL_PLASTIC_SHEET",
           "EOC_MW_BOX_SELL_RIGID_PLASTIC_SHEET",
-          "EOC_MW_BOX_SELL_GLASS_SHEET"
+          "EOC_MW_BOX_SELL_GLASS_SHEET",
+          "EOC_MW_BOX_SELL_CU_PIPE",
+          "EOC_MW_BOX_SELL_COPPER_ROD",
+          "EOC_MW_BOX_SELL_CHUNK_CAST_IRON",
+          "EOC_MW_BOX_SELL_BLADE",
+          "EOC_MW_BOX_SELL_BLADE_SCYTHE",
+          "EOC_MW_BOX_SELL_STEEL_LUMP",
+          "EOC_MW_BOX_SELL_CIRCUIT",
+          "EOC_MW_BOX_SELL_MAGNETRON",
+          "EOC_MW_BOX_SELL_SCRAP_TIN",
+          "EOC_MW_BOX_SELL_LEATHER",
+          "EOC_MW_BOX_SELL_KEVLAR_PATCH",
+          "EOC_MW_BOX_SELL_NOMEX",
+          "EOC_MW_BOX_SELL_FELT_PATCH",
+          "EOC_MW_BOX_SELL_CANVAS_PATCH",
+          "EOC_MW_BOX_SELL_THERMOSTAT",
+          "EOC_MW_BOX_SELL_WOOD_BEAM",
+          "EOC_MW_BOX_SELL_WOODEN_POST_SHORT",
+          "EOC_MW_BOX_SELL_WOODEN_POST_LONG",
+          "EOC_MW_BOX_SELL_WOOD_SHEET",
+          "EOC_MW_BOX_SELL_RUBBER_TIRE_STRIP",
+          "EOC_MW_BOX_SELL_FIRE_BRICK",
+          "EOC_MW_BOX_SELL_BREADBOARD",
+          "EOC_MW_BOX_SELL_CLOCKWORKS",
+          "EOC_MW_BOX_SELL_LIGHT_BULB",
+          "EOC_MW_BOX_SELL_LARGE_LCD_SCREEN",
+          "EOC_MW_BOX_SELL_SMALL_LCD_SCREEN",
+          "EOC_MW_BOX_SELL_SCRAP_CAST_IRON",
+          "EOC_MW_BOX_SELL_PILOT_LIGHT",
+          "EOC_MW_BOX_SELL_PLASTIC_SHEET_SMALL",
+          "EOC_MW_BOX_SELL_SPIKE"
         ],
         "names": [
           "scrap metal / 2c each",
@@ -2224,7 +2494,1937 @@
           "thick rubber chunk / 24c each",
           "large plastic sheet / 1c each",
           "rigid plastic sheet / 595c each",
-          "sheet of glass / 263c each"
+          "sheet of glass / 263c each",
+          "copper tubing / 41c each",
+          "copper rod / 103c each",
+          "cast iron chunk / 10c each",
+          "blade / 22c each",
+          "scythe blade / 40c each",
+          "lump of steel / 40c each",
+          "circuit board / 3c each",
+          "magnetron / 114c each",
+          "scrap tin / 6c each",
+          "leather patch / 1c each",
+          "Kevlar patch / 13c each",
+          "Nomex patch / 16c each",
+          "felt patch / 12c each",
+          "canvas patch / 1c each",
+          "bimetal thermostat / 9c each",
+          "heavy wooden beam / 1954c each",
+          "short wooden post / 113c each",
+          "long wooden post / 455c each",
+          "large wooden sheet / 960c each",
+          "rubber tire strip / 120c each",
+          "fire brick / 38c each",
+          "breadboard / 4c each",
+          "clockworks / 2c each",
+          "light bulb / 1c each",
+          "large LCD screen / 520c each",
+          "small LCD screen / 20c each",
+          "scrap cast iron / 2c each",
+          "pilot light / 1c each",
+          "plastic sheet / 1c each",
+          "spike / 22c each"
+        ],
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_CU_PIPE",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_cu_pipe"]},
+      {
+        "title": "copper tubing - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["cu_pipe"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_cu_pipe = u_mw_box_work"]},
+      {"u_message": "copper tubing: <u_val:mw_box_cu_pipe> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_CU_PIPE",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_cu_pipe"]},
+      {"u_message": "copper tubing: <u_val:mw_box_cu_pipe> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "cu_pipe"}},
+      {"math": ["u_mw_box_cu_pipe = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_COPPER_ROD",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_copper_rod"]},
+      {
+        "title": "copper rod - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["copper_rod"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_copper_rod = u_mw_box_work"]},
+      {"u_message": "copper rod: <u_val:mw_box_copper_rod> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_COPPER_ROD",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_copper_rod"]},
+      {"u_message": "copper rod: <u_val:mw_box_copper_rod> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "copper_rod"}},
+      {"math": ["u_mw_box_copper_rod = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_CHUNK_CAST_IRON",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_chunk_cast_iron"]},
+      {
+        "title": "cast iron chunk - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["chunk_cast_iron"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_chunk_cast_iron = u_mw_box_work"]},
+      {"u_message": "cast iron chunk: <u_val:mw_box_chunk_cast_iron> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_CHUNK_CAST_IRON",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_chunk_cast_iron"]},
+      {"u_message": "cast iron chunk: <u_val:mw_box_chunk_cast_iron> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "chunk_cast_iron"}},
+      {"math": ["u_mw_box_chunk_cast_iron = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_BLADE",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_blade"]},
+      {
+        "title": "blade - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["blade"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_blade = u_mw_box_work"]},
+      {"u_message": "blade: <u_val:mw_box_blade> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_BLADE",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_blade"]},
+      {"u_message": "blade: <u_val:mw_box_blade> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "blade"}},
+      {"math": ["u_mw_box_blade = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_BLADE_SCYTHE",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_blade_scythe"]},
+      {
+        "title": "scythe blade - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["blade_scythe"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_blade_scythe = u_mw_box_work"]},
+      {"u_message": "scythe blade: <u_val:mw_box_blade_scythe> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_BLADE_SCYTHE",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_blade_scythe"]},
+      {"u_message": "scythe blade: <u_val:mw_box_blade_scythe> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "blade_scythe"}},
+      {"math": ["u_mw_box_blade_scythe = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_STEEL_LUMP",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_steel_lump"]},
+      {
+        "title": "lump of steel - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["steel_lump"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_steel_lump = u_mw_box_work"]},
+      {"u_message": "lump of steel: <u_val:mw_box_steel_lump> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_STEEL_LUMP",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_steel_lump"]},
+      {"u_message": "lump of steel: <u_val:mw_box_steel_lump> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "steel_lump"}},
+      {"math": ["u_mw_box_steel_lump = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_CIRCUIT",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_circuit"]},
+      {
+        "title": "circuit board - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["circuit"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_circuit = u_mw_box_work"]},
+      {"u_message": "circuit board: <u_val:mw_box_circuit> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_CIRCUIT",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_circuit"]},
+      {"u_message": "circuit board: <u_val:mw_box_circuit> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "circuit"}},
+      {"math": ["u_mw_box_circuit = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_MAGNETRON",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_magnetron"]},
+      {
+        "title": "magnetron - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["magnetron"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_magnetron = u_mw_box_work"]},
+      {"u_message": "magnetron: <u_val:mw_box_magnetron> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_MAGNETRON",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_magnetron"]},
+      {"u_message": "magnetron: <u_val:mw_box_magnetron> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "magnetron"}},
+      {"math": ["u_mw_box_magnetron = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_SCRAP_TIN",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_scrap_tin"]},
+      {
+        "title": "scrap tin - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["scrap_tin"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_scrap_tin = u_mw_box_work"]},
+      {"u_message": "scrap tin: <u_val:mw_box_scrap_tin> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_SCRAP_TIN",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_scrap_tin"]},
+      {"u_message": "scrap tin: <u_val:mw_box_scrap_tin> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "scrap_tin"}},
+      {"math": ["u_mw_box_scrap_tin = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_LEATHER",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_leather"]},
+      {
+        "title": "leather patch - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["leather"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_leather = u_mw_box_work"]},
+      {"u_message": "leather patch: <u_val:mw_box_leather> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_LEATHER",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_leather"]},
+      {"u_message": "leather patch: <u_val:mw_box_leather> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "leather"}},
+      {"math": ["u_mw_box_leather = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_KEVLAR_PATCH",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_kevlar_patch"]},
+      {
+        "title": "Kevlar patch - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["kevlar_patch"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_kevlar_patch = u_mw_box_work"]},
+      {"u_message": "Kevlar patch: <u_val:mw_box_kevlar_patch> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_KEVLAR_PATCH",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_kevlar_patch"]},
+      {"u_message": "Kevlar patch: <u_val:mw_box_kevlar_patch> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "kevlar_patch"}},
+      {"math": ["u_mw_box_kevlar_patch = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_NOMEX",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_nomex"]},
+      {
+        "title": "Nomex patch - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["nomex"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_nomex = u_mw_box_work"]},
+      {"u_message": "Nomex patch: <u_val:mw_box_nomex> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_NOMEX",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_nomex"]},
+      {"u_message": "Nomex patch: <u_val:mw_box_nomex> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "nomex"}},
+      {"math": ["u_mw_box_nomex = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_FELT_PATCH",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_felt_patch"]},
+      {
+        "title": "felt patch - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["felt_patch"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_felt_patch = u_mw_box_work"]},
+      {"u_message": "felt patch: <u_val:mw_box_felt_patch> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_FELT_PATCH",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_felt_patch"]},
+      {"u_message": "felt patch: <u_val:mw_box_felt_patch> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "felt_patch"}},
+      {"math": ["u_mw_box_felt_patch = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_CANVAS_PATCH",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_canvas_patch"]},
+      {
+        "title": "canvas patch - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["canvas_patch"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_canvas_patch = u_mw_box_work"]},
+      {"u_message": "canvas patch: <u_val:mw_box_canvas_patch> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_CANVAS_PATCH",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_canvas_patch"]},
+      {"u_message": "canvas patch: <u_val:mw_box_canvas_patch> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "canvas_patch"}},
+      {"math": ["u_mw_box_canvas_patch = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_THERMOSTAT",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_thermostat"]},
+      {
+        "title": "bimetal thermostat - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["thermostat"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_thermostat = u_mw_box_work"]},
+      {"u_message": "bimetal thermostat: <u_val:mw_box_thermostat> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_THERMOSTAT",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_thermostat"]},
+      {"u_message": "bimetal thermostat: <u_val:mw_box_thermostat> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "thermostat"}},
+      {"math": ["u_mw_box_thermostat = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_WOOD_BEAM",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_wood_beam"]},
+      {
+        "title": "heavy wooden beam - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["wood_beam"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_wood_beam = u_mw_box_work"]},
+      {"u_message": "heavy wooden beam: <u_val:mw_box_wood_beam> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_WOOD_BEAM",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_wood_beam"]},
+      {"u_message": "heavy wooden beam: <u_val:mw_box_wood_beam> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "wood_beam"}},
+      {"math": ["u_mw_box_wood_beam = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_WOODEN_POST_SHORT",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_wooden_post_short"]},
+      {
+        "title": "short wooden post - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["wooden_post_short"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_wooden_post_short = u_mw_box_work"]},
+      {"u_message": "short wooden post: <u_val:mw_box_wooden_post_short> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_WOODEN_POST_SHORT",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_wooden_post_short"]},
+      {"u_message": "short wooden post: <u_val:mw_box_wooden_post_short> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "wooden_post_short"}},
+      {"math": ["u_mw_box_wooden_post_short = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_WOODEN_POST_LONG",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_wooden_post_long"]},
+      {
+        "title": "long wooden post - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["wooden_post_long"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_wooden_post_long = u_mw_box_work"]},
+      {"u_message": "long wooden post: <u_val:mw_box_wooden_post_long> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_WOODEN_POST_LONG",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_wooden_post_long"]},
+      {"u_message": "long wooden post: <u_val:mw_box_wooden_post_long> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "wooden_post_long"}},
+      {"math": ["u_mw_box_wooden_post_long = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_WOOD_SHEET",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_wood_sheet"]},
+      {
+        "title": "large wooden sheet - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["wood_sheet"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_wood_sheet = u_mw_box_work"]},
+      {"u_message": "large wooden sheet: <u_val:mw_box_wood_sheet> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_WOOD_SHEET",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_wood_sheet"]},
+      {"u_message": "large wooden sheet: <u_val:mw_box_wood_sheet> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "wood_sheet"}},
+      {"math": ["u_mw_box_wood_sheet = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_RUBBER_TIRE_STRIP",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_rubber_tire_strip"]},
+      {
+        "title": "rubber tire strip - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["rubber_tire_strip"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_rubber_tire_strip = u_mw_box_work"]},
+      {"u_message": "rubber tire strip: <u_val:mw_box_rubber_tire_strip> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_RUBBER_TIRE_STRIP",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_rubber_tire_strip"]},
+      {"u_message": "rubber tire strip: <u_val:mw_box_rubber_tire_strip> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "rubber_tire_strip"}},
+      {"math": ["u_mw_box_rubber_tire_strip = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_FIRE_BRICK",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_fire_brick"]},
+      {
+        "title": "fire brick - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["fire_brick"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_fire_brick = u_mw_box_work"]},
+      {"u_message": "fire brick: <u_val:mw_box_fire_brick> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_FIRE_BRICK",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_fire_brick"]},
+      {"u_message": "fire brick: <u_val:mw_box_fire_brick> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "fire_brick"}},
+      {"math": ["u_mw_box_fire_brick = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_BREADBOARD",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_breadboard"]},
+      {
+        "title": "breadboard - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["breadboard"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_breadboard = u_mw_box_work"]},
+      {"u_message": "breadboard: <u_val:mw_box_breadboard> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_BREADBOARD",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_breadboard"]},
+      {"u_message": "breadboard: <u_val:mw_box_breadboard> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "breadboard"}},
+      {"math": ["u_mw_box_breadboard = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_CLOCKWORKS",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_clockworks"]},
+      {
+        "title": "clockworks - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["clockworks"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_clockworks = u_mw_box_work"]},
+      {"u_message": "clockworks: <u_val:mw_box_clockworks> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_CLOCKWORKS",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_clockworks"]},
+      {"u_message": "clockworks: <u_val:mw_box_clockworks> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "clockworks"}},
+      {"math": ["u_mw_box_clockworks = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_LIGHT_BULB",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_light_bulb"]},
+      {
+        "title": "light bulb - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["light_bulb"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_light_bulb = u_mw_box_work"]},
+      {"u_message": "light bulb: <u_val:mw_box_light_bulb> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_LIGHT_BULB",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_light_bulb"]},
+      {"u_message": "light bulb: <u_val:mw_box_light_bulb> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "light_bulb"}},
+      {"math": ["u_mw_box_light_bulb = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_LARGE_LCD_SCREEN",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_large_lcd_screen"]},
+      {
+        "title": "large LCD screen - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["large_lcd_screen"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_large_lcd_screen = u_mw_box_work"]},
+      {"u_message": "large LCD screen: <u_val:mw_box_large_lcd_screen> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_LARGE_LCD_SCREEN",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_large_lcd_screen"]},
+      {"u_message": "large LCD screen: <u_val:mw_box_large_lcd_screen> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "large_lcd_screen"}},
+      {"math": ["u_mw_box_large_lcd_screen = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_SMALL_LCD_SCREEN",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_small_lcd_screen"]},
+      {
+        "title": "small LCD screen - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["small_lcd_screen"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_small_lcd_screen = u_mw_box_work"]},
+      {"u_message": "small LCD screen: <u_val:mw_box_small_lcd_screen> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_SMALL_LCD_SCREEN",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_small_lcd_screen"]},
+      {"u_message": "small LCD screen: <u_val:mw_box_small_lcd_screen> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "small_lcd_screen"}},
+      {"math": ["u_mw_box_small_lcd_screen = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_SCRAP_CAST_IRON",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_scrap_cast_iron"]},
+      {
+        "title": "scrap cast iron - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["scrap_cast_iron"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_scrap_cast_iron = u_mw_box_work"]},
+      {"u_message": "scrap cast iron: <u_val:mw_box_scrap_cast_iron> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_SCRAP_CAST_IRON",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_scrap_cast_iron"]},
+      {"u_message": "scrap cast iron: <u_val:mw_box_scrap_cast_iron> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "scrap_cast_iron"}},
+      {"math": ["u_mw_box_scrap_cast_iron = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_PILOT_LIGHT",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_pilot_light"]},
+      {
+        "title": "pilot light - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["pilot_light"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_pilot_light = u_mw_box_work"]},
+      {"u_message": "pilot light: <u_val:mw_box_pilot_light> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_PILOT_LIGHT",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_pilot_light"]},
+      {"u_message": "pilot light: <u_val:mw_box_pilot_light> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "pilot_light"}},
+      {"math": ["u_mw_box_pilot_light = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_PLASTIC_SHEET_SMALL",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_plastic_sheet_small"]},
+      {
+        "title": "plastic sheet - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["plastic_sheet_small"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_plastic_sheet_small = u_mw_box_work"]},
+      {"u_message": "plastic sheet: <u_val:mw_box_plastic_sheet_small> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_PLASTIC_SHEET_SMALL",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_plastic_sheet_small"]},
+      {"u_message": "plastic sheet: <u_val:mw_box_plastic_sheet_small> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "plastic_sheet_small"}},
+      {"math": ["u_mw_box_plastic_sheet_small = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_IN_SPIKE",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_spike"]},
+      {
+        "title": "spike - deposit entire stacks (item condition is lost)",
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "search_data": [{"id": ["spike"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD", "TRADER_AVOID", "NO_SALVAGE"]}],
+        "true_eocs": ["EOC_MW_BOX_STORE"]
+      },
+      {"math": ["u_mw_box_spike = u_mw_box_work"]},
+      {"u_message": "spike: <u_val:mw_box_spike> / <u_val:mw_box_limit>"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_OUT_SPIKE",
+    "effect": [
+      {"math": ["u_mw_box_work = u_mw_box_spike"]},
+      {"u_message": "spike: <u_val:mw_box_spike> / <u_val:mw_box_limit>"},
+      {"run_eocs": "EOC_MW_BOX_TAKE", "variables": {"resource": "spike"}},
+      {"math": ["u_mw_box_spike = u_mw_box_work"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_CU_PIPE",
+    "effect": [
+      {"u_message": "copper tubing: <u_val:mw_box_cu_pipe> / 41c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 41"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_cu_pipe"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> copper tubing for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_cu_pipe -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_COPPER_ROD",
+    "effect": [
+      {"u_message": "copper rod: <u_val:mw_box_copper_rod> / 103c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 103"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_copper_rod"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> copper rod for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_copper_rod -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_CHUNK_CAST_IRON",
+    "effect": [
+      {"u_message": "cast iron chunk: <u_val:mw_box_chunk_cast_iron> / 10c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 10"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_chunk_cast_iron"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> cast iron chunk for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_chunk_cast_iron -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_BLADE",
+    "effect": [
+      {"u_message": "blade: <u_val:mw_box_blade> / 22c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 22"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_blade"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> blade for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_blade -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_BLADE_SCYTHE",
+    "effect": [
+      {"u_message": "scythe blade: <u_val:mw_box_blade_scythe> / 40c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 40"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_blade_scythe"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> scythe blade for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_blade_scythe -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_STEEL_LUMP",
+    "effect": [
+      {"u_message": "lump of steel: <u_val:mw_box_steel_lump> / 40c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 40"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_steel_lump"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> lump of steel for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_steel_lump -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_CIRCUIT",
+    "effect": [
+      {"u_message": "circuit board: <u_val:mw_box_circuit> / 3c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 3"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_circuit"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> circuit board for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_circuit -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_MAGNETRON",
+    "effect": [
+      {"u_message": "magnetron: <u_val:mw_box_magnetron> / 114c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 114"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_magnetron"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> magnetron for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_magnetron -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_SCRAP_TIN",
+    "effect": [
+      {"u_message": "scrap tin: <u_val:mw_box_scrap_tin> / 6c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 6"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_scrap_tin"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> scrap tin for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_scrap_tin -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_LEATHER",
+    "effect": [
+      {"u_message": "leather patch: <u_val:mw_box_leather> / 1c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 1"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_leather"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> leather patch for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_leather -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_KEVLAR_PATCH",
+    "effect": [
+      {"u_message": "Kevlar patch: <u_val:mw_box_kevlar_patch> / 13c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 13"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_kevlar_patch"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> Kevlar patch for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_kevlar_patch -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_NOMEX",
+    "effect": [
+      {"u_message": "Nomex patch: <u_val:mw_box_nomex> / 16c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 16"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_nomex"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> Nomex patch for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_nomex -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_FELT_PATCH",
+    "effect": [
+      {"u_message": "felt patch: <u_val:mw_box_felt_patch> / 12c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 12"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_felt_patch"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> felt patch for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_felt_patch -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_CANVAS_PATCH",
+    "effect": [
+      {"u_message": "canvas patch: <u_val:mw_box_canvas_patch> / 1c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 1"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_canvas_patch"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> canvas patch for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_canvas_patch -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_THERMOSTAT",
+    "effect": [
+      {"u_message": "bimetal thermostat: <u_val:mw_box_thermostat> / 9c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 9"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_thermostat"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> bimetal thermostat for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_thermostat -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_WOOD_BEAM",
+    "effect": [
+      {"u_message": "heavy wooden beam: <u_val:mw_box_wood_beam> / 1954c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 1954"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_wood_beam"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> heavy wooden beam for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_wood_beam -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_WOODEN_POST_SHORT",
+    "effect": [
+      {"u_message": "short wooden post: <u_val:mw_box_wooden_post_short> / 113c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 113"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_wooden_post_short"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> short wooden post for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_wooden_post_short -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_WOODEN_POST_LONG",
+    "effect": [
+      {"u_message": "long wooden post: <u_val:mw_box_wooden_post_long> / 455c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 455"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_wooden_post_long"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> long wooden post for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_wooden_post_long -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_WOOD_SHEET",
+    "effect": [
+      {"u_message": "large wooden sheet: <u_val:mw_box_wood_sheet> / 960c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 960"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_wood_sheet"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> large wooden sheet for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_wood_sheet -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_RUBBER_TIRE_STRIP",
+    "effect": [
+      {"u_message": "rubber tire strip: <u_val:mw_box_rubber_tire_strip> / 120c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 120"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_rubber_tire_strip"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> rubber tire strip for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_rubber_tire_strip -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_FIRE_BRICK",
+    "effect": [
+      {"u_message": "fire brick: <u_val:mw_box_fire_brick> / 38c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 38"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_fire_brick"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> fire brick for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_fire_brick -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_BREADBOARD",
+    "effect": [
+      {"u_message": "breadboard: <u_val:mw_box_breadboard> / 4c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 4"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_breadboard"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> breadboard for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_breadboard -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_CLOCKWORKS",
+    "effect": [
+      {"u_message": "clockworks: <u_val:mw_box_clockworks> / 2c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 2"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_clockworks"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> clockworks for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_clockworks -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_LIGHT_BULB",
+    "effect": [
+      {"u_message": "light bulb: <u_val:mw_box_light_bulb> / 1c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 1"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_light_bulb"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> light bulb for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_light_bulb -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_LARGE_LCD_SCREEN",
+    "effect": [
+      {"u_message": "large LCD screen: <u_val:mw_box_large_lcd_screen> / 520c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 520"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_large_lcd_screen"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> large LCD screen for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_large_lcd_screen -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_SMALL_LCD_SCREEN",
+    "effect": [
+      {"u_message": "small LCD screen: <u_val:mw_box_small_lcd_screen> / 20c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 20"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_small_lcd_screen"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> small LCD screen for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_small_lcd_screen -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_SCRAP_CAST_IRON",
+    "effect": [
+      {"u_message": "scrap cast iron: <u_val:mw_box_scrap_cast_iron> / 2c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 2"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_scrap_cast_iron"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> scrap cast iron for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_scrap_cast_iron -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_PILOT_LIGHT",
+    "effect": [
+      {"u_message": "pilot light: <u_val:mw_box_pilot_light> / 1c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 1"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_pilot_light"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> pilot light for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_pilot_light -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_PLASTIC_SHEET_SMALL",
+    "effect": [
+      {"u_message": "plastic sheet: <u_val:mw_box_plastic_sheet_small> / 1c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 1"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_plastic_sheet_small"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> plastic sheet for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_plastic_sheet_small -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_SELL_SPIKE",
+    "effect": [
+      {"u_message": "spike: <u_val:mw_box_spike> / 22c each"},
+      {"math": ["_qty = num_input('Units to sell', 0)"]},
+      {"math": ["_offer = _qty * 22"]},
+      {
+        "if": {"and": [{"math": ["_qty > 0"]}, {"math": ["_qty == floor( _qty )"]}, {"math": ["_qty <= u_mw_box_spike"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Sell <context_val:qty> spike for <context_val:offer>c?", "default": false},
+            "then": [{"math": ["u_mw_box_spike -= _qty"]}, {"run_eocs": "EOC_MW_BOX_RECEIPT"}]
+          }
+        ],
+        "else": [{"u_message": "Invalid quantity or insufficient stock."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_RECEIPT",
+    "effect": [
+      {"math": ["_sold_before = u_mw_total_sold"]},
+      {"math": ["_previous_branch = u_mw_branch"]},
+      {"math": ["u_mw_branch = 1"]},
+      {"math": ["u_mw_total_sold += _offer"]},
+      {"math": ["u_mw_cents += _offer"]},
+      {"run_eocs": "EOC_MW_RECEIPT"},
+      {"math": ["u_mw_branch = _previous_branch"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_ASSETS",
+    "effect": [
+      {"run_eocs": "EOC_MW_LEDGER"},
+      {"math": ["u_mw_stock = 0"]},
+      {"math": ["u_mw_stock += u_mw_box_scrap * 2"]},
+      {"math": ["u_mw_stock += u_mw_box_scrap_aluminum * 6"]},
+      {"math": ["u_mw_stock += u_mw_box_scrap_copper * 30"]},
+      {"math": ["u_mw_stock += u_mw_box_scrap_brass * 36"]},
+      {"math": ["u_mw_stock += u_mw_box_steel_chunk * 10"]},
+      {"math": ["u_mw_stock += u_mw_box_sheet_metal_small * 10"]},
+      {"math": ["u_mw_stock += u_mw_box_e_scrap * 1"]},
+      {"math": ["u_mw_stock += u_mw_box_2x4 * 97"]},
+      {"math": ["u_mw_stock += u_mw_box_hinge * 10"]},
+      {"math": ["u_mw_stock += u_mw_box_wood_panel * 480"]},
+      {"math": ["u_mw_stock += u_mw_box_wire_mesh * 1"]},
+      {"math": ["u_mw_stock += u_mw_box_rebar * 49"]},
+      {"math": ["u_mw_stock += u_mw_box_spring * 120"]},
+      {"math": ["u_mw_stock += u_mw_box_processor * 2"]},
+      {"math": ["u_mw_stock += u_mw_box_RAM * 1"]},
+      {"math": ["u_mw_stock += u_mw_box_amplifier * 4"]},
+      {"math": ["u_mw_stock += u_mw_box_receiver * 4"]},
+      {"math": ["u_mw_stock += u_mw_box_antenna * 2"]},
+      {"math": ["u_mw_stock += u_mw_box_motor_micro * 5"]},
+      {"math": ["u_mw_stock += u_mw_box_brick * 38"]},
+      {"math": ["u_mw_stock += u_mw_box_lock * 1"]},
+      {"math": ["u_mw_stock += u_mw_box_scrap_bronze * 12"]},
+      {"math": ["u_mw_stock += u_mw_box_sheet_metal * 240"]},
+      {"math": ["u_mw_stock += u_mw_box_wood_block * 7"]},
+      {"math": ["u_mw_stock += u_mw_box_wooden_post * 227"]},
+      {"math": ["u_mw_stock += u_mw_box_rubber_tire_chunk * 24"]},
+      {"math": ["u_mw_stock += u_mw_box_plastic_sheet * 1"]},
+      {"math": ["u_mw_stock += u_mw_box_rigid_plastic_sheet * 595"]},
+      {"math": ["u_mw_stock += u_mw_box_glass_sheet * 263"]},
+      {"math": ["u_mw_stock += u_mw_box_cu_pipe * 41"]},
+      {"math": ["u_mw_stock += u_mw_box_copper_rod * 103"]},
+      {"math": ["u_mw_stock += u_mw_box_chunk_cast_iron * 10"]},
+      {"math": ["u_mw_stock += u_mw_box_blade * 22"]},
+      {"math": ["u_mw_stock += u_mw_box_blade_scythe * 40"]},
+      {"math": ["u_mw_stock += u_mw_box_steel_lump * 40"]},
+      {"math": ["u_mw_stock += u_mw_box_circuit * 3"]},
+      {"math": ["u_mw_stock += u_mw_box_magnetron * 114"]},
+      {"math": ["u_mw_stock += u_mw_box_scrap_tin * 6"]},
+      {"math": ["u_mw_stock += u_mw_box_leather * 1"]},
+      {"math": ["u_mw_stock += u_mw_box_kevlar_patch * 13"]},
+      {"math": ["u_mw_stock += u_mw_box_nomex * 16"]},
+      {"math": ["u_mw_stock += u_mw_box_felt_patch * 12"]},
+      {"math": ["u_mw_stock += u_mw_box_canvas_patch * 1"]},
+      {"math": ["u_mw_stock += u_mw_box_thermostat * 9"]},
+      {"math": ["u_mw_stock += u_mw_box_wood_beam * 1954"]},
+      {"math": ["u_mw_stock += u_mw_box_wooden_post_short * 113"]},
+      {"math": ["u_mw_stock += u_mw_box_wooden_post_long * 455"]},
+      {"math": ["u_mw_stock += u_mw_box_wood_sheet * 960"]},
+      {"math": ["u_mw_stock += u_mw_box_rubber_tire_strip * 120"]},
+      {"math": ["u_mw_stock += u_mw_box_fire_brick * 38"]},
+      {"math": ["u_mw_stock += u_mw_box_breadboard * 4"]},
+      {"math": ["u_mw_stock += u_mw_box_clockworks * 2"]},
+      {"math": ["u_mw_stock += u_mw_box_light_bulb * 1"]},
+      {"math": ["u_mw_stock += u_mw_box_large_lcd_screen * 520"]},
+      {"math": ["u_mw_stock += u_mw_box_small_lcd_screen * 20"]},
+      {"math": ["u_mw_stock += u_mw_box_scrap_cast_iron * 2"]},
+      {"math": ["u_mw_stock += u_mw_box_pilot_light * 1"]},
+      {"math": ["u_mw_stock += u_mw_box_plastic_sheet_small * 1"]},
+      {"math": ["u_mw_stock += u_mw_box_spike * 22"]},
+      {"math": ["u_mw_net = u_mw_cents + u_mw_stock + u_mw_deposit - u_mw_debt"]},
+      {"u_message": "Cash <u_val:mw_cents>c | Stock (excluding nails) <u_val:mw_stock>c | Deposits <u_val:mw_deposit>c | Debt <u_val:mw_debt>c | Net <u_val:mw_net>c"}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_KIT_FRAME",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_cents >= 30"]}, {"math": ["u_mw_box_2x4 >= 6"]}, {"math": ["u_mw_box_nail >= 24"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Withdraw Frame / plank x6, nail x24 / 30c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 30"]},
+              {"math": ["u_mw_services += 30"]},
+              {"math": ["u_mw_box_2x4 -= 6"]},
+              {"u_spawn_item": "2x4", "count": 6},
+              {"math": ["u_mw_box_nail -= 24"]},
+              {"u_spawn_item": "nail", "count": 24}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient stock or balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_KIT_PLUMBING",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_cents >= 6"]}, {"math": ["u_mw_box_cu_pipe >= 4"]}, {"math": ["u_mw_box_hinge >= 2"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Withdraw Plumbing / copper tubing x4, hinge x2 / 6c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 6"]},
+              {"math": ["u_mw_services += 6"]},
+              {"math": ["u_mw_box_cu_pipe -= 4"]},
+              {"u_spawn_item": "cu_pipe", "count": 4},
+              {"math": ["u_mw_box_hinge -= 2"]},
+              {"u_spawn_item": "hinge", "count": 2}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient stock or balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_KIT_RADIO",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_cents >= 4"]}, {"math": ["u_mw_box_receiver >= 1"]}, {"math": ["u_mw_box_antenna >= 1"]}, {"math": ["u_mw_box_circuit >= 2"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Withdraw Radio / signal receiver x1, antenna x1, circuit board x2 / 4c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 4"]},
+              {"math": ["u_mw_services += 4"]},
+              {"math": ["u_mw_box_receiver -= 1"]},
+              {"u_spawn_item": "receiver", "count": 1},
+              {"math": ["u_mw_box_antenna -= 1"]},
+              {"u_spawn_item": "antenna", "count": 1},
+              {"math": ["u_mw_box_circuit -= 2"]},
+              {"u_spawn_item": "circuit", "count": 2}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient stock or balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_KIT_POWER",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_cents >= 10"]}, {"math": ["u_mw_box_copper_rod >= 2"]}, {"math": ["u_mw_box_e_scrap >= 8"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Withdraw Power / copper rod x2, electronic scrap x8 / 10c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 10"]},
+              {"math": ["u_mw_services += 10"]},
+              {"math": ["u_mw_box_copper_rod -= 2"]},
+              {"u_spawn_item": "copper_rod", "count": 2},
+              {"math": ["u_mw_box_e_scrap -= 8"]},
+              {"u_spawn_item": "e_scrap", "count": 8}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient stock or balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_KIT_SEWING",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_cents >= 13"]}, {"math": ["u_mw_box_leather >= 5"]}, {"math": ["u_mw_box_canvas_patch >= 8"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Withdraw Sewing / leather patch x5, canvas patch x8 / 13c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 13"]},
+              {"math": ["u_mw_services += 13"]},
+              {"math": ["u_mw_box_leather -= 5"]},
+              {"u_spawn_item": "leather", "count": 5},
+              {"math": ["u_mw_box_canvas_patch -= 8"]},
+              {"u_spawn_item": "canvas_patch", "count": 8}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient stock or balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_KIT_ARMOR",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_cents >= 10"]}, {"math": ["u_mw_box_kevlar_patch >= 5"]}, {"math": ["u_mw_box_nomex >= 5"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Withdraw Armor / Kevlar patch x5, Nomex patch x5 / 10c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 10"]},
+              {"math": ["u_mw_services += 10"]},
+              {"math": ["u_mw_box_kevlar_patch -= 5"]},
+              {"u_spawn_item": "kevlar_patch", "count": 5},
+              {"math": ["u_mw_box_nomex -= 5"]},
+              {"u_spawn_item": "nomex", "count": 5}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient stock or balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_KIT_MASONRY",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_cents >= 24"]}, {"math": ["u_mw_box_brick >= 20"]}, {"math": ["u_mw_box_fire_brick >= 4"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Withdraw Masonry / brick x20, fire brick x4 / 24c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 24"]},
+              {"math": ["u_mw_services += 24"]},
+              {"math": ["u_mw_box_brick -= 20"]},
+              {"u_spawn_item": "brick", "count": 20},
+              {"math": ["u_mw_box_fire_brick -= 4"]},
+              {"u_spawn_item": "fire_brick", "count": 4}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient stock or balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_KIT_GARAGE",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_cents >= 4"]}, {"math": ["u_mw_box_spring >= 2"]}, {"math": ["u_mw_box_rubber_tire_strip >= 2"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Withdraw Garage / spring x2, rubber tire strip x2 / 4c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 4"]},
+              {"math": ["u_mw_services += 4"]},
+              {"math": ["u_mw_box_spring -= 2"]},
+              {"u_spawn_item": "spring", "count": 2},
+              {"math": ["u_mw_box_rubber_tire_strip -= 2"]},
+              {"u_spawn_item": "rubber_tire_strip", "count": 2}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient stock or balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_KIT_COMPUTER",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_cents >= 4"]}, {"math": ["u_mw_box_processor >= 1"]}, {"math": ["u_mw_box_RAM >= 2"]}, {"math": ["u_mw_box_small_lcd_screen >= 1"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Withdraw Computer / processor board x1, RAM x2, small LCD screen x1 / 4c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 4"]},
+              {"math": ["u_mw_services += 4"]},
+              {"math": ["u_mw_box_processor -= 1"]},
+              {"u_spawn_item": "processor", "count": 1},
+              {"math": ["u_mw_box_RAM -= 2"]},
+              {"u_spawn_item": "RAM", "count": 2},
+              {"math": ["u_mw_box_small_lcd_screen -= 1"]},
+              {"u_spawn_item": "small_lcd_screen", "count": 1}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient stock or balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_KIT_FENCE",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_cents >= 12"]}, {"math": ["u_mw_box_wooden_post >= 4"]}, {"math": ["u_mw_box_wire_mesh >= 8"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Withdraw Fence / wooden post x4, steel mesh x8 / 12c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 12"]},
+              {"math": ["u_mw_services += 12"]},
+              {"math": ["u_mw_box_wooden_post -= 4"]},
+              {"u_spawn_item": "wooden_post", "count": 4},
+              {"math": ["u_mw_box_wire_mesh -= 8"]},
+              {"u_spawn_item": "wire_mesh", "count": 8}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient stock or balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_MILL_STEEL_CHUNK",
+    "effect": [
+      {"math": ["_fee = u_mw_rank >= 5 ? 100 : 200"]},
+      {
+        "if": {"and": [{"math": ["u_mw_box_scrap >= 6"]}, {"math": ["u_mw_box_steel_chunk + 1 <= u_mw_box_limit"]}, {"math": ["u_mw_cents >= _fee"]}]},
+        "then": [
+          {
+            "if": {"u_query": "scrap metal x6 -> chunk of steel x1 for <context_val:fee>c?", "default": false},
+            "then": [{"math": ["u_mw_box_scrap -= 6"]}, {"math": ["u_mw_box_steel_chunk += 1"]}, {"math": ["u_mw_cents -= _fee"]}, {"math": ["u_mw_services += _fee"]}]
+          }
+        ],
+        "else": [{"u_message": "Check stock, capacity and funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_MILL_STEEL_LUMP",
+    "effect": [
+      {"math": ["_fee = u_mw_rank >= 5 ? 100 : 200"]},
+      {
+        "if": {"and": [{"math": ["u_mw_box_steel_chunk >= 5"]}, {"math": ["u_mw_box_steel_lump + 1 <= u_mw_box_limit"]}, {"math": ["u_mw_cents >= _fee"]}]},
+        "then": [
+          {
+            "if": {"u_query": "chunk of steel x5 -> lump of steel x1 for <context_val:fee>c?", "default": false},
+            "then": [{"math": ["u_mw_box_steel_chunk -= 5"]}, {"math": ["u_mw_box_steel_lump += 1"]}, {"math": ["u_mw_cents -= _fee"]}, {"math": ["u_mw_services += _fee"]}]
+          }
+        ],
+        "else": [{"u_message": "Check stock, capacity and funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_MILL_SHEET_METAL_SMALL",
+    "effect": [
+      {"math": ["_fee = u_mw_rank >= 5 ? 100 : 200"]},
+      {
+        "if": {"and": [{"math": ["u_mw_box_steel_lump >= 1"]}, {"math": ["u_mw_box_sheet_metal_small + 3 <= u_mw_box_limit"]}, {"math": ["u_mw_cents >= _fee"]}]},
+        "then": [
+          {
+            "if": {"u_query": "lump of steel x1 -> small metal sheet x3 for <context_val:fee>c?", "default": false},
+            "then": [{"math": ["u_mw_box_steel_lump -= 1"]}, {"math": ["u_mw_box_sheet_metal_small += 3"]}, {"math": ["u_mw_cents -= _fee"]}, {"math": ["u_mw_services += _fee"]}]
+          }
+        ],
+        "else": [{"u_message": "Check stock, capacity and funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_MILL_HINGE",
+    "effect": [
+      {"math": ["_fee = u_mw_rank >= 5 ? 100 : 200"]},
+      {
+        "if": {"and": [{"math": ["u_mw_box_steel_chunk >= 2"]}, {"math": ["u_mw_box_hinge + 1 <= u_mw_box_limit"]}, {"math": ["u_mw_cents >= _fee"]}]},
+        "then": [
+          {
+            "if": {"u_query": "chunk of steel x2 -> hinge x1 for <context_val:fee>c?", "default": false},
+            "then": [{"math": ["u_mw_box_steel_chunk -= 2"]}, {"math": ["u_mw_box_hinge += 1"]}, {"math": ["u_mw_cents -= _fee"]}, {"math": ["u_mw_services += _fee"]}]
+          }
+        ],
+        "else": [{"u_message": "Check stock, capacity and funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_MILL_NAIL",
+    "effect": [
+      {"math": ["_fee = u_mw_rank >= 5 ? 100 : 200"]},
+      {
+        "if": {"and": [{"math": ["u_mw_box_scrap >= 2"]}, {"math": ["u_mw_box_nail + 20 <= u_mw_box_limit"]}, {"math": ["u_mw_cents >= _fee"]}]},
+        "then": [
+          {
+            "if": {"u_query": "scrap metal x2 -> nail x20 for <context_val:fee>c?", "default": false},
+            "then": [{"math": ["u_mw_box_scrap -= 2"]}, {"math": ["u_mw_box_nail += 20"]}, {"math": ["u_mw_cents -= _fee"]}, {"math": ["u_mw_services += _fee"]}]
+          }
+        ],
+        "else": [{"u_message": "Check stock, capacity and funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_MILL_WOOD_PANEL",
+    "effect": [
+      {"math": ["_fee = u_mw_rank >= 5 ? 100 : 200"]},
+      {
+        "if": {"and": [{"math": ["u_mw_box_wood_sheet >= 1"]}, {"math": ["u_mw_box_wood_panel + 2 <= u_mw_box_limit"]}, {"math": ["u_mw_cents >= _fee"]}]},
+        "then": [
+          {
+            "if": {"u_query": "large wooden sheet x1 -> wooden panel x2 for <context_val:fee>c?", "default": false},
+            "then": [{"math": ["u_mw_box_wood_sheet -= 1"]}, {"math": ["u_mw_box_wood_panel += 2"]}, {"math": ["u_mw_cents -= _fee"]}, {"math": ["u_mw_services += _fee"]}]
+          }
+        ],
+        "else": [{"u_message": "Check stock, capacity and funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_MILL_2X4",
+    "effect": [
+      {"math": ["_fee = u_mw_rank >= 5 ? 100 : 200"]},
+      {
+        "if": {"and": [{"math": ["u_mw_box_wood_beam >= 1"]}, {"math": ["u_mw_box_2x4 + 16 <= u_mw_box_limit"]}, {"math": ["u_mw_cents >= _fee"]}]},
+        "then": [
+          {
+            "if": {"u_query": "heavy wooden beam x1 -> plank x16 for <context_val:fee>c?", "default": false},
+            "then": [{"math": ["u_mw_box_wood_beam -= 1"]}, {"math": ["u_mw_box_2x4 += 16"]}, {"math": ["u_mw_cents -= _fee"]}, {"math": ["u_mw_services += _fee"]}]
+          }
+        ],
+        "else": [{"u_message": "Check stock, capacity and funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_MILL_WOOD_BLOCK",
+    "effect": [
+      {"math": ["_fee = u_mw_rank >= 5 ? 100 : 200"]},
+      {
+        "if": {"and": [{"math": ["u_mw_box_wooden_post >= 1"]}, {"math": ["u_mw_box_wood_block + 25 <= u_mw_box_limit"]}, {"math": ["u_mw_cents >= _fee"]}]},
+        "then": [
+          {
+            "if": {"u_query": "wooden post x1 -> small wood block x25 for <context_val:fee>c?", "default": false},
+            "then": [{"math": ["u_mw_box_wooden_post -= 1"]}, {"math": ["u_mw_box_wood_block += 25"]}, {"math": ["u_mw_cents -= _fee"]}, {"math": ["u_mw_services += _fee"]}]
+          }
+        ],
+        "else": [{"u_message": "Check stock, capacity and funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_MILL_RUBBER_TIRE_CHUNK",
+    "effect": [
+      {"math": ["_fee = u_mw_rank >= 5 ? 100 : 200"]},
+      {
+        "if": {"and": [{"math": ["u_mw_box_rubber_tire_strip >= 1"]}, {"math": ["u_mw_box_rubber_tire_chunk + 4 <= u_mw_box_limit"]}, {"math": ["u_mw_cents >= _fee"]}]},
+        "then": [
+          {
+            "if": {"u_query": "rubber tire strip x1 -> thick rubber chunk x4 for <context_val:fee>c?", "default": false},
+            "then": [{"math": ["u_mw_box_rubber_tire_strip -= 1"]}, {"math": ["u_mw_box_rubber_tire_chunk += 4"]}, {"math": ["u_mw_cents -= _fee"]}, {"math": ["u_mw_services += _fee"]}]
+          }
+        ],
+        "else": [{"u_message": "Check stock, capacity and funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_MILL_PLASTIC_SHEET_SMALL",
+    "effect": [
+      {"math": ["_fee = u_mw_rank >= 5 ? 100 : 200"]},
+      {
+        "if": {"and": [{"math": ["u_mw_box_plastic_sheet >= 1"]}, {"math": ["u_mw_box_plastic_sheet_small + 6 <= u_mw_box_limit"]}, {"math": ["u_mw_cents >= _fee"]}]},
+        "then": [
+          {
+            "if": {"u_query": "large plastic sheet x1 -> plastic sheet x6 for <context_val:fee>c?", "default": false},
+            "then": [{"math": ["u_mw_box_plastic_sheet -= 1"]}, {"math": ["u_mw_box_plastic_sheet_small += 6"]}, {"math": ["u_mw_cents -= _fee"]}, {"math": ["u_mw_services += _fee"]}]
+          }
+        ],
+        "else": [{"u_message": "Check stock, capacity and funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BOX_MILL",
+    "effect": [
+      {
+        "title": "Processing / per batch, tiers 5+ pay half",
+        "run_eoc_selector": [
+          "EOC_MW_BOX_MILL_STEEL_CHUNK",
+          "EOC_MW_BOX_MILL_STEEL_LUMP",
+          "EOC_MW_BOX_MILL_SHEET_METAL_SMALL",
+          "EOC_MW_BOX_MILL_HINGE",
+          "EOC_MW_BOX_MILL_NAIL",
+          "EOC_MW_BOX_MILL_WOOD_PANEL",
+          "EOC_MW_BOX_MILL_2X4",
+          "EOC_MW_BOX_MILL_WOOD_BLOCK",
+          "EOC_MW_BOX_MILL_RUBBER_TIRE_CHUNK",
+          "EOC_MW_BOX_MILL_PLASTIC_SHEET_SMALL"
+        ],
+        "names": [
+          "scrap metal x6 -> chunk of steel x1",
+          "chunk of steel x5 -> lump of steel x1",
+          "lump of steel x1 -> small metal sheet x3",
+          "chunk of steel x2 -> hinge x1",
+          "scrap metal x2 -> nail x20",
+          "large wooden sheet x1 -> wooden panel x2",
+          "heavy wooden beam x1 -> plank x16",
+          "wooden post x1 -> small wood block x25",
+          "rubber tire strip x1 -> thick rubber chunk x4",
+          "large plastic sheet x1 -> plastic sheet x6"
         ],
         "allow_cancel": true
       }

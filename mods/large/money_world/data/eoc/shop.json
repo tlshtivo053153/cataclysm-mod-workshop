@@ -18,6 +18,8 @@
           "EOC_MW_SHOP_FARM",
           "EOC_MW_SHOP_CRAFT",
           "EOC_MW_SHOP_CAMP",
+          "EOC_MW_SERIES",
+          "EOC_MW_ESTATE",
           "EOC_MW_MENU"
         ],
         "names": [
@@ -34,9 +36,11 @@
           "Farm",
           "Craft",
           "Camp",
+          "Meridian equipment",
+          "Home terminals",
           "Back"
         ],
-        "keys": ["c", "t", "a", "l", "h", "f", "u", "g", "k", "z", "r", "w", "o", "b"],
+        "keys": ["c", "t", "a", "l", "h", "f", "u", "g", "k", "z", "r", "w", "o", "e", "i", "b"],
         "descriptions": [
           "Medicine and ammo.",
           "Hand tools and devices.",
@@ -51,6 +55,8 @@
           "Agricultural tools and blades.",
           "Workshop tools and consumables.",
           "Camp supplies and protection.",
+          "Meridian equipment.",
+          "Home terminals.",
           "Back to main menu."
         ],
         "title": "Meridian catalog",

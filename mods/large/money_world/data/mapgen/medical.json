@@ -12,7 +12,7 @@
         "_#s..mm.#s...m.#rr..rr#_",
         "_#......#......#......#_",
         "_#.iBB..#.ioou.#......#_",
-        "_#......#......#mm..mm#_",
+        "_#J.....#......#mm..mm#_",
         "_#......#......#......#_",
         "_#......#......#......#_",
         "_####+#####+######L####_",
@@ -32,15 +32,7 @@
         "________________________",
         "________________________"
       ],
-      "terrain": {
-        "#": "t_concrete_wall",
-        ".": "t_floor",
-        "+": "t_door_c",
-        "-": "t_window",
-        "=": "t_door_glass_c",
-        "_": "t_pavement",
-        "L": "t_door_metal_pickable"
-      },
+      "terrain": {"#": "t_concrete_wall", ".": "t_floor", "+": "t_door_c", "-": "t_window", "=": "t_door_glass_c", "_": "t_pavement", "L": "t_door_metal_pickable", "J": "t_floor"},
       "furniture": {
         "A": "f_mw_atm",
         "S": "f_mw_medical",
@@ -59,25 +51,14 @@
         "i": "f_IV_pole",
         "o": "f_table",
         "u": "f_anesthetic",
-        "l": "f_sofa"
+        "l": "f_sofa",
+        "J": "f_mw_station_vendor"
       },
       "items": {
-        "r": {
-          "item": "drugs_pharmacy",
-          "chance": 30
-        },
-        "m": {
-          "item": "hospital_medical_items",
-          "chance": 35
-        },
-        "o": {
-          "item": "surgery",
-          "chance": 15
-        },
-        "f": {
-          "item": "SUS_fridge_breakroom",
-          "chance": 50
-        }
+        "r": {"item": "drugs_pharmacy", "chance": 30},
+        "m": {"item": "hospital_medical_items", "chance": 35},
+        "o": {"item": "surgery", "chance": 15},
+        "f": {"item": "SUS_fridge_breakroom", "chance": 50}
       }
     }
   }

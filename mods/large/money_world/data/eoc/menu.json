@@ -27,7 +27,7 @@
       {"math": ["u_mw_rate = 50 + 50 * u_mw_branch"]},
       {
         "math": [
-          "u_mw_next = u_mw_rank == 4 ? 0 : ( u_mw_rank == 3 ? 1000000 : ( u_mw_rank == 2 ? 250000 : ( u_mw_rank == 1 ? 50000 : 5000 ) ) ) - u_mw_total_sold"
+          "u_mw_next = u_mw_rank >= 7 ? 0 : u_mw_rank == 6 ? 50000000 - u_mw_total_sold : u_mw_rank == 5 ? 10000000 - u_mw_total_sold : u_mw_rank == 4 ? 2500000 - u_mw_total_sold : ( u_mw_rank == 3 ? 1000000 : ( u_mw_rank == 2 ? 250000 : ( u_mw_rank == 1 ? 50000 : 5000 ) ) ) - u_mw_total_sold"
         ]
       },
       {"math": ["u_mw_cents += 0"]},

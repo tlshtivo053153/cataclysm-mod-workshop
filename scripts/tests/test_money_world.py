@@ -158,6 +158,15 @@ def test_banking_and_collections():
     ]
     assert heavy["if"] == {"math": ["u_mw_hours1 <= -168"]}
     assert standard["if"] == {"math": ["u_mw_hours1 <= -72"]}
+    for node, branch, variant in [
+        (standard, "else", "tracker"),
+        (standard, "then", "interceptor"),
+        (heavy, "then", "shield"),
+    ]:
+        choice = node[branch][0]
+        assert choice["if"] == {"math": ["_variant == 0"]}
+        assert choice["else"] == [dict(choice["then"][0], u_spawn_monster="mon_mw_" + variant)]
+        node[branch] = choice["then"]
     for spawn, robot in [
         (standard["else"][0], "collector_light"),
         (standard["then"][0], "collector"),
@@ -312,7 +321,7 @@ def test_resource_box():
     actions = {e["id"]: e["effect"] for e in json.loads((DATA / "eoc/box.json").read_text())}
     deposits = actions["EOC_MW_BOX_IN"][0]["run_eoc_selector"]
     withdrawals = actions["EOC_MW_BOX_OUT"][0]["run_eoc_selector"]
-    assert len(deposits) == len(set(deposits)) == 30
+    assert len(deposits) == len(set(deposits)) == 60
     for deposit, withdrawal in zip(deposits, withdrawals, strict=True):
         before, scan, after, _ = actions[deposit]
         source = scan["search_data"][0]
@@ -363,7 +372,7 @@ def test_reserve_vault():
 def test_expanded_menus_and_box_transactions():
     actions = {
         e["id"]: e["effect"]
-        for file in ("shop", "members", "box")
+        for file in ("shop", "members", "box", "estate", "banking", "vaults")
         for e in json.loads((DATA / f"eoc/{file}.json").read_text())
     }
     for effects in actions.values():
@@ -384,7 +393,7 @@ def test_expanded_menus_and_box_transactions():
         del scan["title"]
         assert bulk["then"][index * 3 : index * 3 + 3] == [before, scan, after]
     kits = actions["EOC_MW_BOX_KITS"][0]["run_eoc_selector"]
-    assert len(kits) == 5
+    assert len(kits) == 15
     for key in kits:
         guard = actions[key][0]
         confirm = guard["then"][0]
@@ -398,12 +407,109 @@ def test_expanded_menus_and_box_transactions():
                 assert {"math": [f"{var} >= {x['count']}"]} in guard["if"]["and"]
                 assert {"math": [f"{var} -= {x['count']}"]} in changes
     sales = actions["EOC_MW_BOX_SELL"][0]["run_eoc_selector"]
-    assert len(sales) == 29
+    assert len(sales) == 59
     for key in sales:
-        offer, guard = actions[key]
-        var = offer["math"][0].split()[2]
+        _, prompt, offer, guard = actions[key]
+        assert "num_input" in prompt["math"][0]
+        assert "_qty * " in offer["math"][0]
+        var = guard["if"]["and"][-1]["math"][0].split()[-1]
+        assert {"math": ["_qty == floor( _qty )"]} in guard["if"]["and"]
         confirm = guard["then"][0]
         assert confirm["if"]["default"] is False
         changes = confirm["then"]
-        assert {"math": [f"{var} = 0"]} in changes
-        assert changes.count({"run_eocs": "EOC_MW_RECEIPT"}) == 1
+        assert {"math": [f"{var} -= _qty"]} in changes
+        assert changes[-1] == {"run_eocs": "EOC_MW_BOX_RECEIPT"}
+    assert actions["EOC_MW_BOX_RECEIPT"].count({"run_eocs": "EOC_MW_RECEIPT"}) == 1
+
+
+def test_vault_connections():
+    buildings = json.loads((DATA / "overmap/city_building.json").read_text())
+    shops = json.loads((DATA / "overmap/region_overlay.json").read_text())[0]["city"]["shops"]
+    for site, top, depth in [
+        ("military", 0, 3),
+        ("hospital", 0, 2),
+        ("factory", 0, 2),
+        ("treasury", 2, 5),
+    ]:
+        key = "mw_meridian_" + site
+        assert shops[key] > 0
+        points = next(x["overmaps"] for x in buildings if x["id"] == key)
+        floors = json.loads((DATA / f"mapgen/mw_vault_{site}.json").read_text())
+        down = set()
+        for z, point, floor in zip(range(top, -depth - 1, -1), points, floors, strict=True):
+            assert point == {"point": [0, 0, z], "overmap": floor["om_terrain"] + "_north"}
+            rows = floor["object"]["rows"]
+            assert len(rows) == 24 and all(len(row) == 24 for row in rows)
+            tiles = {(x, y): c for y, row in enumerate(rows) for x, c in enumerate(row)}
+            assert {p for p, c in tiles.items() if c == "<"} == down
+            down = {p for p, c in tiles.items() if c == ">"}
+            assert len(down) == int(z > -depth)
+            for drop in floor["object"].get("place_item", []):
+                assert tiles[drop["x"], drop["y"]] == "."
+        assert floors[-1]["object"]["place_item"]
+
+
+def test_estate_and_processing():
+    actions = {
+        x["id"]: x["effect"]
+        for f in ["estate", "box", "banking"]
+        for x in json.loads((DATA / f"eoc/{f}.json").read_text())
+    }
+    gear = json.loads((DATA / "items/series.json").read_text())
+    stations = {f["id"]: f for f in json.loads((DATA / "furniture/stations.json").read_text())}
+    assert len(stations) == 7
+    assert sum(x["id"].startswith("mw_series_") for x in gear) == 20
+    for kit in gear:
+        if "use_action" in kit:
+            assert kit["use_action"]["furn_type"] in stations
+    for station in stations.values():
+        (entry,) = station["examine_action"]["effect_on_conditions"]
+        assert actions[entry][0] == {"run_eocs": "EOC_MW_REFRESH_RANK"}
+    mill = actions["EOC_MW_BOX_MILL"][0]["run_eoc_selector"]
+    assert len(mill) == 10
+    for key in mill:
+        fee, guard = actions[key]
+        assert "u_mw_rank >= 5" in fee["math"][0]
+        assert "u_mw_box_limit" in str(guard["if"])
+        assert guard["then"][0]["if"]["default"] is False
+        assert guard["then"][0]["then"].count({"math": ["u_mw_cents -= _fee"]}) == 1
+
+
+def test_processing_preserves_sale_value_limits():
+    actions = {x["id"]: x["effect"] for x in json.loads((DATA / "eoc/box.json").read_text())}
+    prices = {"u_mw_box_nail": 0}
+    for key in actions["EOC_MW_BOX_SELL"][0]["run_eoc_selector"]:
+        _, _, offer, guard = actions[key]
+        var = guard["if"]["and"][-1]["math"][0].split()[-1]
+        prices[var] = int(offer["math"][0].split()[-1])
+    for key in actions["EOC_MW_BOX_MILL"][0]["run_eoc_selector"]:
+        guard = actions[key][1]
+        source, target, *_ = guard["then"][0]["then"]
+        src, qty = source["math"][0].split(" -= ")
+        dst, count = target["math"][0].split(" += ")
+        assert prices[dst] * int(count) <= prices[src] * int(qty) + 100
+        assert {"math": [f"{src} >= {qty}"]} in guard["if"]["and"]
+        assert {"math": [f"{dst} + {count} <= u_mw_box_limit"]} in guard["if"]["and"]
+
+
+def test_bounty_and_policy_guards():
+    bank = {x["id"]: x for x in json.loads((DATA / "eoc/banking.json").read_text())}
+    for index, victim in enumerate(["zombie", "zombie_brute", "zombie_hulk", "zombie_electric"], 1):
+        event = bank[f"EOC_MW_KILL_{index}"]
+        assert event["required_event"] == "character_kills_monster"
+        assert event["condition"]["and"] == [
+            "u_is_avatar",
+            {"math": [f"u_mw_target == {index}"]},
+            {"compare_string": [{"context_val": "victim_type"}, "mon_" + victim]},
+        ]
+        decrement, reward = event["effect"]
+        assert decrement == {"math": ["u_mw_left -= 1"]}
+        assert reward["if"] == {"math": ["u_mw_left == 0"]}
+        assert reward["then"][0] == {"math": ["u_mw_target = 0"]}
+        assert str(reward).count("u_mw_cents +=") == 1
+    complete = bank["EOC_MW_POLICY_COMPLETE"]["effect"][0]
+    for field in ("cover", "visit", "supply"):
+        assert {"math": [f"u_mw_{field} <= time('now')"]} in complete["if"]["and"]
+    assert {"math": ["u_mw_cover = 0"]} in bank["EOC_MW_CLAIM"]["effect"]
+    supply = bank["EOC_MW_SUPPLY_CLAIM"]["effect"][0]
+    assert supply["then"][0]["then"][0] == {"math": ["u_mw_supply = 0"]}

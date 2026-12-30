@@ -1,9 +1,7 @@
 [
   {
     "type": "region_overlay",
-    "regions": [
-      "all"
-    ],
+    "regions": ["all"],
     "city": {
       "shops": {
         "mw_meridian_branch": 385,
@@ -17,7 +15,11 @@
         "mw_meridian_central": 40,
         "mw_meridian_datacenter": 20,
         "mw_meridian_hq": 5,
-        "mw_meridian_reserve": 8
+        "mw_meridian_reserve": 8,
+        "mw_meridian_military": 6,
+        "mw_meridian_hospital": 7,
+        "mw_meridian_factory": 8,
+        "mw_meridian_treasury": 2
       }
     }
   }

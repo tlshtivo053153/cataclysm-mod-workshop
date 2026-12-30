@@ -144,5 +144,46 @@
     "color": "yellow",
     "vision_levels": "large_city_building"
   },
-  {"type": "overmap_terrain", "id": ["mw_reserve", "mw_reserve_b1", "mw_reserve_b2", "mw_reserve_b3"], "copy-from": "generic_city_building_no_sidewalk", "name": "Meridian Reserve Vault", "sym": "V", "color": "yellow"}
+  {"type": "overmap_terrain", "id": ["mw_reserve", "mw_reserve_b1", "mw_reserve_b2", "mw_reserve_b3"], "copy-from": "generic_city_building_no_sidewalk", "name": "Meridian Reserve Vault", "sym": "V", "color": "yellow"},
+  {
+    "type": "overmap_terrain",
+    "id": ["mw_vault_military", "mw_vault_military_b1", "mw_vault_military_b2", "mw_vault_military_b3"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Meridian Military Vault",
+    "sym": "V",
+    "color": "red"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["mw_vault_hospital", "mw_vault_hospital_b1", "mw_vault_hospital_b2"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Meridian Medical Vault",
+    "sym": "V",
+    "color": "light_green"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": ["mw_vault_factory", "mw_vault_factory_b1", "mw_vault_factory_b2"],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Meridian Industrial Vault",
+    "sym": "V",
+    "color": "light_gray"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": [
+      "mw_vault_treasury_up2",
+      "mw_vault_treasury_up1",
+      "mw_vault_treasury",
+      "mw_vault_treasury_b1",
+      "mw_vault_treasury_b2",
+      "mw_vault_treasury_b3",
+      "mw_vault_treasury_b4",
+      "mw_vault_treasury_b5"
+    ],
+    "copy-from": "generic_city_building_no_sidewalk",
+    "name": "Meridian Underground Central Bank",
+    "sym": "B",
+    "color": "light_blue"
+  }
 ]

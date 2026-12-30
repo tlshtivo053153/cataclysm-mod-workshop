@@ -136,5 +136,55 @@
     ],
     "flags": ["MAN_MADE", "CLASSIC"]
   },
-  {"type": "city_building", "id": "mw_meridian_reserve", "locations": ["land"], "flags": ["MAN_MADE", "CLASSIC"], "overmaps": [{"point": [0, 0, 0], "overmap": "mw_reserve_north"}, {"point": [0, 0, -1], "overmap": "mw_reserve_b1_north"}, {"point": [0, 0, -2], "overmap": "mw_reserve_b2_north"}, {"point": [0, 0, -3], "overmap": "mw_reserve_b3_north"}]}
+  {"type": "city_building", "id": "mw_meridian_reserve", "locations": ["land"], "flags": ["MAN_MADE", "CLASSIC"], "overmaps": [{"point": [0, 0, 0], "overmap": "mw_reserve_north"}, {"point": [0, 0, -1], "overmap": "mw_reserve_b1_north"}, {"point": [0, 0, -2], "overmap": "mw_reserve_b2_north"}, {"point": [0, 0, -3], "overmap": "mw_reserve_b3_north"}]},
+  {
+    "type": "city_building",
+    "id": "mw_meridian_military",
+    "locations": ["land"],
+    "flags": ["MAN_MADE", "CLASSIC"],
+    "overmaps": [
+      {"point": [0, 0, 0], "overmap": "mw_vault_military_north"},
+      {"point": [0, 0, -1], "overmap": "mw_vault_military_b1_north"},
+      {"point": [0, 0, -2], "overmap": "mw_vault_military_b2_north"},
+      {"point": [0, 0, -3], "overmap": "mw_vault_military_b3_north"}
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "mw_meridian_hospital",
+    "locations": ["land"],
+    "flags": ["MAN_MADE", "CLASSIC"],
+    "overmaps": [
+      {"point": [0, 0, 0], "overmap": "mw_vault_hospital_north"},
+      {"point": [0, 0, -1], "overmap": "mw_vault_hospital_b1_north"},
+      {"point": [0, 0, -2], "overmap": "mw_vault_hospital_b2_north"}
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "mw_meridian_factory",
+    "locations": ["land"],
+    "flags": ["MAN_MADE", "CLASSIC"],
+    "overmaps": [
+      {"point": [0, 0, 0], "overmap": "mw_vault_factory_north"},
+      {"point": [0, 0, -1], "overmap": "mw_vault_factory_b1_north"},
+      {"point": [0, 0, -2], "overmap": "mw_vault_factory_b2_north"}
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "mw_meridian_treasury",
+    "locations": ["land"],
+    "flags": ["MAN_MADE", "CLASSIC"],
+    "overmaps": [
+      {"point": [0, 0, 2], "overmap": "mw_vault_treasury_up2_north"},
+      {"point": [0, 0, 1], "overmap": "mw_vault_treasury_up1_north"},
+      {"point": [0, 0, 0], "overmap": "mw_vault_treasury_north"},
+      {"point": [0, 0, -1], "overmap": "mw_vault_treasury_b1_north"},
+      {"point": [0, 0, -2], "overmap": "mw_vault_treasury_b2_north"},
+      {"point": [0, 0, -3], "overmap": "mw_vault_treasury_b3_north"},
+      {"point": [0, 0, -4], "overmap": "mw_vault_treasury_b4_north"},
+      {"point": [0, 0, -5], "overmap": "mw_vault_treasury_b5_north"}
+    ]
+  }
 ]

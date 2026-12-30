@@ -1,0 +1,1050 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_SERIES",
+    "effect": [
+      {
+        "title": "Meridian equipment",
+        "run_eoc_selector": ["EOC_MW_LINE_WORKER", "EOC_MW_LINE_EXPLORER", "EOC_MW_LINE_GUARDIAN", "EOC_MW_LINE_ENGINEER"],
+        "names": ["Worker", "Explorer", "Guardian", "Engineer"],
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_LINE_WORKER",
+    "effect": [
+      {
+        "title": "Worker / lightweight equipment",
+        "run_eoc_selector": ["EOC_MW_GEAR_DEMOLISHER", "EOC_MW_GEAR_CONSTRUCTOR", "EOC_MW_GEAR_LUMBERJACK", "EOC_MW_GEAR_CUTTER", "EOC_MW_GEAR_MECHANIC"],
+        "names": [
+          "Demolisher - sledge hammer (30% lighter) / 20000c / tier 1",
+          "Constructor - hammer (30% lighter) / 22000c / tier 1",
+          "Lumberjack - wood axe (30% lighter) / 24000c / tier 1",
+          "Cutter - hacksaw (30% lighter) / 26000c / tier 1",
+          "Mechanic - adjustable wrench (30% lighter) / 28000c / tier 1"
+        ],
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_DEMOLISHER",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 1"]}, {"math": ["u_mw_cents >= 20000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Demolisher - sledge hammer (30% lighter) / 20000c / tier 1?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 20000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 20000"]},
+              {"u_spawn_item": "mw_series_demolisher", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_CONSTRUCTOR",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 1"]}, {"math": ["u_mw_cents >= 22000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Constructor - hammer (30% lighter) / 22000c / tier 1?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 22000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 22000"]},
+              {"u_spawn_item": "mw_series_constructor", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_LUMBERJACK",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 1"]}, {"math": ["u_mw_cents >= 24000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Lumberjack - wood axe (30% lighter) / 24000c / tier 1?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 24000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 24000"]},
+              {"u_spawn_item": "mw_series_lumberjack", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_CUTTER",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 1"]}, {"math": ["u_mw_cents >= 26000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Cutter - hacksaw (30% lighter) / 26000c / tier 1?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 26000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 26000"]},
+              {"u_spawn_item": "mw_series_cutter", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_MECHANIC",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 1"]}, {"math": ["u_mw_cents >= 28000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Mechanic - adjustable wrench (30% lighter) / 28000c / tier 1?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 28000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 28000"]},
+              {"u_spawn_item": "mw_series_mechanic", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_LINE_EXPLORER",
+    "effect": [
+      {
+        "title": "Explorer / lightweight equipment",
+        "run_eoc_selector": ["EOC_MW_GEAR_LOOKOUT", "EOC_MW_GEAR_EXPEDITION", "EOC_MW_GEAR_TRAILBLAZER", "EOC_MW_GEAR_NOMAD", "EOC_MW_GEAR_SHELTER"],
+        "names": [
+          "Lookout - pair of binoculars (30% lighter) / 40000c / tier 2",
+          "Expedition - backpack (30% lighter) / 42000c / tier 2",
+          "Trailblazer - combat boots (pair) (30% lighter) / 44000c / tier 2",
+          "Nomad - plastic canteen (30% lighter) / 46000c / tier 2",
+          "Shelter - sleeping bag (30% lighter) / 48000c / tier 2"
+        ],
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_LOOKOUT",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 2"]}, {"math": ["u_mw_cents >= 40000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Lookout - pair of binoculars (30% lighter) / 40000c / tier 2?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 40000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 40000"]},
+              {"u_spawn_item": "mw_series_lookout", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_EXPEDITION",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 2"]}, {"math": ["u_mw_cents >= 42000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Expedition - backpack (30% lighter) / 42000c / tier 2?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 42000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 42000"]},
+              {"u_spawn_item": "mw_series_expedition", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_TRAILBLAZER",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 2"]}, {"math": ["u_mw_cents >= 44000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Trailblazer - combat boots (pair) (30% lighter) / 44000c / tier 2?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 44000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 44000"]},
+              {"u_spawn_item": "mw_series_trailblazer", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_NOMAD",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 2"]}, {"math": ["u_mw_cents >= 46000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Nomad - plastic canteen (30% lighter) / 46000c / tier 2?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 46000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 46000"]},
+              {"u_spawn_item": "mw_series_nomad", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_SHELTER",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 2"]}, {"math": ["u_mw_cents >= 48000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Shelter - sleeping bag (30% lighter) / 48000c / tier 2?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 48000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 48000"]},
+              {"u_spawn_item": "mw_series_shelter", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_LINE_GUARDIAN",
+    "effect": [
+      {
+        "title": "Guardian / lightweight equipment",
+        "run_eoc_selector": ["EOC_MW_GEAR_BASTION", "EOC_MW_GEAR_SENTINEL", "EOC_MW_GEAR_GUARDIAN", "EOC_MW_GEAR_BREACHER", "EOC_MW_GEAR_VANGUARD"],
+        "names": [
+          "Bastion - riot armor suit (30% lighter) / 60000c / tier 3",
+          "Sentinel - riot helmet (30% lighter) / 62000c / tier 3",
+          "Guardian - army helmet (30% lighter) / 64000c / tier 3",
+          "Breacher - Halligan bar (30% lighter) / 66000c / tier 3",
+          "Vanguard - steel spear (30% lighter) / 68000c / tier 3"
+        ],
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_BASTION",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 3"]}, {"math": ["u_mw_cents >= 60000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Bastion - riot armor suit (30% lighter) / 60000c / tier 3?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 60000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 60000"]},
+              {"u_spawn_item": "mw_series_bastion", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_SENTINEL",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 3"]}, {"math": ["u_mw_cents >= 62000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Sentinel - riot helmet (30% lighter) / 62000c / tier 3?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 62000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 62000"]},
+              {"u_spawn_item": "mw_series_sentinel", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_GUARDIAN",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 3"]}, {"math": ["u_mw_cents >= 64000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Guardian - army helmet (30% lighter) / 64000c / tier 3?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 64000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 64000"]},
+              {"u_spawn_item": "mw_series_guardian", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_BREACHER",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 3"]}, {"math": ["u_mw_cents >= 66000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Breacher - Halligan bar (30% lighter) / 66000c / tier 3?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 66000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 66000"]},
+              {"u_spawn_item": "mw_series_breacher", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_VANGUARD",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 3"]}, {"math": ["u_mw_cents >= 68000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Vanguard - steel spear (30% lighter) / 68000c / tier 3?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 68000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 68000"]},
+              {"u_spawn_item": "mw_series_vanguard", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_LINE_ENGINEER",
+    "effect": [
+      {
+        "title": "Engineer / lightweight equipment",
+        "run_eoc_selector": ["EOC_MW_GEAR_FUSION", "EOC_MW_GEAR_SPARK", "EOC_MW_GEAR_ROTARY", "EOC_MW_GEAR_SHEAR", "EOC_MW_GEAR_RECYCLER"],
+        "names": [
+          "Fusion - arc welder (30% lighter) / 60000c / tier 3",
+          "Spark - soldering iron (30% lighter) / 62000c / tier 3",
+          "Rotary - hand drill (30% lighter) / 64000c / tier 3",
+          "Shear - pair of bolt cutters (30% lighter) / 66000c / tier 3",
+          "Recycler - multitool (30% lighter) / 68000c / tier 3"
+        ],
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_FUSION",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 3"]}, {"math": ["u_mw_cents >= 60000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Fusion - arc welder (30% lighter) / 60000c / tier 3?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 60000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 60000"]},
+              {"u_spawn_item": "mw_series_fusion", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_SPARK",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 3"]}, {"math": ["u_mw_cents >= 62000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Spark - soldering iron (30% lighter) / 62000c / tier 3?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 62000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 62000"]},
+              {"u_spawn_item": "mw_series_spark", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_ROTARY",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 3"]}, {"math": ["u_mw_cents >= 64000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Rotary - hand drill (30% lighter) / 64000c / tier 3?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 64000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 64000"]},
+              {"u_spawn_item": "mw_series_rotary", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_SHEAR",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 3"]}, {"math": ["u_mw_cents >= 66000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Shear - pair of bolt cutters (30% lighter) / 66000c / tier 3?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 66000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 66000"]},
+              {"u_spawn_item": "mw_series_shear", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_GEAR_RECYCLER",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 3"]}, {"math": ["u_mw_cents >= 68000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Recycler - multitool (30% lighter) / 68000c / tier 3?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 68000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 68000"]},
+              {"u_spawn_item": "mw_series_recycler", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_ESTATE",
+    "effect": [
+      {
+        "title": "Home terminals",
+        "run_eoc_selector": [
+          "EOC_MW_BUY_STATION_METALS",
+          "EOC_MW_BUY_STATION_ARMS",
+          "EOC_MW_BUY_STATION_INDUSTRY",
+          "EOC_MW_BUY_STATION_FOOD",
+          "EOC_MW_BUY_STATION_RENTAL",
+          "EOC_MW_BUY_STATION_EXECUTIVE"
+        ],
+        "names": [
+          "Metals / 300000c / tier 4",
+          "Armory / 500000c / tier 4",
+          "Industry / 400000c / tier 6",
+          "Pantry / 300000c / tier 4",
+          "Long leases / 450000c / tier 6",
+          "Executive console / 2000000c / tier 7"
+        ],
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_VEND_SNACK",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 0"]}, {"math": ["u_mw_cents >= 500"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Jerky x2, crackers x2 / 500c / tier 0?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 500"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 500"]},
+              {"u_spawn_item": "jerky", "count": 2, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "crackers", "count": 2, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_VEND_AID",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 0"]}, {"math": ["u_mw_cents >= 500"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Bandages x5 / 500c / tier 0?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 500"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 500"]},
+              {"u_spawn_item": "bandages", "count": 5, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_VEND_CAMP",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 0"]}, {"math": ["u_mw_cents >= 5000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Lighter and knife / 5000c / tier 0?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 5000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 5000"]},
+              {"u_spawn_item": "lighter", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "knife_hunting", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_STATION_VENDOR",
+    "effect": [
+      {"run_eocs": "EOC_MW_REFRESH_RANK"},
+      {
+        "title": "Meridian vending / payment from account",
+        "run_eoc_selector": ["EOC_MW_VEND_SNACK", "EOC_MW_VEND_AID", "EOC_MW_VEND_CAMP"],
+        "names": ["Jerky x2, crackers x2 / 500c / tier 0", "Bandages x5 / 500c / tier 0", "Lighter and knife / 5000c / tier 0"],
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_STATION_METALS",
+    "effect": [
+      {"run_eocs": "EOC_MW_REFRESH_RANK"},
+      {"math": ["_prior = u_mw_branch"]},
+      {"math": ["u_mw_branch = 1"]},
+      {"run_eocs": "EOC_MW_EXCHANGE_SALE"},
+      {"math": ["u_mw_branch = _prior"]}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_STATION_METALS",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 300000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Metals / 300000c / tier 4?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 300000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 300000"]},
+              {"u_spawn_item": "mw_station_metals", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BULK_ARMS0",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 0"]}, {"math": ["u_mw_cents >= 32000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Riot armor and helmet / 32000c / tier 0?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 32000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 32000"]},
+              {"u_spawn_item": "armor_riot", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "helmet_riot", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BULK_ARMS1",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 0"]}, {"math": ["u_mw_cents >= 11000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Meridian 9mm x200 / 11000c / tier 0?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 11000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 11000"]},
+              {"u_spawn_item": "mw_ammo_9mm", "count": 200, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BULK_ARMS2",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 0"]}, {"math": ["u_mw_cents >= 15000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Steel spear and machete / 15000c / tier 0?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 15000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 15000"]},
+              {"u_spawn_item": "spear_steel", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "machete", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_STATION_ARMS",
+    "effect": [
+      {"run_eocs": "EOC_MW_REFRESH_RANK"},
+      {
+        "title": "Armory",
+        "run_eoc_selector": ["EOC_MW_BULK_ARMS0", "EOC_MW_BULK_ARMS1", "EOC_MW_BULK_ARMS2"],
+        "names": ["Riot armor and helmet / 32000c / tier 0", "Meridian 9mm x200 / 11000c / tier 0", "Steel spear and machete / 15000c / tier 0"],
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_STATION_ARMS",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 500000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Armory / 500000c / tier 4?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 500000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 500000"]},
+              {"u_spawn_item": "mw_station_arms", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BULK_INDUSTRY0",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 0"]}, {"math": ["u_mw_cents >= 28000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Planks x100 and nails x1000 / 28000c / tier 0?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 28000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 28000"]},
+              {"u_spawn_item": "2x4", "count": 100, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "nail", "count": 1000, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BULK_INDUSTRY1",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 0"]}, {"math": ["u_mw_cents >= 15000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Steel chunks x100 / 15000c / tier 0?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 15000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 15000"]},
+              {"u_spawn_item": "steel_chunk", "count": 100, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_STATION_INDUSTRY",
+    "effect": [
+      {"run_eocs": "EOC_MW_REFRESH_RANK"},
+      {
+        "title": "Industry",
+        "run_eoc_selector": ["EOC_MW_BULK_INDUSTRY0", "EOC_MW_BULK_INDUSTRY1"],
+        "names": ["Planks x100 and nails x1000 / 28000c / tier 0", "Steel chunks x100 / 15000c / tier 0"],
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_STATION_INDUSTRY",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 6"]}, {"math": ["u_mw_cents >= 400000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Industry / 400000c / tier 6?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 400000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 400000"]},
+              {"u_spawn_item": "mw_station_industry", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BULK_FOOD0",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 0"]}, {"math": ["u_mw_cents >= 5000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Jerky x40 / 5000c / tier 0?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 5000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 5000"]},
+              {"u_spawn_item": "jerky", "count": 40, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BULK_FOOD1",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 0"]}, {"math": ["u_mw_cents >= 8000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Crackers x100 / 8000c / tier 0?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 8000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 8000"]},
+              {"u_spawn_item": "crackers", "count": 100, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_STATION_FOOD",
+    "effect": [
+      {"run_eocs": "EOC_MW_REFRESH_RANK"},
+      {
+        "title": "Pantry",
+        "run_eoc_selector": ["EOC_MW_BULK_FOOD0", "EOC_MW_BULK_FOOD1"],
+        "names": ["Jerky x40 / 5000c / tier 0", "Crackers x100 / 8000c / tier 0"],
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_STATION_FOOD",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 300000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Pantry / 300000c / tier 4?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 300000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 300000"]},
+              {"u_spawn_item": "mw_station_food", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_DAY_OK_PICKAXE",
+    "effect": [
+      {"math": ["u_mw_leases += 1"]},
+      {"u_message": "Lease active for 24 hours."},
+      {"run_eocs": "EOC_MW_LEASE_WARNING", "time_in_future": "1410 minutes", "variables": {"lease_name": "pickaxe"}}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_DAY_PICKAXE",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_cents >= 7000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Rent pickaxe / 24h / 7000c?", "default": false},
+            "then": [{"math": ["u_mw_cents -= 7000"]}, {"u_cast_spell": {"id": "mw_conjure_lease_pickaxe_day"}, "true_eocs": ["EOC_MW_DAY_OK_PICKAXE"], "false_eocs": ["EOC_MW_DAY_REFUND"]}]
+          }
+        ],
+        "else": [{"u_message": "Insufficient funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_DAY_OK_HALLIGAN",
+    "effect": [
+      {"math": ["u_mw_leases += 1"]},
+      {"u_message": "Lease active for 24 hours."},
+      {"run_eocs": "EOC_MW_LEASE_WARNING", "time_in_future": "1410 minutes", "variables": {"lease_name": "Halligan bar"}}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_DAY_HALLIGAN",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_cents >= 7000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Rent Halligan bar / 24h / 7000c?", "default": false},
+            "then": [{"math": ["u_mw_cents -= 7000"]}, {"u_cast_spell": {"id": "mw_conjure_lease_halligan_day"}, "true_eocs": ["EOC_MW_DAY_OK_HALLIGAN"], "false_eocs": ["EOC_MW_DAY_REFUND"]}]
+          }
+        ],
+        "else": [{"u_message": "Insufficient funds."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_DAY_OK_BOLTCUTTERS",
+    "effect": [
+      {"math": ["u_mw_leases += 1"]},
+      {"u_message": "Lease active for 24 hours."},
+      {"run_eocs": "EOC_MW_LEASE_WARNING", "time_in_future": "1410 minutes", "variables": {"lease_name": "pair of bolt cutters"}}
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_DAY_BOLTCUTTERS",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_cents >= 7000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Rent pair of bolt cutters / 24h / 7000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 7000"]},
+              {"u_cast_spell": {"id": "mw_conjure_lease_boltcutters_day"}, "true_eocs": ["EOC_MW_DAY_OK_BOLTCUTTERS"], "false_eocs": ["EOC_MW_DAY_REFUND"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Insufficient funds."}]
+      }
+    ]
+  },
+  {"type": "effect_on_condition", "id": "EOC_MW_DAY_REFUND", "effect": [{"math": ["u_mw_cents += 7000"]}, {"u_message": "Lease failed.  Refunded."}]},
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_STATION_RENTAL",
+    "effect": [
+      {"run_eocs": "EOC_MW_REFRESH_RANK"},
+      {
+        "title": "Long leases",
+        "run_eoc_selector": ["EOC_MW_DAY_PICKAXE", "EOC_MW_DAY_HALLIGAN", "EOC_MW_DAY_BOLTCUTTERS"],
+        "names": ["pickaxe / 24h / 7000c", "Halligan bar / 24h / 7000c", "pair of bolt cutters / 24h / 7000c"],
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_STATION_RENTAL",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 6"]}, {"math": ["u_mw_cents >= 450000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Long leases / 450000c / tier 6?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 450000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 450000"]},
+              {"u_spawn_item": "mw_station_rental", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_STATION_EXECUTIVE",
+    "effect": [
+      {"run_eocs": "EOC_MW_REFRESH_RANK"},
+      {
+        "title": "Executive console",
+        "run_eoc_selector": [
+          "EOC_MW_STATION_METALS",
+          "EOC_MW_STATION_ARMS",
+          "EOC_MW_STATION_INDUSTRY",
+          "EOC_MW_STATION_FOOD",
+          "EOC_MW_STATION_RENTAL",
+          "EOC_MW_OPEN_BRANCH",
+          "EOC_MW_HOME_MEDICAL",
+          "EOC_MW_HOME_WAREHOUSE"
+        ],
+        "names": ["Metals", "Armory", "Industry", "Pantry", "Long leases", "ATM", "Medical", "Warehouse"],
+        "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BUY_STATION_EXECUTIVE",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 7"]}, {"math": ["u_mw_cents >= 2000000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Executive console / 2000000c / tier 7?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 2000000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 2000000"]},
+              {"u_spawn_item": "mw_station_executive", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier and balance."}]
+      }
+    ]
+  }
+]

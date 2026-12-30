@@ -15,10 +15,10 @@
         ],
         "keys": ["c", "m", "l", "v", "w", "b"],
         "descriptions": [
-          "Restore all body parts to full HP.  Member price from tier 3.",
+          "Restore all body parts to full HP.  Member price from tier 3.  Clinic plan: 2500c.",
           "Rank 1.  Radius 15.  Charged even on known terrain.  Member price from tier 1.",
-          "Restore HP in the selected region.  Member price from tier 3.",
-          "Restore HP in the selected region.  Member price from tier 3.",
+          "Restore HP in the selected region.  Member price from tier 3.  Clinic plan: 1000c.",
+          "Restore HP in the selected region.  Member price from tier 3.  Clinic plan: 1750c.",
           "Tier 2.  Radius 35.  Charged even on known terrain.",
           "Back to main menu."
         ],
@@ -32,7 +32,7 @@
     "id": "EOC_MW_CLINIC",
     "condition": {
       "and": [
-        {"math": ["u_mw_cents >= ( u_mw_rank >= 3 ? 4000 : 5000 )"]},
+        {"math": ["u_mw_cents >= ( u_mw_visit > time('now') ? 2500 : u_mw_rank >= 3 ? 4000 : 5000 )"]},
         {
           "or": [
             {"math": ["u_hp( 'head' ) < u_hp_max( 'head' )"]},
@@ -46,8 +46,8 @@
       ]
     },
     "effect": [
-      {"math": ["u_mw_cents -= ( u_mw_rank >= 3 ? 4000 : 5000 )"]},
-      {"math": ["u_mw_services += ( u_mw_rank >= 3 ? 4000 : 5000 )"]},
+      {"math": ["u_mw_cents -= ( u_mw_visit > time('now') ? 2500 : u_mw_rank >= 3 ? 4000 : 5000 )"]},
+      {"math": ["u_mw_services += ( u_mw_visit > time('now') ? 2500 : u_mw_rank >= 3 ? 4000 : 5000 )"]},
       {"math": ["u_hp( 'head' ) = u_hp_max( 'head' )"]},
       {"math": ["u_hp( 'torso' ) = u_hp_max( 'torso' )"]},
       {"math": ["u_hp( 'arm_l' ) = u_hp_max( 'arm_l' )"]},
@@ -78,7 +78,7 @@
     "id": "EOC_MW_LIMBS",
     "condition": {
       "and": [
-        {"math": ["u_mw_cents >= ( u_mw_rank >= 3 ? 1600 : 2000 )"]},
+        {"math": ["u_mw_cents >= ( u_mw_visit > time('now') ? 1000 : u_mw_rank >= 3 ? 1600 : 2000 )"]},
         {
           "or": [
             {"math": ["u_hp( 'arm_l' ) < u_hp_max( 'arm_l' )"]},
@@ -90,8 +90,8 @@
       ]
     },
     "effect": [
-      {"math": ["u_mw_cents -= ( u_mw_rank >= 3 ? 1600 : 2000 )"]},
-      {"math": ["u_mw_services += ( u_mw_rank >= 3 ? 1600 : 2000 )"]},
+      {"math": ["u_mw_cents -= ( u_mw_visit > time('now') ? 1000 : u_mw_rank >= 3 ? 1600 : 2000 )"]},
+      {"math": ["u_mw_services += ( u_mw_visit > time('now') ? 1000 : u_mw_rank >= 3 ? 1600 : 2000 )"]},
       {"math": ["u_hp( 'arm_l' ) = u_hp_max( 'arm_l' )"]},
       {"math": ["u_hp( 'arm_r' ) = u_hp_max( 'arm_r' )"]},
       {"math": ["u_hp( 'leg_l' ) = u_hp_max( 'leg_l' )"]},
@@ -106,13 +106,13 @@
     "id": "EOC_MW_VITAL",
     "condition": {
       "and": [
-        {"math": ["u_mw_cents >= ( u_mw_rank >= 3 ? 2800 : 3500 )"]},
+        {"math": ["u_mw_cents >= ( u_mw_visit > time('now') ? 1750 : u_mw_rank >= 3 ? 2800 : 3500 )"]},
         {"or": [{"math": ["u_hp( 'head' ) < u_hp_max( 'head' )"]}, {"math": ["u_hp( 'torso' ) < u_hp_max( 'torso' )"]}]}
       ]
     },
     "effect": [
-      {"math": ["u_mw_cents -= ( u_mw_rank >= 3 ? 2800 : 3500 )"]},
-      {"math": ["u_mw_services += ( u_mw_rank >= 3 ? 2800 : 3500 )"]},
+      {"math": ["u_mw_cents -= ( u_mw_visit > time('now') ? 1750 : u_mw_rank >= 3 ? 2800 : 3500 )"]},
+      {"math": ["u_mw_services += ( u_mw_visit > time('now') ? 1750 : u_mw_rank >= 3 ? 2800 : 3500 )"]},
       {"math": ["u_hp( 'head' ) = u_hp_max( 'head' )"]},
       {"math": ["u_hp( 'torso' ) = u_hp_max( 'torso' )"]},
       {"u_message": "Meridian clinic complete.  You feel billable.", "type": "good"},

@@ -20,7 +20,7 @@
     "id": "mw_lease_pickaxe",
     "copy-from": "pickaxe",
     "name": {"str": "pickaxe (lease)", "str_pl": "pickaxes (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours.",
+    "description": "Meridian rental.  Dissolves after six hours or after one day on a long lease.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {
@@ -36,7 +36,7 @@
     "id": "mw_lease_boltcutters",
     "copy-from": "boltcutters",
     "name": {"str": "pair of bolt cutters (lease)", "str_pl": "pairs of bolt cutters (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours.",
+    "description": "Meridian rental.  Dissolves after six hours or after one day on a long lease.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {
@@ -44,7 +44,7 @@
     "id": "mw_lease_halligan",
     "copy-from": "halligan",
     "name": {"str": "Halligan bar (lease)", "str_pl": "Halligan bars (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours.",
+    "description": "Meridian rental.  Dissolves after six hours or after one day on a long lease.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {

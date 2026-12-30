@@ -3,13 +3,13 @@
     "type": "talk_topic",
     "id": "TALK_MW_MENU",
     "dynamic_line": {
-      "math": ["u_mw_rank == 4"],
+      "math": ["u_mw_rank >= 7"],
       "yes": "Meridian | Balance <u_val:mw_cents>c | Lifetime sales <u_val:mw_total_sold>c | Rate <u_val:mw_rate>% | Tier <u_val:mw_rank>.  Maximum tier reached.  Sales: ground only, within 1 tile.",
       "no": "Meridian | Balance <u_val:mw_cents>c | Lifetime sales <u_val:mw_total_sold>c | Rate <u_val:mw_rate>% | Tier <u_val:mw_rank>.  Next tier in <u_val:mw_next>c.  Sales: ground only, within 1 tile."
     },
     "responses": [
       {"text": "Safe deposit box", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_BOX"}},
-      {"text": "Locate Reserve Vault (free)", "condition": {"math": ["u_mw_hq_visit + u_mw_datacenter_visit > 0"]}, "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_FIND_RESERVE"}},
+      {"text": "Locate vault (free)", "condition": {"math": ["u_mw_hq_visit + u_mw_datacenter_visit > 0"]}, "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_VAULTS"}},
       {"text": "Ammo exchange", "condition": {"math": ["u_mw_branch == 1"]}, "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_AMMO_EXCHANGE"}},
       {"text": "Sell materials", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_SELL_MATS"}},
       {"text": "Sell ammo", "topic": "TALK_DONE", "effect": {"run_eocs": "EOC_MW_SELL_AMMO"}},
