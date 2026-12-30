@@ -54,5 +54,69 @@
     "name": {"str": "sledgehammer (lease)", "str_pl": "sledgehammers (lease)"},
     "description": "Meridian rental.  Dissolves after six hours.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_lease_ax",
+    "copy-from": "ax",
+    "name": {"str_sp": "wood axe (lease)"},
+    "description": "Meridian rental.  Dissolves after six hours.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_lease_scythe",
+    "copy-from": "scythe",
+    "name": {"str_sp": "scythe (lease)"},
+    "description": "Meridian rental.  Dissolves after six hours.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_lease_iceaxe",
+    "copy-from": "iceaxe",
+    "name": {"str_sp": "ice axe (lease)"},
+    "description": "Meridian rental.  Dissolves after six hours.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_lease_spear_steel",
+    "copy-from": "spear_steel",
+    "name": {"str_sp": "steel spear (lease)"},
+    "description": "Meridian rental.  Dissolves after six hours.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_lease_rapier",
+    "copy-from": "rapier",
+    "name": {"str_sp": "rapier (lease)"},
+    "description": "Meridian rental.  Dissolves after six hours.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_lease_mace",
+    "copy-from": "mace",
+    "name": {"str_sp": "mace (lease)"},
+    "description": "Meridian rental.  Dissolves after six hours.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_lease_halberd",
+    "copy-from": "halberd",
+    "name": {"str_sp": "halberd (lease)"},
+    "description": "Meridian rental.  Dissolves after six hours.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
+  },
+  {
+    "type": "ITEM",
+    "id": "mw_lease_warhammer",
+    "copy-from": "warhammer",
+    "name": {"str_sp": "war hammer (lease)"},
+    "description": "Meridian rental.  Dissolves after six hours.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   }
 ]

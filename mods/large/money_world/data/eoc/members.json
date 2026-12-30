@@ -733,7 +733,13 @@
           "EOC_MW_BLACK_WORKSHOP",
           "EOC_MW_BLACK_BLACK_CARD",
           "EOC_MW_BLACK_HOME_MEDICAL",
-          "EOC_MW_BLACK_HOME_WAREHOUSE"
+          "EOC_MW_BLACK_HOME_WAREHOUSE",
+          "EOC_MW_BLACK_FORGE",
+          "EOC_MW_BLACK_OUTPOST",
+          "EOC_MW_BLACK_RANGER",
+          "EOC_MW_BLACK_RECOVERY",
+          "EOC_MW_BLACK_GRID",
+          "EOC_MW_BLACK_CLINIC"
         ],
         "names": [
           "Pathfinder / 150000c",
@@ -744,10 +750,163 @@
           "Workshop / 500000c",
           "Black Card / 1000000c",
           "Home Medical / 300000c",
-          "Home Warehouse / 250000c"
+          "Home Warehouse / 250000c",
+          "Forge (anvil, crucible, tongs, hammer_sledge) / 125000c",
+          "Outpost (portable_generator, welder, drill_press) / 140000c",
+          "Ranger (mw_hauler, goggles_nv, knife_combat) / 160000c",
+          "Recovery (mw_salvager, jack, welder) / 130000c",
+          "Grid (solar_panel_v2, mw_powercell, mw_powercell) / 220000c",
+          "Clinic (autoclave, stethoscope, scalpel, antibiotics, bandages) / 150000c"
         ],
         "title": "Black Series / Tier 4",
         "allow_cancel": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_FORGE",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 125000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Forge (anvil, crucible, tongs, hammer_sledge) / 125000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 125000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 125000"]},
+              {"u_spawn_item": "anvil", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "crucible", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "tongs", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "hammer_sledge", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_OUTPOST",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 140000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Outpost (portable_generator, welder, drill_press) / 140000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 140000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 140000"]},
+              {"u_spawn_item": "portable_generator", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "welder", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "drill_press", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_RANGER",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 160000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Ranger (mw_hauler, goggles_nv, knife_combat) / 160000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 160000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 160000"]},
+              {"u_spawn_item": "mw_hauler", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "goggles_nv", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "knife_combat", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_RECOVERY",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 130000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Recovery (mw_salvager, jack, welder) / 130000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 130000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 130000"]},
+              {"u_spawn_item": "mw_salvager", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "jack", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "welder", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_GRID",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 220000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Grid (solar_panel_v2, mw_powercell, mw_powercell) / 220000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 220000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 220000"]},
+              {"u_spawn_item": "solar_panel_v2", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "mw_powercell", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "mw_powercell", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_BLACK_CLINIC",
+    "effect": [
+      {
+        "if": {"and": [{"math": ["u_mw_rank >= 4"]}, {"math": ["u_mw_cents >= 150000"]}]},
+        "then": [
+          {
+            "if": {"u_query": "Buy Clinic (autoclave, stethoscope, scalpel, antibiotics, bandages) / 150000c?", "default": false},
+            "then": [
+              {"math": ["u_mw_cents -= 150000"]},
+              {"math": ["u_mw_purchases += 1"]},
+              {"math": ["u_mw_spent += 150000"]},
+              {"u_spawn_item": "autoclave", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "stethoscope", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "scalpel", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "antibiotics", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_spawn_item": "bandages", "count": 1, "flags": ["TRADER_AVOID", "NO_SALVAGE"]},
+              {"u_message": "Purchased."}
+            ]
+          }
+        ],
+        "else": [{"u_message": "Check tier, balance or existing membership."}]
       }
     ]
   }

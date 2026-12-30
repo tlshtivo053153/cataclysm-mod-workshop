@@ -41,7 +41,7 @@ def test_sale_scans_and_preview():
 
 def test_catalog_prices_and_resale():
     materials = {x["id"] for x in json.loads((DATA / "items/sell_tiers.json").read_text())}
-    assert len(materials) == 80
+    assert len(materials) == 120
     products = set()
     for eoc in json.loads((DATA / "eoc/shop.json").read_text()):
         menu = eoc["effect"][0]
@@ -55,7 +55,7 @@ def test_catalog_prices_and_resale():
                 {"math": [f"u_mw_cents >= floor( {data['price']} * ( 10 - u_mw_black ) / 10 )"]},
                 {"math": [f"u_mw_rank >= {data['rank']}"]},
             ]
-    assert len(products) == 44
+    assert len(products) == 80
     assert not materials.intersection(products)
 
 
@@ -109,7 +109,7 @@ def test_lease_conditions_and_warnings():
     spells = json.loads((DATA / "spells/leases.json").read_text())
     warning = "EOC_MW_LEASE_WARNING"
     assert "<context_val:lease_name>" in shop[warning]["effect"][0]["u_message"]
-    assert len(spells) == 7
+    assert len(spells) == 15
     for spell in spells:
         item = spell["effect_str"]
         buy = "EOC_MW_BUY_" + item.removeprefix("mw_lease_").upper()
@@ -266,6 +266,17 @@ def test_ammo_exchange():
     }
     menu = actions["EOC_MW_AMMO_EXCHANGE"]
     bases = ["9mm", "223", "556", "shot_00", "shot_slug", "22_lr"]
+    bases += [
+        "357mag_fmj",
+        "10mm_fmj",
+        "57mm",
+        "3006",
+        "308",
+        "45_acp",
+        "38_special",
+        "40sw",
+        "50bmg",
+    ]
     assert [item["copy-from"] for item in items] == bases
     assert len(menu["run_eoc_selector"]) == len(menu["names"]) == len(bases)
     sales = (DATA / "eoc/sell.json").read_text()
@@ -301,7 +312,7 @@ def test_resource_box():
     actions = {e["id"]: e["effect"] for e in json.loads((DATA / "eoc/box.json").read_text())}
     deposits = actions["EOC_MW_BOX_IN"][0]["run_eoc_selector"]
     withdrawals = actions["EOC_MW_BOX_OUT"][0]["run_eoc_selector"]
-    assert len(deposits) == len(set(deposits)) == 10
+    assert len(deposits) == len(set(deposits)) == 30
     for deposit, withdrawal in zip(deposits, withdrawals, strict=True):
         before, scan, after, _ = actions[deposit]
         source = scan["search_data"][0]
@@ -347,3 +358,52 @@ def test_reserve_vault():
         for spawn in layout.get("place_monster", []) + layout.get("place_item", []):
             assert (spawn["x"], spawn["y"]) in reachable
     assert "mw_reserve_pack" in {drop["item"] for drop in floors[-1]["object"]["place_item"]}
+
+
+def test_expanded_menus_and_box_transactions():
+    actions = {
+        e["id"]: e["effect"]
+        for file in ("shop", "members", "box")
+        for e in json.loads((DATA / f"eoc/{file}.json").read_text())
+    }
+    for effects in actions.values():
+        menu = effects[0]
+        if "run_eoc_selector" in menu:
+            for field in ("names", "descriptions", "keys"):
+                if field in menu:
+                    assert len(menu[field]) == len(menu["run_eoc_selector"])
+    assert len(actions["EOC_MW_BLACK"][0]["names"]) == 15
+    assert len(actions["EOC_MW_SHOP_KITS"][0]["names"]) == 16  # Includes Back.
+    bulk = actions["EOC_MW_BOX_BULK"][0]
+    assert bulk["if"]["default"] is False
+    deposits = actions["EOC_MW_BOX_IN"][0]["run_eoc_selector"]
+    assert len(bulk["then"]) == 3 * len(deposits)
+    for index, entry in enumerate(deposits):
+        before, scan, after, _ = actions[entry]
+        scan = dict(scan, u_map_run_item_eocs="all")
+        del scan["title"]
+        assert bulk["then"][index * 3 : index * 3 + 3] == [before, scan, after]
+    kits = actions["EOC_MW_BOX_KITS"][0]["run_eoc_selector"]
+    assert len(kits) == 5
+    for key in kits:
+        guard = actions[key][0]
+        confirm = guard["then"][0]
+        assert confirm["if"]["default"] is False
+        changes = confirm["then"]
+        fee = sum(x.get("count", 0) for x in changes)
+        assert {"math": [f"u_mw_cents -= {fee}"]} in changes
+        for x in changes:
+            if "u_spawn_item" in x:
+                var = "u_mw_box_" + x["u_spawn_item"]
+                assert {"math": [f"{var} >= {x['count']}"]} in guard["if"]["and"]
+                assert {"math": [f"{var} -= {x['count']}"]} in changes
+    sales = actions["EOC_MW_BOX_SELL"][0]["run_eoc_selector"]
+    assert len(sales) == 29
+    for key in sales:
+        offer, guard = actions[key]
+        var = offer["math"][0].split()[2]
+        confirm = guard["then"][0]
+        assert confirm["if"]["default"] is False
+        changes = confirm["then"]
+        assert {"math": [f"{var} = 0"]} in changes
+        assert changes.count({"run_eocs": "EOC_MW_RECEIPT"}) == 1

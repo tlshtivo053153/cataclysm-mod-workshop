@@ -10,7 +10,16 @@
           "EOC_MW_EXCHANGE_556",
           "EOC_MW_EXCHANGE_SHOT_00",
           "EOC_MW_EXCHANGE_SHOT_SLUG",
-          "EOC_MW_EXCHANGE_22_LR"
+          "EOC_MW_EXCHANGE_22_LR",
+          "EOC_MW_EXCHANGE_357MAG_FMJ",
+          "EOC_MW_EXCHANGE_10MM_FMJ",
+          "EOC_MW_EXCHANGE_57MM",
+          "EOC_MW_EXCHANGE_3006",
+          "EOC_MW_EXCHANGE_308",
+          "EOC_MW_EXCHANGE_45_ACP",
+          "EOC_MW_EXCHANGE_38_SPECIAL",
+          "EOC_MW_EXCHANGE_40SW",
+          "EOC_MW_EXCHANGE_50BMG"
         ],
         "names": [
           "9mm -> Meridian 9mm",
@@ -18,7 +27,16 @@
           "5.56 -> Meridian 5.56",
           "Buckshot -> Meridian Buckshot",
           "Slug -> Meridian Slug",
-          ".22 LR -> Meridian .22 LR"
+          ".22 LR -> Meridian .22 LR",
+          ".357 Magnum FMJ -> Meridian",
+          "10mm Auto FMJ -> Meridian",
+          "5.7x28mm SS190 -> Meridian",
+          ".30-06 FMJ -> Meridian",
+          ".308 Winchester -> Meridian",
+          ".45 ACP FMJ -> Meridian",
+          ".38 Special JHP -> Meridian",
+          ".40 S&W JHP -> Meridian",
+          ".50 BMG M33 Ball -> Meridian"
         ],
         "title": "Meridian Ammo Exchange (ground within 1 tile)",
         "allow_cancel": true
@@ -280,6 +298,222 @@
             "transform_item": "mw_ammo_22_lr"
           }
         ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_357MAG_FMJ",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .357 Magnum FMJ stacks on the ground",
+        "search_data": [{"id": ["357mag_fmj"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_MW_EXCHANGE_357MAG_FMJ_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_357MAG_FMJ_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Meridian .357 Magnum FMJ on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "mw_ammo_357mag_fmj"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_10MM_FMJ",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select 10mm Auto FMJ stacks on the ground",
+        "search_data": [{"id": ["10mm_fmj"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_MW_EXCHANGE_10MM_FMJ_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_10MM_FMJ_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Meridian 10mm Auto FMJ on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "mw_ammo_10mm_fmj"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_57MM",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select 5.7x28mm SS190 stacks on the ground",
+        "search_data": [{"id": ["57mm"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_MW_EXCHANGE_57MM_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_57MM_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Meridian 5.7x28mm SS190 on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "mw_ammo_57mm"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_3006",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .30-06 FMJ stacks on the ground",
+        "search_data": [{"id": ["3006"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_MW_EXCHANGE_3006_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_3006_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Meridian .30-06 FMJ on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "mw_ammo_3006"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_308",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .308 Winchester stacks on the ground",
+        "search_data": [{"id": ["308"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_MW_EXCHANGE_308_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_308_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Meridian .308 Winchester on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "mw_ammo_308"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_45_ACP",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .45 ACP FMJ stacks on the ground",
+        "search_data": [{"id": ["45_acp"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_MW_EXCHANGE_45_ACP_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_45_ACP_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Meridian .45 ACP FMJ on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "mw_ammo_45_acp"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_38_SPECIAL",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .38 Special JHP stacks on the ground",
+        "search_data": [{"id": ["38_special"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_MW_EXCHANGE_38_SPECIAL_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_38_SPECIAL_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Meridian .38 Special JHP on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "mw_ammo_38_special"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_40SW",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .40 S&W JHP stacks on the ground",
+        "search_data": [{"id": ["40sw"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_MW_EXCHANGE_40SW_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_40SW_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Meridian .40 S&W JHP on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "mw_ammo_40sw"}]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_50BMG",
+    "effect": [
+      {
+        "u_map_run_item_eocs": "manual_mult",
+        "min_radius": 0,
+        "max_radius": 1,
+        "title": "Select .50 BMG M33 Ball stacks on the ground",
+        "search_data": [{"id": ["50bmg"], "excluded_flags": ["MISSION_ITEM", "NO_UNWIELD"]}],
+        "true_eocs": ["EOC_MW_EXCHANGE_50BMG_CONFIRM"]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MW_EXCHANGE_50BMG_CONFIRM",
+    "effect": [
+      {
+        "if": {"u_query": "Convert this entire stack to Meridian .50 BMG M33 Ball on the ground for free?  This cannot be reversed or sold back.", "default": false},
+        "then": [{"transform_item": "mw_ammo_50bmg"}]
       }
     ]
   }

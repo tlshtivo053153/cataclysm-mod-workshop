@@ -106,5 +106,86 @@
         "NO_SALVAGE"
       ]
     }
+  },
+  {
+    "id": "mw_ammo_357mag_fmj",
+    "copy-from": "357mag_fmj",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Meridian .357 Magnum FMJ"},
+    "description": "Meridian .357 Magnum FMJ ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "mw_ammo_10mm_fmj",
+    "copy-from": "10mm_fmj",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Meridian 10mm Auto FMJ"},
+    "description": "Meridian 10mm Auto FMJ ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "mw_ammo_57mm",
+    "copy-from": "57mm",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Meridian 5.7x28mm SS190"},
+    "description": "Meridian 5.7x28mm SS190 ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "mw_ammo_3006",
+    "copy-from": "3006",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Meridian .30-06 FMJ"},
+    "description": "Meridian .30-06 FMJ ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "mw_ammo_308",
+    "copy-from": "308",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Meridian .308 Winchester"},
+    "description": "Meridian .308 Winchester ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "mw_ammo_45_acp",
+    "copy-from": "45_acp",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Meridian .45 ACP FMJ"},
+    "description": "Meridian .45 ACP FMJ ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "mw_ammo_38_special",
+    "copy-from": "38_special",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Meridian .38 Special JHP"},
+    "description": "Meridian .38 Special JHP ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "mw_ammo_40sw",
+    "copy-from": "40sw",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Meridian .40 S&W JHP"},
+    "description": "Meridian .40 S&W JHP ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
+  },
+  {
+    "id": "mw_ammo_50bmg",
+    "copy-from": "50bmg",
+    "type": "ITEM",
+    "subtypes": ["AMMO"],
+    "name": {"str_sp": "Meridian .50 BMG M33 Ball"},
+    "description": "Meridian .50 BMG M33 Ball ammunition.  Same performance as the original load.  Meridian does not buy it back.",
+    "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE"]}
   }
 ]
