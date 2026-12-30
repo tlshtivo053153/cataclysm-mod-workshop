@@ -3,7 +3,7 @@
     "type": "furniture",
     "id": "f_mw_atm",
     "name": "Meridian ATM",
-    "description": "A Meridian branch terminal.  No humans, no queue, no mercy — just liquidity.",
+    "description": "A Meridian branch terminal.  No humans, no queue, no mercy — just liquidity.  A strip of tape covers the button for a live teller.",
     "symbol": "&",
     "color": "light_cyan",
     "move_cost_mod": 2,

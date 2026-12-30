@@ -4,7 +4,7 @@
     "id": "f_mw_workshop",
     "copy-from": "f_workbench",
     "name": "Meridian workshop",
-    "description": "A reinforced workbench for oversized projects.",
+    "description": "A reinforced workbench for oversized projects.  Someone has carved a remarkably accurate ruler into the edge.",
     "workbench": {"multiplier": 1.3, "mass": 600000, "volume": "250 L"}
   },
   {
@@ -12,7 +12,7 @@
     "id": "f_mw_warehouse",
     "copy-from": "f_mw_atm",
     "name": "Meridian building supplies terminal",
-    "description": "Buy 20 planks and 200 nails for 6000c using your Meridian account.",
+    "description": "Buy 20 planks and 200 nails for 6000c using your Meridian account.  A sample house on the screen is still missing three walls.",
     "color": "yellow",
     "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_WAREHOUSE"]}
   },
@@ -21,7 +21,7 @@
     "id": "f_mw_security",
     "copy-from": "f_mw_atm",
     "name": "Meridian security equipment terminal",
-    "description": "Buy a riot armor suit and a riot helmet for 30000c using your Meridian account.",
+    "description": "Buy a riot armor suit and a riot helmet for 30000c using your Meridian account.  The fitting guide assumes you're wearing a tie.",
     "color": "yellow",
     "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_SECURITY"]}
   },
@@ -30,7 +30,7 @@
     "id": "f_mw_medical",
     "copy-from": "f_mw_atm",
     "name": "Meridian advanced clinic terminal",
-    "description": "Restore all body parts to full HP and clear pain for 20000c using your Meridian account.",
+    "description": "Restore all body parts to full HP and clear pain for 20000c using your Meridian account.  The intake form has already ticked 'Self-employed'.",
     "color": "yellow",
     "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_MEDICAL"]}
   },
@@ -39,7 +39,7 @@
     "id": "f_mw_branch",
     "copy-from": "f_mw_atm",
     "name": "Meridian starter terminal",
-    "description": "Welcome to Meridian.  Our human staff are on indefinite leave.",
+    "description": "Welcome to Meridian.  Our human staff are on indefinite leave.  A mug beside the screen still says 'Back in five'.",
     "color": "yellow",
     "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_BRANCH"]}
   },
@@ -48,7 +48,7 @@
     "id": "f_mw_atm_corner",
     "copy-from": "f_mw_atm",
     "name": "Meridian emergency ration terminal",
-    "description": "Emergency memo: keep the kiosks stocked even if the roads close.",
+    "description": "Emergency memo: keep the kiosks stocked even if the roads close.  The memo has been initialed by the kiosk.",
     "color": "yellow",
     "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_ATM_CORNER"]}
   },
@@ -57,7 +57,7 @@
     "id": "f_mw_local_branch",
     "copy-from": "f_mw_atm",
     "name": "Meridian household terminal",
-    "description": "Maintenance request: the vault door still sticks.  Try the handle first.",
+    "description": "Maintenance request: the vault door still sticks.  Try the handle first.  The ticket has been open since before the evacuation.",
     "color": "yellow",
     "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_LOCAL_BRANCH"]}
   },
@@ -66,7 +66,7 @@
     "id": "f_mw_drive_through",
     "copy-from": "f_mw_atm",
     "name": "Meridian roadside terminal",
-    "description": "Traffic advisory: abandoned vehicles may be repossessed.",
+    "description": "Traffic advisory: abandoned vehicles may be repossessed.  The employee of the month is a tow truck.",
     "color": "yellow",
     "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_DRIVE_THROUGH"]}
   },
@@ -75,7 +75,7 @@
     "id": "f_mw_datacenter",
     "copy-from": "f_mw_atm",
     "name": "Meridian electronics terminal",
-    "description": "Server log: government link lost.  Billing systems operational.",
+    "description": "Server log: government link lost.  Billing systems operational.  All staff sessions ended at 03:17.",
     "color": "yellow",
     "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_DATACENTER"]}
   },
@@ -84,7 +84,7 @@
     "id": "f_mw_exchange",
     "copy-from": "f_mw_atm",
     "name": "Meridian jewelry terminal",
-    "description": "Assay memo: plain gold and silver bracelets and necklaces accepted.  No stones.",
+    "description": "Assay memo: plain gold and silver bracelets and necklaces accepted.  No stones.  A velvet tray holds a lonely handful of imitation diamonds.",
     "color": "yellow",
     "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_EXCHANGE"]}
   },
@@ -93,7 +93,7 @@
     "id": "f_mw_central",
     "copy-from": "f_mw_atm",
     "name": "Meridian home banking terminal",
-    "description": "Private banking: bring the branch home.  Installation is permanent.",
+    "description": "Private banking: bring the branch home.  Installation is permanent.  The promotional photo shows a teller window between the fridge and the stove.",
     "color": "yellow",
     "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_CENTRAL"]}
   },
@@ -102,7 +102,7 @@
     "id": "f_mw_hq",
     "copy-from": "f_mw_atm",
     "name": "Meridian executive terminal",
-    "description": "Board minutes: no quorum.  The employee discount remains active.  Installation is permanent.",
+    "description": "Board minutes: no quorum.  The employee discount remains active.  Installation is permanent.  Mister Money has signed every line on the attendance sheet.",
     "color": "yellow",
     "examine_action": {"type": "effect_on_condition", "effect_on_conditions": ["EOC_MW_HQ"]}
   },

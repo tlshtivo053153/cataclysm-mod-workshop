@@ -4,7 +4,7 @@
     "id": "mw_card",
     "copy-from": "card_plastic_abstract",
     "name": { "str": "Meridian card" },
-    "description": "A Meridian access card.  The balance is held by the account, not the card.",
+    "description": "A Meridian access card.  The balance is held by the account, not the card.  The fine print lists the end of civilization under temporary service interruptions.",
     "use_action": {
       "type": "effect_on_conditions",
       "menu_text": "Use Meridian card",

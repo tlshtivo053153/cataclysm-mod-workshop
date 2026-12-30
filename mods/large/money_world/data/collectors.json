@@ -4,7 +4,7 @@
     "id": "mon_mw_collector",
     "copy-from": "mon_skitterbot",
     "name": {"str": "Meridian collector"},
-    "description": "A fast debt collection robot armed with twin tasers.",
+    "description": "A fast debt collection robot armed with twin tasers.  A painted smile stretches between the electrodes.",
     "revert_to_itype": "null",
     "death_drops": {"entries": []},
     "death_function": {"corpse_type": "NO_CORPSE"}
@@ -14,7 +14,7 @@
     "id": "mon_mw_collector_light",
     "copy-from": "mon_mw_collector",
     "name": {"str": "Meridian light collector"},
-    "description": "A lightly plated collection robot with twin tasers.",
+    "description": "A lightly plated collection robot with twin tasers.  The chipped paint reveals last year's slogan, 'A lighter touch'.",
     "hp": 25,
     "speed": 90,
     "armor": {"bash": 4, "cut": 4, "bullet": 3, "electric": 2}
@@ -24,7 +24,7 @@
     "id": "mon_mw_collector_heavy",
     "copy-from": "mon_mw_collector",
     "name": {"str": "Meridian armored collector"},
-    "description": "Thick steel plates protect this heavy-duty collection robot and its tasers.",
+    "description": "Thick steel plates protect this heavy-duty collection robot and its tasers.  A dent in the chest plate runs right through the word 'Understanding'.",
     "hp": 80,
     "speed": 110,
     "armor": {"bash": 18, "cut": 20, "bullet": 15, "electric": 8}
@@ -35,7 +35,7 @@
     "copy-from": "mon_secubot",
     "delete": {"flags": ["DROPS_AMMO"]},
     "name": {"str": "Meridian armed escort"},
-    "description": "A tracked security robot armed with an M16A4 guarding the collection team.",
+    "description": "A tracked security robot armed with an M16A4 guarding the collection team.  A tiny badge on its hull reads 'Customer Relations'.",
     "revert_to_itype": "null",
     "death_drops": {"entries": []},
     "death_function": {"corpse_type": "NO_CORPSE"}
@@ -44,7 +44,7 @@
     "type": "MONSTER",
     "id": "mon_mw_tracker",
     "name": {"str": "Meridian tracker"},
-    "description": "An alternate recovery model assigned to debt collection.",
+    "description": "An alternate recovery model assigned to debt collection.  A curling address label on its casing reads 'Last known residence'.",
     "hp": 20,
     "speed": 105,
     "copy-from": "mon_mw_collector_light"
@@ -53,7 +53,7 @@
     "type": "MONSTER",
     "id": "mon_mw_interceptor",
     "name": {"str": "Meridian interceptor"},
-    "description": "An alternate recovery model assigned to debt collection.",
+    "description": "An alternate recovery model assigned to debt collection.  The stencil on its nose reads 'Express delivery, signature required'.",
     "hp": 55,
     "speed": 115,
     "copy-from": "mon_mw_collector"
@@ -62,7 +62,7 @@
     "type": "MONSTER",
     "id": "mon_mw_shield",
     "name": {"str": "Meridian shield"},
-    "description": "An alternate recovery model assigned to debt collection.",
+    "description": "An alternate recovery model assigned to debt collection.  A customer satisfaction survey is bolted to the back of its armor.",
     "hp": 110,
     "speed": 85,
     "copy-from": "mon_mw_collector_heavy"

@@ -4,7 +4,7 @@
     "id": "mw_lease_blade",
     "copy-from": "katana",
     "name": { "str": "monomolecular blade (lease)", "str_pl": "monomolecular blades (lease)" },
-    "description": "A Meridian hardlight projection.  The lease expires in 6 hours; the blade will dissolve.",
+    "description": "A Meridian hardlight projection.  The lease expires in 6 hours; the blade will dissolve.  Meridian retains ownership of the blade.  You may keep both halves of anything you cut.",
     "extend": { "flags": [ "TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR" ] }
   },
   {
@@ -12,7 +12,7 @@
     "id": "mw_lease_plate",
     "copy-from": "cuirass_lightplate",
     "name": { "str": "hardlight plate (lease)", "str_pl": "hardlight plates (lease)" },
-    "description": "A Meridian hardlight projection.  The lease expires in 12 hours; the plate will dissolve.",
+    "description": "A Meridian hardlight projection.  The lease expires in 12 hours; the plate will dissolve.  The contract advises against scheduling a duel near closing time.",
     "extend": { "flags": [ "TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR", "NO_TAKEOFF" ] }
   },
   {
@@ -20,7 +20,7 @@
     "id": "mw_lease_pickaxe",
     "copy-from": "pickaxe",
     "name": {"str": "pickaxe (lease)", "str_pl": "pickaxes (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours or after one day on a long lease.",
+    "description": "Meridian rental.  Dissolves after six hours or after one day on a long lease.  Mineral rights sold separately.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {
@@ -28,7 +28,7 @@
     "id": "mw_lease_binoculars",
     "copy-from": "binoculars",
     "name": {"str": "pair of binoculars (lease)", "str_pl": "pairs of binoculars (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours.",
+    "description": "Meridian rental.  Dissolves after six hours.  The view is yours to keep.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {
@@ -36,7 +36,7 @@
     "id": "mw_lease_boltcutters",
     "copy-from": "boltcutters",
     "name": {"str": "pair of bolt cutters (lease)", "str_pl": "pairs of bolt cutters (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours or after one day on a long lease.",
+    "description": "Meridian rental.  Dissolves after six hours or after one day on a long lease.  The agreement makes no distinction between your padlock and anyone else's.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {
@@ -44,7 +44,7 @@
     "id": "mw_lease_halligan",
     "copy-from": "halligan",
     "name": {"str": "Halligan bar (lease)", "str_pl": "Halligan bars (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours or after one day on a long lease.",
+    "description": "Meridian rental.  Dissolves after six hours or after one day on a long lease.  The handle bears a courteous reminder to knock.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {
@@ -52,7 +52,7 @@
     "id": "mw_lease_hammer_sledge",
     "copy-from": "hammer_sledge",
     "name": {"str": "sledgehammer (lease)", "str_pl": "sledgehammers (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours.",
+    "description": "Meridian rental.  Dissolves after six hours.  Demolition time includes the walk to the site.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {
@@ -60,7 +60,7 @@
     "id": "mw_lease_ax",
     "copy-from": "ax",
     "name": {"str_sp": "wood axe (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours.",
+    "description": "Meridian rental.  Dissolves after six hours.  Meridian recommends finishing the tree before taking a lunch break.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {
@@ -68,7 +68,7 @@
     "id": "mw_lease_scythe",
     "copy-from": "scythe",
     "name": {"str_sp": "scythe (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours.",
+    "description": "Meridian rental.  Dissolves after six hours.  The harvest belongs to the tenant.  The sunset belongs to Meridian.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {
@@ -76,7 +76,7 @@
     "id": "mw_lease_iceaxe",
     "copy-from": "iceaxe",
     "name": {"str_sp": "ice axe (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours.",
+    "description": "Meridian rental.  Dissolves after six hours.  The waiver devotes a full page to the descent.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {
@@ -84,7 +84,7 @@
     "id": "mw_lease_spear_steel",
     "copy-from": "spear_steel",
     "name": {"str_sp": "steel spear (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours.",
+    "description": "Meridian rental.  Dissolves after six hours.  The fine print runs the full length of the shaft.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {
@@ -92,7 +92,7 @@
     "id": "mw_lease_rapier",
     "copy-from": "rapier",
     "name": {"str_sp": "rapier (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours.",
+    "description": "Meridian rental.  Dissolves after six hours.  The guard curls into the initials of the bank's fencing club.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {
@@ -100,7 +100,7 @@
     "id": "mw_lease_mace",
     "copy-from": "mace",
     "name": {"str_sp": "mace (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours.",
+    "description": "Meridian rental.  Dissolves after six hours.  The catalog lists it under dispute resolution.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {
@@ -108,7 +108,7 @@
     "id": "mw_lease_halberd",
     "copy-from": "halberd",
     "name": {"str_sp": "halberd (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours.",
+    "description": "Meridian rental.  Dissolves after six hours.  The contract counts the axe and spear as a single rental.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   },
   {
@@ -116,7 +116,7 @@
     "id": "mw_lease_warhammer",
     "copy-from": "warhammer",
     "name": {"str_sp": "war hammer (lease)"},
-    "description": "Meridian rental.  Dissolves after six hours.",
+    "description": "Meridian rental.  Dissolves after six hours.  A luminous inscription dedicates it to the first teller to break a vault door.",
     "extend": {"flags": ["TRADER_AVOID", "NO_SALVAGE", "NO_REPAIR"]}
   }
 ]
